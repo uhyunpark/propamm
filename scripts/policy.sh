@@ -45,6 +45,13 @@ done
 # The fast-update build is test-only: no deploy script may reference it.
 if git grep -nE 'deploy/fast' -- 'scripts/*' ':!scripts/policy.sh'; then err "scripts must not deploy the fast-update build"; fi
 
+# Premises of the advisory ignores in deny.toml.
+grep -qE '^channel = "[0-9]+\.[0-9]+\.[0-9]+"$' rust-toolchain.toml ||
+  err "rust-toolchain.toml must pin a stable release (deny.toml ignores RUSTSEC-2026-0620 on that basis)"
+if [ -n "$(cargo tree -q --locked --offline -e normal -i crypto-bigint --workspace 2>/dev/null)" ]; then
+  err "crypto-bigint reached the normal dependency graph (deny.toml ignores RUSTSEC-2026-0387 as dev-only)"
+fi
+
 # Every repo-relative .md path a tracked file mentions must exist (no dangling pointers).
 for ref in $(git grep -hoE '(^|[^A-Za-z0-9_./:-])(docs|crates|programs|web|scripts|evals)/[A-Za-z0-9_./-]+\.md' -- ':!scripts/policy.sh' ':!evals/' |
   sed -E 's/^[^a-z]//' | sort -u); do

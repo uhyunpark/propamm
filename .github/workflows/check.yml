@@ -3,6 +3,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 3 * * 1" # weekly: new advisories land without any code change
 
 jobs:
   check:
@@ -30,3 +32,7 @@ jobs:
         run: scripts/policy.sh --commits "${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"
       - name: make check
         run: make check
+      - name: Advisories, licenses, sources
+        run: |
+          command -v cargo-deny >/dev/null || cargo install --locked cargo-deny --version 0.20.2
+          make deny

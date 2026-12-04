@@ -3,6 +3,12 @@
 [advisories]
 unmaintained = "workspace"
 yanked = "warn"
+# No patched release in the major line the Solana stack depends on. Each reason's premise is
+# checked by scripts/policy.sh, so an ignore cannot outlive it silently.
+ignore = [
+    { id = "RUSTSEC-2026-0387", reason = "crypto-bigint 0.5 only via litesvm, a dev-dependency (policy: not in the normal graph)" },
+    { id = "RUSTSEC-2026-0620", reason = "curve25519-dalek 4.x enables AVX-512 only on nightly; the toolchain is pinned stable (policy) and sbpf/wasm have no AVX-512; 5.x needs ed25519-dalek 3 in the Solana crates" },
+]
 
 [licenses]
 allow = [
