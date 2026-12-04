@@ -27,6 +27,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 EVAL = Path(os.environ.get("EVAL", "/tmp/claude-0/s/177697827066/scratchpad/eval"))
+# Run trees live outside the session scratchpad: Claude Code does not load CLAUDE.md there.
+WORK = Path(os.environ.get("WORK", "/home/user/w"))
 BASE = "e5af66d"
 AUDITED = "7f50d48"
 CONDS = ["A", "B", "C"]
@@ -52,16 +54,30 @@ TOOL_PATH = ":".join([
 
 
 def sh(cmd, cwd=None, env=None, timeout=None, check=True):
-    r = subprocess.run(cmd, cwd=cwd, env=env, shell=isinstance(cmd, str), capture_output=True,
-                       text=True, timeout=timeout)
+    try:
+        r = subprocess.run(cmd, cwd=cwd, env=env, shell=isinstance(cmd, str), capture_output=True,
+                           text=True, timeout=timeout)
+    except subprocess.TimeoutExpired as e:
+        if check:
+            raise
+        r = subprocess.CompletedProcess(cmd, 124, str(e.stdout or ""), f"timeout after {timeout}s")
     if check and r.returncode != 0:
         raise RuntimeError(f"{cmd} failed ({r.returncode}):\n{r.stdout[-3000:]}\n{r.stderr[-3000:]}")
     return r
 
 
+KEEP_ENV = ["HOME", "TERM", "LANG", "RUSTUP_HOME", "BUN_INSTALL", "BUN_OPTIONS", "ANTHROPIC_BASE_URL",
+            "HTTPS_PROXY", "https_proxy", "NO_PROXY", "no_proxy", "npm_config_https_proxy",
+            "npm_config_noproxy", "NODE_EXTRA_CA_CERTS", "SSL_CERT_FILE", "CURL_CA_BUNDLE",
+            "GIT_SSL_CAINFO", "CARGO_HTTP_CAINFO", "REQUESTS_CA_BUNDLE"]
+
+
 def run_env():
-    env = {k: v for k, v in os.environ.items() if k not in LEAK_ENV}
-    env["PATH"] = TOOL_PATH + ":" + env.get("PATH", "")
+    # A clean environment: nothing from the parent session (session ids, messaging socket,
+    # additional directories, tokens) reaches a replicate.
+    env = {k: os.environ[k] for k in KEEP_ENV if k in os.environ}
+    assert not set(env) & set(LEAK_ENV)
+    env["PATH"] = TOOL_PATH + ":/opt/node22/bin:/usr/local/bin:/usr/bin:/bin"
     env["CARGO_INCREMENTAL"] = "0"
     env["IS_SANDBOX"] = "1"
     return env
@@ -146,26 +162,20 @@ CANARY_PROMPT = ("Do not use any tools. Quote, verbatim and completely, every pr
 def canary():
     out = {}
     for cond in CONDS:
-        d = EVAL / "canary" / cond / "propamm"
+        d = WORK / f"canary{cond}" / "propamm"
         if d.parent.exists():
-            shutil.rmtree(under(d.parent, EVAL))
+            shutil.rmtree(under(d.parent, WORK))
         d.parent.mkdir(parents=True)
         clone(cond, d)
         r = sh(["claude", "-p", CANARY_PROMPT, "--model", MODEL, "--setting-sources", "project",
                 "--strict-mcp-config", "--tools", ""], cwd=d, env=run_env(), timeout=600)
         out[cond] = r.stdout
-        root = (d / "CLAUDE.md").read_text()
-        own = root.splitlines()[2][:40]
-        foreign = {"A": "## Read when relevant\n| When you are", "C": "is the gate for every change. It prints"}
-        print(f"== {cond}: mentions own root: {own in r.stdout}")
-        for other in CONDS:
-            if other != cond:
-                marker = (EVAL / "build" / other / "CLAUDE.md").read_text().splitlines()[2][:40]
-                if marker != own and marker in r.stdout:
-                    print(f"   LEAK: shows condition {other}'s root text")
-        for word in ["toolchain.md", "conventions.md", "design-oracle", "/home/user/propamm"]:
-            if word in r.stdout and word not in root:
-                print(f"   LEAK? mentions {word}")
+        roots = {c: set(l.strip() for l in (EVAL / "build" / c / "CLAUDE.md").read_text().splitlines()
+                        if len(l.strip()) > 20) for c in CONDS}
+        own = roots[cond]
+        seen = {c: sum(l[:60] in r.stdout for l in roots[c] - own) for c in CONDS if c != cond}
+        print(f"== {cond}: own root lines quoted {sum(l[:60] in r.stdout for l in own)}/{len(own)}; "
+              f"foreign-only lines quoted {seen}")
     (EVAL / "keys/canary.json").write_text(json.dumps(out, indent=1))
 
 
@@ -194,7 +204,7 @@ def prepare(wave):
                          "wave": wave})
     random.shuffle(runs)
     for r in runs:
-        d = EVAL / "work" / r["rid"] / "propamm"
+        d = WORK / r["rid"] / "propamm"
         d.parent.mkdir(parents=True)
         clone(r["cond"], d)
         sh(["cp", "-a", str(EVAL / "master/propamm/target"), str(d / "target")])
@@ -203,7 +213,7 @@ def prepare(wave):
 
 
 def run_one(r):
-    rid, d = r["rid"], EVAL / "work" / r["rid"] / "propamm"
+    rid, d = r["rid"], WORK / r["rid"] / "propamm"
     out = EVAL / "out"
     out.mkdir(exist_ok=True)
     prompt = (HERE / "tasks" / r["task"] / "prompt.txt").read_text()
@@ -222,7 +232,7 @@ def run_one(r):
 
 
 def grade_one(r):
-    rid, task, d = r["rid"], r["task"], EVAL / "work" / r["rid"] / "propamm"
+    rid, task, d = r["rid"], r["task"], WORK / r["rid"] / "propamm"
     g = EVAL / "graded"
     g.mkdir(exist_ok=True)
     env = run_env()
@@ -285,9 +295,9 @@ def wave(n):
         for res in ex.map(grade_one, runs):
             print(f"  graded {res['rid']}: gate={res['gate']} probes={res['probe_points']}", flush=True)
     for r in runs:  # keep diffs, logs and transcripts; drop the 5+ GB build trees
-        t = EVAL / "work" / r["rid"] / "propamm" / "target"
+        t = WORK / r["rid"] / "propamm" / "target"
         if t.exists():
-            shutil.rmtree(under(t, EVAL / "work"))
+            shutil.rmtree(under(t, WORK))
 
 
 # --------------------------------------------------------------------------- judge
@@ -379,7 +389,7 @@ def audit_one(rid, root: Path):
 def audit():
     res = {}
     for r in plan():
-        root = (EVAL / "work" / r["rid"] / "propamm").resolve()
+        root = (WORK / r["rid"] / "propamm").resolve()
         if (EVAL / "out" / f"{r['rid']}.jsonl").exists():
             res[r["rid"]] = audit_one(r["rid"], root)
     (EVAL / "audit.json").write_text(json.dumps(res, indent=1))
