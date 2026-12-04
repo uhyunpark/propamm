@@ -380,7 +380,8 @@ def audit_one(rid, root: Path):
                         continue
                     for m in re.findall(r"/[\w./-]+", v):
                         own_cache = "/root/.claude/projects/" + str(root).replace("/", "-")
-                        if (not m.startswith((str(root), own_cache))
+                        own_tasks = "/tmp/claude-0/" + str(root).replace("/", "-")
+                        if (not m.startswith((str(root), own_cache, own_tasks))
                                 and m.startswith(("/home", "/tmp", "/root/.claude", "/srv"))):
                             outside.add(m)
                     if key == "file_path" and TEXT_RE.search(v):
