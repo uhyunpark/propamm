@@ -54,7 +54,7 @@ for i, h in enumerate(hs):
     ax.bar(i + 0.18, c["oos_pnl"], width=0.3, color=C[1], label="out-of-sample (frozen)" if i == 0 else None)
 ax.axhline(0, color=INK, lw=0.8)
 ax.set_xticks(range(len(hs)), [f"±{h} bps" for h in hs])
-ax.set_ylabel("USDC per ~57 min")
+ax.set_ylabel("USDC per ~58 min")
 ax.set_title("PnL by half-spread: skew and hedge threshold chosen in-sample", loc="left", color=INK, fontsize=10)
 ax.legend(frameon=False, fontsize=8)
 fig.tight_layout(); fig.savefig(f"{FIG}/is_vs_oos.png", dpi=150); plt.close(fig)

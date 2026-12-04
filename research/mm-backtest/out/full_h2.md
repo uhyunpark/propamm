@@ -1,6 +1,6 @@
 # PropAMM market-making backtest
 
-- Data: `/home/user/data/raw-2026-10-05`, 2026-10-05 00:38:39 to 2026-10-05 02:33:49 UTC (115.2 min, 17274 slots of 400 ms).
+- Data: `research/data/raw-2026-10-05`, 2026-10-05 00:38:39 to 2026-10-05 02:33:49 UTC (115.2 min, 17274 slots of 400 ms).
 - Ladder: ±2 bps + 1 bps/level, 4 levels × 25 SOL per side; skew max 6 bps; update threshold 1 bps, heartbeat 4 slots, max age 8 slots, publish latency 150 ms.
 - Flows: organic = 1.00% of every Binance SOLUSDT perp aggTrade, timed at the trade time plus the perp book feed's median lag (16.65 ms; aggTrade receipt lags by 161.34 ms). Arbitrage right after each update lands and at each slot end, against the zero-latency fair, cost 1 bps.
 - Hedge: delta-neutral from the start (perp short of the starting base, fee $6.05), then Binance perp at the book 50 ms after the slot end, 5 bps taker, when |pool base + perp| > $10000.
