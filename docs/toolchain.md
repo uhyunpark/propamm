@@ -69,6 +69,9 @@ Expect unmaintained warnings to ignore:
 | paste 1.0.15 | RUSTSEC-2024-0436 |
 
 - Check the arrayref advisory against the locked version.
+- Vulnerability ignores (RUSTSEC-2026-0387 crypto-bigint, RUSTSEC-2026-0620 curve25519-dalek) carry their reason in `deny.toml`. Drop them once k256 / ed25519-dalek move to the fixed majors.
+- rustls is held at 0.23.47 (fixes RUSTSEC-2026-0346..0349). 0.23.48 deprecates `crypto::ring::default_provider` (no post-quantum key exchange), which fails clippy `-D warnings` in the bot. Going further means moving the bot to another provider.
+- zstd is held at 0.14.4 / zstd-safe 8.3.0 / zstd-sys 2.1.3 (bundled libzstd 1.5.7). zstd-safe 8.4 requires zstd-sys 2.2 (libzstd 1.6.0).
 
 ## Anchor fallback fast path
 - `pub fn fallback(program_id, accounts, data)` inside `#[program]` compiles.

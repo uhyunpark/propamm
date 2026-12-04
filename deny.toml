@@ -3,6 +3,12 @@
 [advisories]
 unmaintained = "workspace"
 yanked = "warn"
+ignore = [
+    # crypto-bigint 0.5.5: fix is 0.7.6, but k256 0.13 pins ^0.5. Test-only via litesvm (solana-secp256k1-recover); on-chain uses the syscall.
+    { id = "RUSTSEC-2026-0387", reason = "crypto-bigint 0.5 pinned by k256 0.13; test-only via litesvm, not reachable on-chain or in the bot" },
+    # curve25519-dalek 4.1.3: fix is 5.1.0, but ed25519-dalek 2 pins ^4. 4.1.x compiles the AVX-512 backend only on nightly.
+    { id = "RUSTSEC-2026-0620", reason = "curve25519-dalek 4 pinned by ed25519-dalek 2; buggy AVX-512 backend only builds on nightly, host is pinned to stable and SBF has no AVX" },
+]
 
 [licenses]
 allow = [
