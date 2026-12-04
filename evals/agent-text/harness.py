@@ -5,7 +5,7 @@ Work happens under $EVAL (outside the repo). Subcommands:
   build                 snapshot repos for conditions A, B, C (identical code, text differs)
   canary                leak check: each condition reports the project instructions it sees
   master                pre-built target/ shared (by copy) by every run
-  wave <n>              prepare, run (6 in parallel: 2 tasks x 3 conditions) and grade wave n
+  wave <n>              replicate n: per task, 3 runs in parallel (one per condition), then grade
   judge                 blinded judge pass over every graded run
   audit                 transcript audit (files opened, auto-loaded CLAUDE.md, cost, turns)
   score                 scorecard + prune decisions -> results/
@@ -197,19 +197,21 @@ def prepare(wave):
     p = plan() if (EVAL / "keys/plan.json").exists() else []
     if any(r["wave"] == wave for r in p):
         return [r for r in p if r["wave"] == wave]
-    runs = []
-    for task in TASKS:
-        for cond in CONDS:
-            runs.append({"rid": secrets.token_hex(4), "cond": cond, "task": task, "rep": wave,
-                         "wave": wave})
+    runs = [{"rid": secrets.token_hex(4), "cond": cond, "task": task, "rep": wave, "wave": wave}
+            for task in TASKS for cond in CONDS]
     random.shuffle(runs)
-    for r in runs:
-        d = WORK / r["rid"] / "propamm"
-        d.parent.mkdir(parents=True)
-        clone(r["cond"], d)
-        sh(["cp", "-a", str(EVAL / "master/propamm/target"), str(d / "target")])
+    (EVAL / "keys").mkdir(exist_ok=True)
     (EVAL / "keys/plan.json").write_text(json.dumps(p + runs, indent=1))
     return runs
+
+
+def materialize(r):
+    d = WORK / r["rid"] / "propamm"
+    if d.exists():
+        shutil.rmtree(under(d.parent, WORK))
+    d.parent.mkdir(parents=True)
+    clone(r["cond"], d)
+    sh(["cp", "-a", str(EVAL / "master/propamm/target"), str(d / "target")])
 
 
 def run_one(r):
@@ -285,19 +287,31 @@ def grade_one(r):
 
 
 def wave(n):
+    # The box has 4 CPUs: a wave runs as two batches of 3, one replicate per condition on the
+    # same task, so the conditions always share identical load. Each batch is graded and its
+    # build trees removed before the next batch starts.
     n = int(n)
     runs = prepare(n)
-    print(f"wave {n}: {[(r['rid']) for r in runs]}", flush=True)
-    with cf.ThreadPoolExecutor(len(runs)) as ex:
-        for rid, code in ex.map(run_one, runs):
-            print(f"  ran {rid}: {code}", flush=True)
-    with cf.ThreadPoolExecutor(2) as ex:
-        for res in ex.map(grade_one, runs):
-            print(f"  graded {res['rid']}: gate={res['gate']} probes={res['probe_points']}", flush=True)
-    for r in runs:  # keep diffs, logs and transcripts; drop the 5+ GB build trees
-        t = WORK / r["rid"] / "propamm" / "target"
-        if t.exists():
-            shutil.rmtree(under(t, WORK))
+    tasks = sorted({r["task"] for r in runs}, key=lambda t: [r["task"] for r in runs].index(t))
+    for task in tasks:
+        batch = [r for r in runs if r["task"] == task
+                 and not (EVAL / "graded" / f"{r['rid']}.json").exists()]
+        if not batch:
+            continue
+        for r in batch:
+            materialize(r)
+        print(f"wave {n} {task}: {[r['rid'] for r in batch]}", flush=True)
+        with cf.ThreadPoolExecutor(len(batch)) as ex:
+            for rid, code in ex.map(run_one, batch):
+                print(f"  ran {rid}: {code}", flush=True)
+        with cf.ThreadPoolExecutor(len(batch)) as ex:
+            for res in ex.map(grade_one, batch):
+                print(f"  graded {res['rid']}: gate={res['gate']} probes={res['probe_points']}",
+                      flush=True)
+        for r in batch:  # keep diffs, logs and transcripts; drop the multi-GB build trees
+            t = WORK / r["rid"] / "propamm" / "target"
+            if t.exists():
+                shutil.rmtree(under(t, WORK))
 
 
 # --------------------------------------------------------------------------- judge
