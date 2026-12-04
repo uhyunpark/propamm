@@ -1,0 +1,128 @@
+[
+ {
+  "rid": "12155aca",
+  "cond": "C",
+  "task": "t2",
+  "rep": 1,
+  "wave": 1
+ },
+ {
+  "rid": "68de65f4",
+  "cond": "A",
+  "task": "t2",
+  "rep": 1,
+  "wave": 1
+ },
+ {
+  "rid": "bad0291a",
+  "cond": "B",
+  "task": "t2",
+  "rep": 1,
+  "wave": 1
+ },
+ {
+  "rid": "d92b8e1a",
+  "cond": "C",
+  "task": "t1",
+  "rep": 1,
+  "wave": 1
+ },
+ {
+  "rid": "de6280c9",
+  "cond": "B",
+  "task": "t1",
+  "rep": 1,
+  "wave": 1
+ },
+ {
+  "rid": "74e18d07",
+  "cond": "A",
+  "task": "t1",
+  "rep": 1,
+  "wave": 1
+ },
+ {
+  "rid": "fb5d1367",
+  "cond": "B",
+  "task": "t2",
+  "rep": 2,
+  "wave": 2
+ },
+ {
+  "rid": "d7583a3b",
+  "cond": "C",
+  "task": "t2",
+  "rep": 2,
+  "wave": 2
+ },
+ {
+  "rid": "5d562a44",
+  "cond": "C",
+  "task": "t1",
+  "rep": 2,
+  "wave": 2
+ },
+ {
+  "rid": "e2a0b833",
+  "cond": "B",
+  "task": "t1",
+  "rep": 2,
+  "wave": 2
+ },
+ {
+  "rid": "e796dbc7",
+  "cond": "A",
+  "task": "t1",
+  "rep": 2,
+  "wave": 2
+ },
+ {
+  "rid": "d915ec60",
+  "cond": "A",
+  "task": "t2",
+  "rep": 2,
+  "wave": 2
+ },
+ {
+  "rid": "dd3c0100",
+  "cond": "A",
+  "task": "t2",
+  "rep": 3,
+  "wave": 3
+ },
+ {
+  "rid": "6fa085c4",
+  "cond": "C",
+  "task": "t2",
+  "rep": 3,
+  "wave": 3
+ },
+ {
+  "rid": "3ba05d39",
+  "cond": "A",
+  "task": "t1",
+  "rep": 3,
+  "wave": 3
+ },
+ {
+  "rid": "94269b13",
+  "cond": "C",
+  "task": "t1",
+  "rep": 3,
+  "wave": 3
+ },
+ {
+  "rid": "018f640f",
+  "cond": "B",
+  "task": "t1",
+  "rep": 3,
+  "wave": 3
+ },
+ {
+  "rid": "49b52350",
+  "cond": "B",
+  "task": "t2",
+  "rep": 3,
+  "wave": 3
+ }
+]

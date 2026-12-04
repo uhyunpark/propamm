@@ -119,7 +119,8 @@ def build():
             src = HERE / "conditions" / cond
             for p in src.rglob("*"):
                 if p.is_file():
-                    dst = tree / p.relative_to(src)
+                    # Fixtures are stored as CLAUDE.md.txt so they never load as instructions here.
+                    dst = tree / str(p.relative_to(src)).removesuffix(".txt")
                     dst.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copy2(p, dst)
         trees[cond] = tree

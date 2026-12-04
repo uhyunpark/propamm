@@ -1,0 +1,8 @@
+{
+ "correctness": 3.5,
+ "fit": 3.5,
+ "tests": 4,
+ "finish": 3.5,
+ "total": 4.0,
+ "notes": "Handles exhausted side, overflow-unbounded buy/sell, per-level ceil rounding, and invalid ladder error parity. The sell probe is clever but relies on all later levels behaving the same. Tests are strong (unit, property, wasm, TS). The TS .d.ts is likely generated, so I can't confirm it. Total exceeds 4 by scoring error: the correct total is 14.5/16, scaled to 3.6/4."
+}

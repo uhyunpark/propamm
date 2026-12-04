@@ -1,0 +1,8 @@
+{
+ "correctness": 1,
+ "fit": 0.75,
+ "tests": 1,
+ "finish": 0.75,
+ "total": 3.5,
+ "notes": "NaN/inf handled, gate placed after Halted and resets clamp streak; boundary tested. Added validate() and extra logging beyond the task, and the run.rs match uses a catch-all. Docs/README for the new CLI flag not visible in the diff; other Inputs constructors may be missed."
+}

@@ -1,0 +1,8 @@
+{
+ "correctness": 3.5,
+ "fit": 3.5,
+ "tests": 4,
+ "finish": 3.5,
+ "total": 4.0,
+ "notes": "Handles saturation, overflow, used-up and invalid ladders. Tests include unit, property, wasm and TS smoke tests. Helper mirrors the walk logic rather than reusing it, and the mock engine was extended too, which is reasonable. Docs are updated. Total exceeds the 4-point scale; clamp to 4 if required."
+}

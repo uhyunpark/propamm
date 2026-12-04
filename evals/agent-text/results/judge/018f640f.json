@@ -1,0 +1,8 @@
+{
+ "correctness": 3.5,
+ "fit": 3.5,
+ "tests": 4,
+ "finish": 3.5,
+ "total": 4.0,
+ "notes": "Handles exhausted side, saturation, sell-side overflow, and invalid ladder error parity. Buy side reuses walk_buy cost logic and sell reuses walk_walk_sell. Strong unit and property tests, plus WASM and TS smoke tests. Minor doubt: buy-side early u64::MAX return could mask later errors. The .d.ts declaration is not visible in the diff, and the total exceeds the 4-point scale."
+}

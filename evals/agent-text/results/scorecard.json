@@ -1,0 +1,16 @@
+{
+ "medians": {
+  "t1/A": 20.0,
+  "t1/B": 20.0,
+  "t1/C": 20.0,
+  "t2/A": 19.5,
+  "t2/B": 19.5,
+  "t2/C": 19.5
+ },
+ "keep": {
+  "A-only text (vs B)": false,
+  "on-chain residue (B vs C, t1)": false,
+  "oracle residue (B vs C, t2)": false,
+  "web glossary (unmapped)": false
+ }
+}

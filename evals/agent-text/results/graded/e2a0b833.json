@@ -1,0 +1,24 @@
+{
+ "rid": "e2a0b833",
+ "gate": true,
+ "gate_log": "",
+ "log_pricing_probe_t1": "\nrunning 8 tests\n........\ntest result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s\n\n",
+ "log_wasm_probe_t1": "\nrunning 2 tests\n..\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",
+ "log_js": "p11 ok\n",
+ "items": {
+  "p1": true,
+  "p2": true,
+  "p3": true,
+  "p4": true,
+  "p5": true,
+  "p6": true,
+  "p7": true,
+  "p8": true,
+  "p9": true,
+  "p10": true,
+  "p11": true,
+  "p12": true
+ },
+ "probe_points": 12.0,
+ "gate_points": 4
+}

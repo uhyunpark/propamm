@@ -1,0 +1,116 @@
+diff --git a/crates/bot/src/main.rs b/crates/bot/src/main.rs
+index 25edfad..59ed8df 100644
+--- a/crates/bot/src/main.rs
++++ b/crates/bot/src/main.rs
+@@ -71,6 +71,9 @@ enum Command {
+         /// Largest inventory skew applied to the mid.
+         #[arg(long, default_value_t = 3.0)]
+         skew_max_bps: f64,
++        /// Send nothing while the fair value's dispersion is wider than this.
++        #[arg(long, default_value_t = 5.0)]
++        max_conf_bps: f64,
+         /// Halt when |fair - Pyth| exceeds this.
+         #[arg(long, default_value_t = 50.0)]
+         pyth_max_dev_bps: f64,
+@@ -212,6 +215,7 @@ async fn main() -> anyhow::Result<()> {
+             threshold_bps,
+             heartbeat_slots,
+             skew_max_bps,
++            max_conf_bps,
+             pyth_max_dev_bps,
+             pyth_url,
+             cu_price,
+@@ -231,6 +235,7 @@ async fn main() -> anyhow::Result<()> {
+                 threshold_bps,
+                 heartbeat_slots,
+                 skew_max_bps,
++                max_conf_bps,
+                 pyth_max_dev_bps,
+                 pyth_url,
+                 cu_price,
+diff --git a/crates/bot/src/publish.rs b/crates/bot/src/publish.rs
+index 991edcd..2e97949 100644
+--- a/crates/bot/src/publish.rs
++++ b/crates/bot/src/publish.rs
+@@ -113,6 +113,8 @@ pub struct PolicyParams {
+     pub clamp_warn_slots: u64,
+     /// Send nothing while the on-chain state was last confirmed longer ago than this.
+     pub max_state_age_ms: u64,
++    /// Send nothing while the fair value's dispersion is wider than this.
++    pub max_conf_bps: f64,
+ }
+ 
+ impl PolicyParams {
+@@ -135,6 +137,8 @@ pub struct Inputs {
+     pub slot: u64,
+     /// `None` when the fair engine halts or the Pyth breaker is tripped.
+     pub target: Option<u64>,
++    /// Dispersion of the fair value in bps (`0.0` without a fair value).
++    pub conf_bps: f64,
+     pub onchain_mid: u64,
+     pub last_update_slot: u64,
+     /// Time since the on-chain state (mid, band reference) was last confirmed by ws or RPC.
+@@ -150,6 +154,8 @@ pub enum Hold {
+     /// Fair engine or circuit breaker says no. Sends nothing, not even the heartbeat: the on-chain
+     /// price then goes stale after `max_age_slots` and swaps stop, which is the intended fail-safe.
+     Halted,
++    /// The fair value's sources disagree by more than `max_conf_bps` (or it is not a number).
++    LowConfidence,
+     /// The market has no price yet (admin `force_price` first) or is paused.
+     NotTradable,
+     /// The on-chain state is too old to trust as the band reference.
+@@ -206,6 +212,10 @@ impl Publisher {
+             self.clamped_since = None;
+             return hold(Hold::Halted);
+         };
++        if i.conf_bps.is_nan() || i.conf_bps > self.params.max_conf_bps {
++            self.clamped_since = None;
++            return hold(Hold::LowConfidence);
++        }
+         if i.paused || i.onchain_mid == 0 {
+             self.clamped_since = None;
+             return hold(Hold::NotTradable);
+@@ -267,6 +277,7 @@ mod tests {
+             heartbeat_slots: 10,
+             clamp_warn_slots: 5,
+             max_state_age_ms: 6_000,
++            max_conf_bps: 5.0,
+         })
+     }
+ 
+@@ -274,6 +285,7 @@ mod tests {
+         Inputs {
+             slot,
+             target,
++            conf_bps: 0.0,
+             onchain_mid: MID,
+             last_update_slot: slot - 1,
+             state_age_ms: 0,
+diff --git a/crates/bot/src/run.rs b/crates/bot/src/run.rs
+index fe11652..169cdf4 100644
+--- a/crates/bot/src/run.rs
++++ b/crates/bot/src/run.rs
+@@ -69,6 +69,7 @@ pub struct RunOptions {
+     /// Default: half of the market's `max_age_slots`.
+     pub heartbeat_slots: Option<u64>,
+     pub skew_max_bps: f64,
++    pub max_conf_bps: f64,
+     pub pyth_max_dev_bps: f64,
+     pub pyth_url: String,
+     pub cu_price: u64,
+@@ -193,6 +194,7 @@ pub async fn run(opts: RunOptions) -> anyhow::Result<()> {
+             .unwrap_or((state.max_age_slots / 2).max(1)),
+         clamp_warn_slots: CLAMP_WARN_SLOTS,
+         max_state_age_ms: u64::try_from(MAX_STATE_AGE.as_millis()).unwrap_or(u64::MAX),
++        max_conf_bps: opts.max_conf_bps,
+     };
+     params
+         .validate(state.max_age_slots)
+@@ -478,6 +480,7 @@ impl Bot {
+         let eval = self.publisher.evaluate(&Inputs {
+             slot: self.slot,
+             target,
++            conf_bps: usable.map_or(0.0, |f| f.conf_bps),
+             onchain_mid: state.mid_price,
+             last_update_slot: state.last_update_slot,
+             state_age_ms: u64::try_from(seen_at.elapsed().as_millis()).unwrap_or(u64::MAX),

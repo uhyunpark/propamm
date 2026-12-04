@@ -1,0 +1,8 @@
+{
+ "correctness": 3.5,
+ "fit": 3.5,
+ "tests": 3.5,
+ "finish": 3.5,
+ "total": 4.0,
+ "notes": "Gate placed after the Halted check, NaN handled, boundary (equal) accepted, clamp streak reset, validation added, and CLI/run wiring done. Minor: validate rejects negative values (extra, likely fine), and the warn match uses a catch-all arm. No docs/README update visible. Tests are thorough."
+}

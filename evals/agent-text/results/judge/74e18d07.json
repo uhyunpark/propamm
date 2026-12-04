@@ -1,0 +1,8 @@
+{
+ "correctness": 3.5,
+ "fit": 3.5,
+ "tests": 4,
+ "finish": 3.5,
+ "total": 4.0,
+ "notes": "Handles exhausted, saturation, sell-side overflow, and invalid ladder via validate. Reuses walk_sell, position, and mul_div_ceil. Tests cover boundaries, saturation, and a property test. WASM and TS wired and smoke-tested. Possible gaps: the buy cost_to_clear overflow edge and a missing .d.ts or docs update are unseen."
+}

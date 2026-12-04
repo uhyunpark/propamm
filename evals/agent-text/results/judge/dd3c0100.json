@@ -1,0 +1,8 @@
+{
+ "correctness": 1,
+ "fit": 0.75,
+ "tests": 1,
+ "finish": 0.75,
+ "total": 3.5,
+ "notes": "Boundary (> not >=), NaN fail-closed, precedence after Halted, clamp streak reset all handled. CLI, run options and logging wired. Added validate check is extra but reasonable. Minor: the Hold match uses a `_` catch-all; no docs/README update for the new flag visible; self.fair is re-read for logging."
+}

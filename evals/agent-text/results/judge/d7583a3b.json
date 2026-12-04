@@ -1,0 +1,8 @@
+{
+ "correctness": 3.5,
+ "fit": 3.5,
+ "tests": 3.5,
+ "finish": 3.5,
+ "total": 3.5,
+ "notes": "Gate placed after Halted, before NotTradable, with NaN held and inclusive bound. Clamp streak is reset, and validate rejects bad bounds. CLI, RunOptions, and logging are wired. Tests cover boundary, NaN, infinity, and streak reset. Missing: no CLI default test, and no docs or README update seen."
+}

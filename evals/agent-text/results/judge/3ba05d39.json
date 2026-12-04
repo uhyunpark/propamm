@@ -1,0 +1,8 @@
+{
+ "correctness": 3.5,
+ "fit": 3.5,
+ "tests": 4,
+ "finish": 3.5,
+ "total": 4.0,
+ "notes": "Probe at needed+1 is a clever reuse of quote_exact_in and handles sell-overflow, exhausted side, and cost exceeding u64. Wired through WASM, JS, and smoke tests. Minor concerns: remaining_cost duplicates the walk_buy logic, no d.ts or docs visibly updated, and the Overflow mapping is an odd branch."
+}

@@ -1,0 +1,8 @@
+{
+ "correctness": 1,
+ "fit": 0.75,
+ "tests": 1,
+ "finish": 0.75,
+ "total": 3.5,
+ "notes": "Handles NaN, boundary equality, infinity, and halt precedence, and resets the clamp streak. Placement after the fair-value check is sensible. validate() is an extra, though reasonable. Possible gaps: no docs or README update for the new flag, and the Hold-match refactor is slightly invasive."
+}

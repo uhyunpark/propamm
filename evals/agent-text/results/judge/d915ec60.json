@@ -1,0 +1,8 @@
+{
+ "correctness": 1,
+ "fit": 0.75,
+ "tests": 0.9,
+ "finish": 0.9,
+ "total": 3.55,
+ "notes": "Handles boundary, NaN, infinity, precedence (Halted before confidence), clamp reset, and validation. Wired through CLI, RunOptions, and live fair value. Minor: duplicated conf lookup and the warn match uses a catch-all arm. No README/docs update for the new flag."
+}
