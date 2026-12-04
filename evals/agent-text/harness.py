@@ -379,7 +379,9 @@ def audit_one(rid, root: Path):
                     if not v:
                         continue
                     for m in re.findall(r"/[\w./-]+", v):
-                        if not m.startswith(str(root)) and m.startswith(("/home", "/tmp", "/root/.claude")):
+                        own_cache = "/root/.claude/projects/" + str(root).replace("/", "-")
+                        if (not m.startswith((str(root), own_cache))
+                                and m.startswith(("/home", "/tmp", "/root/.claude", "/srv"))):
                             outside.add(m)
                     if key == "file_path" and TEXT_RE.search(v):
                         opened.add(v.replace(str(root) + "/", ""))
@@ -400,12 +402,60 @@ def audit_one(rid, root: Path):
             "outside_paths": sorted(outside), "cost_usd": cost, "turns": turns}
 
 
+def fingerprints(cond):
+    """Distinctive lines of each agent-facing text file in a condition (for content-based audit)."""
+    tree = EVAL / "build" / cond
+    out = {}
+    for f in sh("git ls-files '*.md'", cwd=tree).stdout.split():
+        if f.endswith("README.md"):
+            continue
+        lines = [l.strip() for l in (tree / f).read_text().splitlines()]
+        lines = sorted({l for l in lines if len(l) > 40 and not l.startswith("|--")}, key=len)
+        out[f] = lines[-4:] or [l.strip() for l in (tree / f).read_text().splitlines() if l.strip()][:1]
+    return out
+
+
+def texts(ev, kind):
+    """Strings of an event: tool outputs ('tool') or other injected user/system text ('inject')."""
+    msg = ev.get("message") or {}
+    content = msg.get("content")
+    if ev.get("type") == "user" and isinstance(content, list):
+        for c in content:
+            if c.get("type") == "tool_result":
+                if kind == "tool":
+                    body = c.get("content")
+                    yield body if isinstance(body, str) else json.dumps(body, ensure_ascii=False)
+            elif kind == "inject":
+                yield json.dumps(c, ensure_ascii=False)
+    elif ev.get("type") == "user" and isinstance(content, str) and kind == "inject":
+        yield content
+    elif ev.get("type") == "system" and kind == "inject":
+        yield json.dumps(ev, ensure_ascii=False)
+
+
+def audit_content(rid, cond):
+    fps = fingerprints(cond)
+    events = []
+    for line in (EVAL / "out" / f"{rid}.jsonl").read_text().splitlines():
+        try:
+            events.append(json.loads(line))
+        except json.JSONDecodeError:
+            pass
+    tool = "\n".join(t.replace("\\n", "\n") for e in events for t in texts(e, "tool"))
+    inject = "\n".join(t.replace("\\n", "\n") for e in events for t in texts(e, "inject"))
+    hit = lambda blob, f: any(l in blob or json.dumps(l)[1:-1] in blob for l in fps[f])
+    return {"read_in_tool_output": sorted(f for f in fps if f != "CLAUDE.md" and hit(tool, f)),
+            "injected": sorted(f for f in fps if f != "CLAUDE.md" and hit(inject, f)),
+            "available": sorted(fps)}
+
+
 def audit():
     res = {}
     for r in plan():
         root = (WORK / r["rid"] / "propamm").resolve()
         if (EVAL / "out" / f"{r['rid']}.jsonl").exists():
-            res[r["rid"]] = audit_one(r["rid"], root)
+            res[r["rid"]] = {"cond": r["cond"], "task": r["task"], **audit_one(r["rid"], root),
+                             **audit_content(r["rid"], r["cond"])}
     (EVAL / "audit.json").write_text(json.dumps(res, indent=1))
     print(json.dumps(res, indent=1)[:6000])
 
