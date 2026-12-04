@@ -2,7 +2,7 @@
 //!
 //! One replay pass feeds every candidate engine and records, at each Binance perp or spot BBO,
 //! the candidates' fair values plus the Coinbase reference mid series. The metrics are then pure
-//! functions over those series. Method: `docs/design-oracle.md`.
+//! functions over those series.
 
 // Counts, nanosecond spans and percentile ranks convert between integers and f64 here. All values
 // are far below 2^52, so the casts are exact or harmless.

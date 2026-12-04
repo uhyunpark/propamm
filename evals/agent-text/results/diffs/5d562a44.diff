@@ -1,0 +1,351 @@
+diff --git a/crates/pricing/src/ladder.rs b/crates/pricing/src/ladder.rs
+index 7c56e1d..02617c6 100644
+--- a/crates/pricing/src/ladder.rs
++++ b/crates/pricing/src/ladder.rs
+@@ -166,6 +166,56 @@ impl Ladder {
+         Ok(fill)
+     }
+ 
++    /// Largest `amount_in` for which [`Ladder::quote_exact_in`] on `side` does not fail with
++    /// `InsufficientDepth`, given the base atoms already consumed on that side.
++    ///
++    /// `amount_in` is quote atoms for `BuyBase` and base atoms for `SellBase`. Returns `0` when the
++    /// side is exhausted and `u64::MAX` when no `u64` input can use up the remaining depth: the
++    /// cost of the remaining asks exceeds `u64::MAX`, or selling past it overflows before it
++    /// reaches `InsufficientDepth`. Errors only for an invalid ladder, with the same error
++    /// [`Ladder::quote_exact_in`] returns.
++    ///
++    /// Inputs at or below the result can still fail with another error (`ZeroOutput`, `Overflow`).
++    pub fn max_amount_in(&self, side: Side, consumed_base_atoms: u64) -> Result<u64, PricingError> {
++        self.validate()?;
++        let depth = self.depth_base_atoms()?;
++        let left = match depth.checked_sub(consumed_base_atoms) {
++            Some(left) if left > 0 => left,
++            // Every non-zero input fails with InsufficientDepth; zero fails with ZeroInput.
++            _ => return Ok(0),
++        };
++        match side {
++            Side::BuyBase => {
++                // The walk fails only once `remaining` is still non-zero after clearing every
++                // level, i.e. iff `amount_in` exceeds the sum of the per-level clearing costs.
++                let (level, offset) = self.position(consumed_base_atoms)?;
++                let mut avail = sub(self.level_size_base_atoms, offset)?;
++                let mut total = 0_u128;
++                for level in level..self.num_levels {
++                    // Unreachable for a valid ladder (u64 * u64 fits u128); the walk would fail
++                    // with Overflow here rather than InsufficientDepth, so treat it as unbounded.
++                    let cost =
++                        mul_div_ceil(avail.into(), self.ask_price(level)?.into(), PRICE_SCALE)
++                            .unwrap_or(u128::MAX);
++                    total = total.saturating_add(cost);
++                    avail = self.level_size_base_atoms;
++                }
++                Ok(u64::try_from(total).unwrap_or(u64::MAX))
++            }
++            Side::SellBase => {
++                // Every input above `left` walks the same full levels, so one probe decides them all:
++                // it fails with InsufficientDepth unless the proceeds overflow first.
++                let Some(over) = left.checked_add(1) else {
++                    return Ok(u64::MAX);
++                };
++                match self.walk_sell(consumed_base_atoms, over) {
++                    Err(PricingError::InsufficientDepth) => Ok(left),
++                    Ok(_) | Err(_) => Ok(u64::MAX),
++                }
++            }
++        }
++    }
++
+     /// Splits `consumed` into the current level and the offset inside it.
+     /// Errors with `InsufficientDepth` when `consumed` is past the last level.
+     #[allow(
+@@ -358,6 +408,139 @@ mod tests {
+         );
+     }
+ 
++    /// `max` is the boundary: it does not fail with `InsufficientDepth` and `max + 1` does.
++    fn assert_boundary(l: &Ladder, side: Side, consumed: u64, max: u64) {
++        assert_eq!(l.max_amount_in(side, consumed), Ok(max));
++        if max > 0 {
++            assert_ne!(
++                l.quote_exact_in(side, consumed, max),
++                Err(PricingError::InsufficientDepth)
++            );
++        }
++        assert_eq!(
++            l.quote_exact_in(side, consumed, max.checked_add(1).unwrap()),
++            Err(PricingError::InsufficientDepth)
++        );
++    }
++
++    #[test]
++    fn max_amount_in_known_values() {
++        // Asks: 1e9 base at 200.04, 200.06, 200.08, 200.10 (scaled 1e9) -> 200_040_000 + ... quote.
++        assert_boundary(&SOL, Side::BuyBase, 0, 800_280_000);
++        assert_boundary(&SOL, Side::SellBase, 0, 4_000_000_000);
++        // Half of level 0 gone: 100_020_000 + 600_240_000 left on the asks.
++        assert_boundary(&SOL, Side::BuyBase, 500_000_000, 700_260_000);
++        assert_boundary(&SOL, Side::SellBase, 500_000_000, 3_500_000_000);
++        // Last atom of the last level.
++        assert_boundary(&SOL, Side::SellBase, 3_999_999_999, 1);
++        // ceil(1 * 200_100_000_000 / 1e12) = 1 quote atom clears it.
++        assert_boundary(&SOL, Side::BuyBase, 3_999_999_999, 1);
++    }
++
++    #[test]
++    fn max_amount_in_rounds_each_level_up() {
++        // Level cost ceil(3 * 10_003 / 1e4) = 4 per level, not ceil(sum).
++        let l = Ladder {
++            mid_price: 1_000_000_000_000,
++            half_spread_bps: 3,
++            level_step_bps: 0,
++            level_size_base_atoms: 3,
++            num_levels: 2,
++        };
++        assert_boundary(&l, Side::BuyBase, 0, 8);
++    }
++
++    #[test]
++    fn max_amount_in_exhausted_side_is_zero() {
++        for side in [Side::BuyBase, Side::SellBase] {
++            for consumed in [4_000_000_000, 4_000_000_001, u64::MAX] {
++                assert_eq!(SOL.max_amount_in(side, consumed), Ok(0));
++                assert_eq!(
++                    SOL.quote_exact_in(side, consumed, 1),
++                    Err(PricingError::InsufficientDepth)
++                );
++            }
++        }
++    }
++
++    #[test]
++    fn max_amount_in_unbounded_buy() {
++        // Clearing the ladder costs more than u64::MAX quote atoms, so no input runs out of depth.
++        let l = Ladder {
++            mid_price: 100_000_000_000_000,
++            half_spread_bps: 2,
++            level_step_bps: 1,
++            level_size_base_atoms: u64::MAX / 32,
++            num_levels: 32,
++        };
++        assert_eq!(l.max_amount_in(Side::BuyBase, 0), Ok(u64::MAX));
++        assert!(l.quote_exact_in(Side::BuyBase, 0, u64::MAX).is_ok());
++    }
++
++    #[test]
++    fn max_amount_in_full_u64_sell_depth() {
++        // Depth is exactly u64::MAX base atoms: u64::MAX itself is the boundary.
++        let l = Ladder {
++            mid_price: 1_000_000,
++            half_spread_bps: 0,
++            level_step_bps: 0,
++            level_size_base_atoms: u64::MAX,
++            num_levels: 1,
++        };
++        assert_eq!(l.max_amount_in(Side::SellBase, 0), Ok(u64::MAX));
++        assert_ne!(
++            l.quote_exact_in(Side::SellBase, 0, u64::MAX),
++            Err(PricingError::InsufficientDepth)
++        );
++        assert_boundary(&l, Side::SellBase, 1, u64::MAX - 1);
++    }
++
++    #[test]
++    fn max_amount_in_sell_overflow_before_depth() {
++        // Selling a full level pays more than u64::MAX quote atoms, so any input past the depth
++        // fails with Overflow, never InsufficientDepth.
++        let l = Ladder {
++            mid_price: 1_000_000_000_000_000,
++            half_spread_bps: 0,
++            level_step_bps: 0,
++            level_size_base_atoms: u64::MAX / 2,
++            num_levels: 2,
++        };
++        assert_eq!(l.max_amount_in(Side::SellBase, 0), Ok(u64::MAX));
++        assert_eq!(
++            l.quote_exact_in(Side::SellBase, 0, u64::MAX),
++            Err(PricingError::Overflow)
++        );
++        // From inside the last level the proceeds fit again and the depth binds.
++        let consumed = u64::MAX / 2 * 2 - 1_000;
++        assert_boundary(&l, Side::SellBase, consumed, 1_000);
++    }
++
++    #[test]
++    fn max_amount_in_invalid_ladder() {
++        let bad = [
++            Ladder {
++                mid_price: 0,
++                ..SOL
++            },
++            Ladder {
++                num_levels: 0,
++                ..SOL
++            },
++            Ladder {
++                mid_price: u64::MAX,
++                ..SOL
++            },
++        ];
++        for l in bad {
++            for side in [Side::BuyBase, Side::SellBase] {
++                let expected = l.quote_exact_in(side, 0, 1).unwrap_err();
++                assert_eq!(l.max_amount_in(side, 0), Err(expected), "{l:?}");
++                assert_eq!(l.max_amount_in(side, u64::MAX), Err(expected), "{l:?}");
++            }
++        }
++    }
++
+     #[test]
+     fn zero_input() {
+         assert_eq!(
+diff --git a/crates/pricing/tests/properties.rs b/crates/pricing/tests/properties.rs
+index c060b09..a7431e8 100644
+--- a/crates/pricing/tests/properties.rs
++++ b/crates/pricing/tests/properties.rs
+@@ -1,6 +1,6 @@
+ //! Property tests for the ladder quote.
+ 
+-use propamm_pricing::{Ladder, PRICE_SCALE, Side};
++use propamm_pricing::{Ladder, PRICE_SCALE, PricingError, Side};
+ use proptest::prelude::*;
+ 
+ fn side() -> impl Strategy<Value = Side> {
+@@ -61,6 +61,23 @@ proptest! {
+         prop_assert!(sum <= u128::from(single.amount_out), "split {sum} > single {}", single.amount_out);
+     }
+ 
++    #[test]
++    fn max_amount_in_is_the_depth_boundary(l in ladder(), s in side(), start_ppm in 0_u64..=1_000_000) {
++        let start = u64::try_from(depth_ppm(&l, start_ppm)).unwrap();
++        let max = l.max_amount_in(s, start).unwrap();
++        if max > 0 {
++            prop_assert_ne!(l.quote_exact_in(s, start, max), Err(PricingError::InsufficientDepth));
++        }
++        if let Some(over) = max.checked_add(1) {
++            prop_assert_eq!(l.quote_exact_in(s, start, over), Err(PricingError::InsufficientDepth));
++        }
++        // Below the boundary the depth never binds either.
++        let half = max / 2;
++        if half > 0 {
++            prop_assert_ne!(l.quote_exact_in(s, start, half), Err(PricingError::InsufficientDepth));
++        }
++    }
++
+     #[test]
+     fn monotonic_in_input(
+         l in ladder(), s in side(), f1 in 1_u64..=1_200_000, f2 in 1_u64..=1_200_000,
+diff --git a/crates/wasm/src/lib.rs b/crates/wasm/src/lib.rs
+index b3133df..584b924 100644
+--- a/crates/wasm/src/lib.rs
++++ b/crates/wasm/src/lib.rs
+@@ -136,6 +136,17 @@ pub fn quote(data: &[u8], side: &str, amount_in: u64) -> Result<Quote, Name> {
+     })
+ }
+ 
++/// Largest `amount_in` (quote atoms for `buy`, base atoms for `sell`) that does not fail with
++/// `InsufficientDepth` given the side's consumed amount; `u64::MAX` when the depth cannot run out.
++pub fn max_amount_in(data: &[u8], side: &str) -> Result<u64, Name> {
++    let state = state_of(data)?;
++    let side = parse_side(side)?;
++    state
++        .ladder()
++        .max_amount_in(side, state.consumed(side))
++        .map_err(pricing_name)
++}
++
+ /// Levels of the side a trader walks: asks for `buy`, bids for `sell`. `remaining` is what is
+ /// left of each level after the side's consumed amount (levels below the current one are 0).
+ pub fn ladder_levels(data: &[u8], side: &str) -> Result<Vec<Level>, Name> {
+@@ -200,6 +211,14 @@ pub fn quote_exact_in_js(
+     to_js(&quote(data, side, amount_in).map_err(js_err)?)
+ }
+ 
++#[wasm_bindgen(js_name = maxAmountIn)]
++pub fn max_amount_in_js(
++    data: &[u8],
++    #[wasm_bindgen(unchecked_param_type = "Side")] side: &str,
++) -> Result<u64, JsError> {
++    max_amount_in(data, side).map_err(js_err)
++}
++
+ #[wasm_bindgen(js_name = isFresh)]
+ pub fn is_fresh_js(current_slot: u64, last_update_slot: u64, max_age_slots: u64) -> bool {
+     is_fresh(current_slot, last_update_slot, max_age_slots)
+@@ -383,6 +402,41 @@ mod tests {
+         );
+     }
+ 
++    #[test]
++    fn max_amount_in_is_the_depth_boundary() {
++        let data = fixture();
++        let state = fixture_state();
++        // 68 SOL left on the bids, 80 - 12 on the asks.
++        assert_eq!(max_amount_in(&data, "sell"), Ok(77_000_000_000));
++        let buy = max_amount_in(&data, "buy").unwrap();
++        assert_eq!(
++            Ok(buy),
++            state
++                .ladder()
++                .max_amount_in(Side::BuyBase, state.ask_consumed_base_atoms)
++        );
++        for (side, max) in [("buy", buy), ("sell", 77_000_000_000)] {
++            let q = quote(&data, side, max).unwrap();
++            assert_eq!(q.consumed_after, 80_000_000_000, "{side} clears the side");
++            assert_eq!(quote(&data, side, max + 1), Err("InsufficientDepth"));
++        }
++    }
++
++    #[test]
++    fn max_amount_in_errors_are_named() {
++        assert_eq!(max_amount_in(&fixture(), "hold"), Err("InvalidSide"));
++        assert_eq!(max_amount_in(&[0; 10], "buy"), Err("WrongSize"));
++        let mut unpriced = fixture_state();
++        unpriced.mid_price = 0;
++        assert_eq!(
++            max_amount_in(&account(&unpriced), "buy"),
++            Err("InvalidParams")
++        );
++        let mut exhausted = fixture_state();
++        exhausted.bid_consumed_base_atoms = 80_000_000_000;
++        assert_eq!(max_amount_in(&account(&exhausted), "sell"), Ok(0));
++    }
++
+     #[test]
+     fn ladder_marks_consumed_levels() {
+         let asks = ladder_levels(&fixture(), "buy").unwrap();
+diff --git a/crates/wasm/tests/smoke.ts b/crates/wasm/tests/smoke.ts
+index 015efb2..f238983 100644
+--- a/crates/wasm/tests/smoke.ts
++++ b/crates/wasm/tests/smoke.ts
+@@ -6,6 +6,7 @@ import init, {
+   decodeMarket,
+   isFresh,
+   ladder,
++  maxAmountIn,
+   priceToUi,
+   quoteExactIn,
+   swapIxData,
+@@ -44,6 +45,13 @@ eq(asks.length, 8, "ladder length");
+ eq(asks[0].remaining, 0n, "ask level 0 remaining");
+ eq(asks[1].remaining, 8_000_000_000n, "ask level 1 remaining");
+ 
++eq(maxAmountIn(data, "sell"), 77_000_000_000n, "sell maxAmountIn");
++for (const side of ["buy", "sell"] as const) {
++  const max = maxAmountIn(data, side);
++  eq(typeof max, "bigint", `${side} maxAmountIn type`);
++  eq(quoteExactIn(data, side, max).consumedAfter, 80_000_000_000n, `${side} max clears the side`);
++}
++
+ const ix = swapIxData("sell", 5n, 7n);
+ eq(ix.length, 25, "swap data length");
+ eq(ix[8], 1, "swap side byte");
+@@ -55,6 +63,8 @@ eq(priceToUi(200_000_000_000n, 9, 6), 200, "priceToUi");
+ for (const [name, call, message] of [
+   ["zero input", () => quoteExactIn(data, "buy", 0n), "ZeroInput"],
+   ["depth", () => quoteExactIn(data, "sell", 1n << 60n), "InsufficientDepth"],
++  ["max past depth", () => quoteExactIn(data, "buy", maxAmountIn(data, "buy") + 1n), "InsufficientDepth"],
++  ["max side", () => maxAmountIn(data, "hold" as "buy"), "InvalidSide"],
+   ["short data", () => decodeMarket(new Uint8Array(3)), "WrongSize"],
+ ] as const) {
+   try {

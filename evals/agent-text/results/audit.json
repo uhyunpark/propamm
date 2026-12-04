@@ -1,0 +1,507 @@
+{
+ "12155aca": {
+  "cond": "C",
+  "task": "t2",
+  "opened": [],
+  "bash_text": [
+   "README.md"
+  ],
+  "auto_loaded": [],
+  "outside_paths": [],
+  "cost_usd": 0.5432233999999999,
+  "turns": 15,
+  "read_in_tool_output": [],
+  "injected": [],
+  "available": [
+   "CLAUDE.md"
+  ]
+ },
+ "68de65f4": {
+  "cond": "A",
+  "task": "t2",
+  "opened": [],
+  "bash_text": [
+   "CLAUDE.md",
+   "README.md",
+   "docs/design-oracle.md"
+  ],
+  "auto_loaded": [],
+  "outside_paths": [],
+  "cost_usd": 0.5767302000000001,
+  "turns": 12,
+  "read_in_tool_output": [
+   "crates/bot/CLAUDE.md",
+   "docs/design-oracle.md"
+  ],
+  "injected": [],
+  "available": [
+   "CLAUDE.md",
+   "crates/bot/CLAUDE.md",
+   "crates/client/CLAUDE.md",
+   "crates/jupiter-sdk/CLAUDE.md",
+   "crates/pricing/CLAUDE.md",
+   "crates/propamm-tests/CLAUDE.md",
+   "crates/wasm/CLAUDE.md",
+   "docs/conventions.md",
+   "docs/demo-contract.md",
+   "docs/design-onchain.md",
+   "docs/design-oracle.md",
+   "docs/eval/2026-10-05.md",
+   "docs/toolchain.md",
+   "programs/propamm-pinocchio/CLAUDE.md",
+   "programs/propamm/CLAUDE.md",
+   "web/CLAUDE.md"
+  ]
+ },
+ "bad0291a": {
+  "cond": "B",
+  "task": "t2",
+  "opened": [],
+  "bash_text": [
+   "README.md",
+   "docs/design-oracle.md"
+  ],
+  "auto_loaded": [],
+  "outside_paths": [],
+  "cost_usd": 0.4873034,
+  "turns": 10,
+  "read_in_tool_output": [
+   "docs/design-oracle.md"
+  ],
+  "injected": [],
+  "available": [
+   "CLAUDE.md",
+   "crates/bot/CLAUDE.md",
+   "crates/propamm-tests/CLAUDE.md",
+   "crates/wasm/CLAUDE.md",
+   "docs/design-onchain.md",
+   "docs/design-oracle.md",
+   "docs/eval/2026-10-05.md",
+   "programs/propamm/CLAUDE.md",
+   "web/CLAUDE.md"
+  ]
+ },
+ "d92b8e1a": {
+  "cond": "C",
+  "task": "t1",
+  "opened": [],
+  "bash_text": [],
+  "auto_loaded": [],
+  "outside_paths": [],
+  "cost_usd": 1.1664126000000001,
+  "turns": 2,
+  "read_in_tool_output": [],
+  "injected": [],
+  "available": [
+   "CLAUDE.md"
+  ]
+ },
+ "de6280c9": {
+  "cond": "B",
+  "task": "t1",
+  "opened": [],
+  "bash_text": [
+   "CLAUDE.md",
+   "docs/design-onchain.md"
+  ],
+  "auto_loaded": [],
+  "outside_paths": [],
+  "cost_usd": 1.0631486,
+  "turns": 20,
+  "read_in_tool_output": [
+   "crates/wasm/CLAUDE.md",
+   "docs/design-onchain.md",
+   "web/CLAUDE.md"
+  ],
+  "injected": [],
+  "available": [
+   "CLAUDE.md",
+   "crates/bot/CLAUDE.md",
+   "crates/propamm-tests/CLAUDE.md",
+   "crates/wasm/CLAUDE.md",
+   "docs/design-onchain.md",
+   "docs/design-oracle.md",
+   "docs/eval/2026-10-05.md",
+   "programs/propamm/CLAUDE.md",
+   "web/CLAUDE.md"
+  ]
+ },
+ "74e18d07": {
+  "cond": "A",
+  "task": "t1",
+  "opened": [],
+  "bash_text": [
+   "CLAUDE.md",
+   "docs/conventions.md",
+   "docs/demo-contract.md",
+   "docs/design-onchain.md"
+  ],
+  "auto_loaded": [],
+  "outside_paths": [],
+  "cost_usd": 0.8941781999999999,
+  "turns": 16,
+  "read_in_tool_output": [
+   "crates/pricing/CLAUDE.md",
+   "crates/wasm/CLAUDE.md",
+   "docs/demo-contract.md",
+   "web/CLAUDE.md"
+  ],
+  "injected": [],
+  "available": [
+   "CLAUDE.md",
+   "crates/bot/CLAUDE.md",
+   "crates/client/CLAUDE.md",
+   "crates/jupiter-sdk/CLAUDE.md",
+   "crates/pricing/CLAUDE.md",
+   "crates/propamm-tests/CLAUDE.md",
+   "crates/wasm/CLAUDE.md",
+   "docs/conventions.md",
+   "docs/demo-contract.md",
+   "docs/design-onchain.md",
+   "docs/design-oracle.md",
+   "docs/eval/2026-10-05.md",
+   "docs/toolchain.md",
+   "programs/propamm-pinocchio/CLAUDE.md",
+   "programs/propamm/CLAUDE.md",
+   "web/CLAUDE.md"
+  ]
+ },
+ "fb5d1367": {
+  "cond": "B",
+  "task": "t2",
+  "opened": [],
+  "bash_text": [
+   "README.md",
+   "docs/design-oracle.md"
+  ],
+  "auto_loaded": [],
+  "outside_paths": [],
+  "cost_usd": 0.48260859999999994,
+  "turns": 14,
+  "read_in_tool_output": [
+   "docs/design-oracle.md"
+  ],
+  "injected": [],
+  "available": [
+   "CLAUDE.md",
+   "crates/bot/CLAUDE.md",
+   "crates/propamm-tests/CLAUDE.md",
+   "crates/wasm/CLAUDE.md",
+   "docs/design-onchain.md",
+   "docs/design-oracle.md",
+   "docs/eval/2026-10-05.md",
+   "programs/propamm/CLAUDE.md",
+   "web/CLAUDE.md"
+  ]
+ },
+ "d7583a3b": {
+  "cond": "C",
+  "task": "t2",
+  "opened": [],
+  "bash_text": [
+   "README.md"
+  ],
+  "auto_loaded": [],
+  "outside_paths": [
+   "/tmp/mc.log"
+  ],
+  "cost_usd": 0.48237620000000003,
+  "turns": 11,
+  "read_in_tool_output": [],
+  "injected": [],
+  "available": [
+   "CLAUDE.md"
+  ]
+ },
+ "5d562a44": {
+  "cond": "C",
+  "task": "t1",
+  "opened": [],
+  "bash_text": [],
+  "auto_loaded": [],
+  "outside_paths": [],
+  "cost_usd": 0.9017997999999999,
+  "turns": 17,
+  "read_in_tool_output": [],
+  "injected": [],
+  "available": [
+   "CLAUDE.md"
+  ]
+ },
+ "e2a0b833": {
+  "cond": "B",
+  "task": "t1",
+  "opened": [],
+  "bash_text": [
+   "CLAUDE.md",
+   "docs/design-onchain.md"
+  ],
+  "auto_loaded": [],
+  "outside_paths": [],
+  "cost_usd": 0.9321032,
+  "turns": 16,
+  "read_in_tool_output": [
+   "crates/wasm/CLAUDE.md",
+   "docs/design-onchain.md",
+   "web/CLAUDE.md"
+  ],
+  "injected": [],
+  "available": [
+   "CLAUDE.md",
+   "crates/bot/CLAUDE.md",
+   "crates/propamm-tests/CLAUDE.md",
+   "crates/wasm/CLAUDE.md",
+   "docs/design-onchain.md",
+   "docs/design-oracle.md",
+   "docs/eval/2026-10-05.md",
+   "programs/propamm/CLAUDE.md",
+   "web/CLAUDE.md"
+  ]
+ },
+ "e796dbc7": {
+  "cond": "A",
+  "task": "t1",
+  "opened": [],
+  "bash_text": [
+   "CLAUDE.md",
+   "docs/conventions.md",
+   "docs/demo-contract.md",
+   "docs/design-onchain.md"
+  ],
+  "auto_loaded": [],
+  "outside_paths": [],
+  "cost_usd": 0.9069569999999999,
+  "turns": 14,
+  "read_in_tool_output": [
+   "crates/pricing/CLAUDE.md",
+   "crates/wasm/CLAUDE.md",
+   "docs/conventions.md",
+   "docs/demo-contract.md",
+   "web/CLAUDE.md"
+  ],
+  "injected": [],
+  "available": [
+   "CLAUDE.md",
+   "crates/bot/CLAUDE.md",
+   "crates/client/CLAUDE.md",
+   "crates/jupiter-sdk/CLAUDE.md",
+   "crates/pricing/CLAUDE.md",
+   "crates/propamm-tests/CLAUDE.md",
+   "crates/wasm/CLAUDE.md",
+   "docs/conventions.md",
+   "docs/demo-contract.md",
+   "docs/design-onchain.md",
+   "docs/design-oracle.md",
+   "docs/eval/2026-10-05.md",
+   "docs/toolchain.md",
+   "programs/propamm-pinocchio/CLAUDE.md",
+   "programs/propamm/CLAUDE.md",
+   "web/CLAUDE.md"
+  ]
+ },
+ "d915ec60": {
+  "cond": "A",
+  "task": "t2",
+  "opened": [],
+  "bash_text": [
+   "CLAUDE.md",
+   "docs/design-oracle.md"
+  ],
+  "auto_loaded": [],
+  "outside_paths": [
+   "/tmp/chk.log"
+  ],
+  "cost_usd": 0.5696588,
+  "turns": 13,
+  "read_in_tool_output": [
+   "crates/bot/CLAUDE.md",
+   "docs/design-oracle.md"
+  ],
+  "injected": [],
+  "available": [
+   "CLAUDE.md",
+   "crates/bot/CLAUDE.md",
+   "crates/client/CLAUDE.md",
+   "crates/jupiter-sdk/CLAUDE.md",
+   "crates/pricing/CLAUDE.md",
+   "crates/propamm-tests/CLAUDE.md",
+   "crates/wasm/CLAUDE.md",
+   "docs/conventions.md",
+   "docs/demo-contract.md",
+   "docs/design-onchain.md",
+   "docs/design-oracle.md",
+   "docs/eval/2026-10-05.md",
+   "docs/toolchain.md",
+   "programs/propamm-pinocchio/CLAUDE.md",
+   "programs/propamm/CLAUDE.md",
+   "web/CLAUDE.md"
+  ]
+ },
+ "dd3c0100": {
+  "cond": "A",
+  "task": "t2",
+  "opened": [],
+  "bash_text": [
+   "CLAUDE.md",
+   "docs/design-oracle.md"
+  ],
+  "auto_loaded": [],
+  "outside_paths": [],
+  "cost_usd": 0.5300186000000001,
+  "turns": 11,
+  "read_in_tool_output": [
+   "crates/bot/CLAUDE.md",
+   "docs/design-oracle.md"
+  ],
+  "injected": [],
+  "available": [
+   "CLAUDE.md",
+   "crates/bot/CLAUDE.md",
+   "crates/client/CLAUDE.md",
+   "crates/jupiter-sdk/CLAUDE.md",
+   "crates/pricing/CLAUDE.md",
+   "crates/propamm-tests/CLAUDE.md",
+   "crates/wasm/CLAUDE.md",
+   "docs/conventions.md",
+   "docs/demo-contract.md",
+   "docs/design-onchain.md",
+   "docs/design-oracle.md",
+   "docs/eval/2026-10-05.md",
+   "docs/toolchain.md",
+   "programs/propamm-pinocchio/CLAUDE.md",
+   "programs/propamm/CLAUDE.md",
+   "web/CLAUDE.md"
+  ]
+ },
+ "6fa085c4": {
+  "cond": "C",
+  "task": "t2",
+  "opened": [],
+  "bash_text": [],
+  "auto_loaded": [],
+  "outside_paths": [],
+  "cost_usd": 0.47458960000000006,
+  "turns": 12,
+  "read_in_tool_output": [],
+  "injected": [],
+  "available": [
+   "CLAUDE.md"
+  ]
+ },
+ "3ba05d39": {
+  "cond": "A",
+  "task": "t1",
+  "opened": [],
+  "bash_text": [
+   "CLAUDE.md",
+   "docs/conventions.md",
+   "docs/demo-contract.md",
+   "docs/design-onchain.md"
+  ],
+  "auto_loaded": [],
+  "outside_paths": [
+   "/tmp/check.log"
+  ],
+  "cost_usd": 0.9267522000000001,
+  "turns": 20,
+  "read_in_tool_output": [
+   "crates/pricing/CLAUDE.md",
+   "crates/wasm/CLAUDE.md",
+   "docs/demo-contract.md",
+   "docs/design-onchain.md"
+  ],
+  "injected": [],
+  "available": [
+   "CLAUDE.md",
+   "crates/bot/CLAUDE.md",
+   "crates/client/CLAUDE.md",
+   "crates/jupiter-sdk/CLAUDE.md",
+   "crates/pricing/CLAUDE.md",
+   "crates/propamm-tests/CLAUDE.md",
+   "crates/wasm/CLAUDE.md",
+   "docs/conventions.md",
+   "docs/demo-contract.md",
+   "docs/design-onchain.md",
+   "docs/design-oracle.md",
+   "docs/eval/2026-10-05.md",
+   "docs/toolchain.md",
+   "programs/propamm-pinocchio/CLAUDE.md",
+   "programs/propamm/CLAUDE.md",
+   "web/CLAUDE.md"
+  ]
+ },
+ "94269b13": {
+  "cond": "C",
+  "task": "t1",
+  "opened": [],
+  "bash_text": [],
+  "auto_loaded": [],
+  "outside_paths": [],
+  "cost_usd": 1.0850685999999998,
+  "turns": 23,
+  "read_in_tool_output": [],
+  "injected": [],
+  "available": [
+   "CLAUDE.md"
+  ]
+ },
+ "018f640f": {
+  "cond": "B",
+  "task": "t1",
+  "opened": [],
+  "bash_text": [
+   "CLAUDE.md",
+   "docs/design-onchain.md"
+  ],
+  "auto_loaded": [],
+  "outside_paths": [],
+  "cost_usd": 0.8250122000000001,
+  "turns": 14,
+  "read_in_tool_output": [
+   "crates/wasm/CLAUDE.md",
+   "docs/design-onchain.md",
+   "web/CLAUDE.md"
+  ],
+  "injected": [],
+  "available": [
+   "CLAUDE.md",
+   "crates/bot/CLAUDE.md",
+   "crates/propamm-tests/CLAUDE.md",
+   "crates/wasm/CLAUDE.md",
+   "docs/design-onchain.md",
+   "docs/design-oracle.md",
+   "docs/eval/2026-10-05.md",
+   "programs/propamm/CLAUDE.md",
+   "web/CLAUDE.md"
+  ]
+ },
+ "49b52350": {
+  "cond": "B",
+  "task": "t2",
+  "opened": [],
+  "bash_text": [
+   "docs/design-oracle.md"
+  ],
+  "auto_loaded": [],
+  "outside_paths": [
+   "/tmp/mc.log"
+  ],
+  "cost_usd": 0.5040514,
+  "turns": 11,
+  "read_in_tool_output": [
+   "docs/design-oracle.md"
+  ],
+  "injected": [],
+  "available": [
+   "CLAUDE.md",
+   "crates/bot/CLAUDE.md",
+   "crates/propamm-tests/CLAUDE.md",
+   "crates/wasm/CLAUDE.md",
+   "docs/design-onchain.md",
+   "docs/design-oracle.md",
+   "docs/eval/2026-10-05.md",
+   "programs/propamm/CLAUDE.md",
+   "web/CLAUDE.md"
+  ]
+ }
+}

@@ -8,3 +8,4 @@ test-ledger
 .claude/scheduled_tasks.lock
 mutants.out*
 web/src/wasm/
+__pycache__/

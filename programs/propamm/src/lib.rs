@@ -2,7 +2,11 @@
 #![deny(
     clippy::arithmetic_side_effects,
     clippy::unwrap_used,
-    clippy::expect_used
+    clippy::expect_used,
+    // No floats on-chain; every rounding division goes through `mul_div_floor` / `mul_div_ceil`.
+    clippy::float_arithmetic,
+    clippy::integer_division,
+    clippy::disallowed_methods
 )]
 // Anchor's `#[program]` and `#[derive(Accounts)]` expect glob imports of the instruction modules.
 #![allow(clippy::wildcard_imports)]

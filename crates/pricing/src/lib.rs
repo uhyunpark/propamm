@@ -25,7 +25,11 @@
     clippy::unwrap_used,
     clippy::expect_used,
     clippy::panic,
-    clippy::indexing_slicing
+    clippy::indexing_slicing,
+    // No floats on-chain; every rounding division goes through `mul_div_floor` / `mul_div_ceil`.
+    clippy::float_arithmetic,
+    clippy::integer_division,
+    clippy::disallowed_methods
 )]
 #![warn(missing_docs)]
 

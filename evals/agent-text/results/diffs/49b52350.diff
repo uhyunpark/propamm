@@ -1,0 +1,239 @@
+diff --git a/crates/bot/src/main.rs b/crates/bot/src/main.rs
+index 25edfad..20dcc3e 100644
+--- a/crates/bot/src/main.rs
++++ b/crates/bot/src/main.rs
+@@ -71,6 +71,9 @@ enum Command {
+         /// Largest inventory skew applied to the mid.
+         #[arg(long, default_value_t = 3.0)]
+         skew_max_bps: f64,
++        /// Send nothing while the fair value's confidence (`conf_bps`) is wider than this.
++        #[arg(long, default_value_t = 5.0)]
++        max_conf_bps: f64,
+         /// Halt when |fair - Pyth| exceeds this.
+         #[arg(long, default_value_t = 50.0)]
+         pyth_max_dev_bps: f64,
+@@ -212,6 +215,7 @@ async fn main() -> anyhow::Result<()> {
+             threshold_bps,
+             heartbeat_slots,
+             skew_max_bps,
++            max_conf_bps,
+             pyth_max_dev_bps,
+             pyth_url,
+             cu_price,
+@@ -231,6 +235,7 @@ async fn main() -> anyhow::Result<()> {
+                 threshold_bps,
+                 heartbeat_slots,
+                 skew_max_bps,
++                max_conf_bps,
+                 pyth_max_dev_bps,
+                 pyth_url,
+                 cu_price,
+diff --git a/crates/bot/src/publish.rs b/crates/bot/src/publish.rs
+index 991edcd..fbf437f 100644
+--- a/crates/bot/src/publish.rs
++++ b/crates/bot/src/publish.rs
+@@ -113,6 +113,8 @@ pub struct PolicyParams {
+     pub clamp_warn_slots: u64,
+     /// Send nothing while the on-chain state was last confirmed longer ago than this.
+     pub max_state_age_ms: u64,
++    /// Send nothing while the fair value's confidence (`conf_bps`) is wider than this.
++    pub max_conf_bps: f64,
+ }
+ 
+ impl PolicyParams {
+@@ -125,6 +127,12 @@ impl PolicyParams {
+                 self.heartbeat_slots
+             ));
+         }
++        if !(self.max_conf_bps.is_finite() && self.max_conf_bps >= 0.0) {
++            return Err(format!(
++                "max_conf_bps {} must be a finite, non-negative number",
++                self.max_conf_bps
++            ));
++        }
+         Ok(())
+     }
+ }
+@@ -143,6 +151,8 @@ pub struct Inputs {
+     pub paused: bool,
+     /// An earlier update has been sent and is not yet visible in the market account.
+     pub pending: bool,
++    /// The fair value's `conf_bps` (0 when there is no fair value).
++    pub conf_bps: f64,
+ }
+ 
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+@@ -150,6 +160,9 @@ pub enum Hold {
+     /// Fair engine or circuit breaker says no. Sends nothing, not even the heartbeat: the on-chain
+     /// price then goes stale after `max_age_slots` and swaps stop, which is the intended fail-safe.
+     Halted,
++    /// The fair value's sources disagree: `conf_bps` is above `max_conf_bps` (or not a number).
++    /// Like `Halted`, sends nothing, not even the heartbeat.
++    LowConfidence,
+     /// The market has no price yet (admin `force_price` first) or is paused.
+     NotTradable,
+     /// The on-chain state is too old to trust as the band reference.
+@@ -206,6 +219,11 @@ impl Publisher {
+             self.clamped_since = None;
+             return hold(Hold::Halted);
+         };
++        // A NaN confidence holds too.
++        if i.conf_bps.is_nan() || i.conf_bps > self.params.max_conf_bps {
++            self.clamped_since = None;
++            return hold(Hold::LowConfidence);
++        }
+         if i.paused || i.onchain_mid == 0 {
+             self.clamped_since = None;
+             return hold(Hold::NotTradable);
+@@ -267,6 +285,7 @@ mod tests {
+             heartbeat_slots: 10,
+             clamp_warn_slots: 5,
+             max_state_age_ms: 6_000,
++            max_conf_bps: 5.0,
+         })
+     }
+ 
+@@ -280,6 +299,7 @@ mod tests {
+             max_move_bps: 100,
+             paused: false,
+             pending: false,
++            conf_bps: 0.0,
+         }
+     }
+ 
+@@ -476,6 +496,58 @@ mod tests {
+         assert_eq!(p.evaluate(&i).decision, Decision::Hold(Hold::StaleState));
+     }
+ 
++    #[test]
++    fn wide_confidence_sends_nothing_even_on_heartbeat() {
++        let mut p = publisher();
++        let mut i = inputs(100, Some(above(50)));
++        i.last_update_slot = 0;
++        // The limit itself is still acceptable.
++        i.conf_bps = 5.0;
++        assert!(matches!(p.evaluate(&i).decision, Decision::Send { .. }));
++        i.conf_bps = 5.01;
++        assert_eq!(p.evaluate(&i).decision, Decision::Hold(Hold::LowConfidence));
++        i.conf_bps = f64::NAN;
++        assert_eq!(p.evaluate(&i).decision, Decision::Hold(Hold::LowConfidence));
++        i.conf_bps = f64::INFINITY;
++        assert_eq!(p.evaluate(&i).decision, Decision::Hold(Hold::LowConfidence));
++        // Confidence back within the limit: sends again.
++        i.conf_bps = 1.0;
++        assert!(matches!(p.evaluate(&i).decision, Decision::Send { .. }));
++    }
++
++    #[test]
++    fn halt_takes_precedence_over_low_confidence() {
++        let mut p = publisher();
++        let mut i = inputs(100, None);
++        i.conf_bps = 100.0;
++        assert_eq!(p.evaluate(&i).decision, Decision::Hold(Hold::Halted));
++    }
++
++    #[test]
++    fn low_confidence_resets_the_clamp_streak() {
++        let mut p = publisher();
++        let far = Some(above(200));
++        for slot in 100..=104 {
++            assert!(!p.evaluate(&inputs(slot, far)).clamp_warning);
++        }
++        let mut i = inputs(105, far);
++        i.conf_bps = 50.0;
++        assert_eq!(p.evaluate(&i).decision, Decision::Hold(Hold::LowConfidence));
++        // Without the reset, slot 106 would warn (streak started at 100).
++        assert!(!p.evaluate(&inputs(106, far)).clamp_warning);
++    }
++
++    #[test]
++    fn max_conf_must_be_a_non_negative_number() {
++        let mut params = publisher().params;
++        params.max_conf_bps = 0.0;
++        assert!(params.validate(11).is_ok());
++        for bad in [-1.0, f64::NAN, f64::INFINITY] {
++            params.max_conf_bps = bad;
++            assert!(params.validate(11).is_err());
++        }
++    }
++
+     #[test]
+     fn heartbeat_must_be_below_max_age() {
+         let p = publisher().params;
+diff --git a/crates/bot/src/run.rs b/crates/bot/src/run.rs
+index fe11652..cdc541f 100644
+--- a/crates/bot/src/run.rs
++++ b/crates/bot/src/run.rs
+@@ -69,6 +69,8 @@ pub struct RunOptions {
+     /// Default: half of the market's `max_age_slots`.
+     pub heartbeat_slots: Option<u64>,
+     pub skew_max_bps: f64,
++    /// Send nothing while the fair value's `conf_bps` is above this.
++    pub max_conf_bps: f64,
+     pub pyth_max_dev_bps: f64,
+     pub pyth_url: String,
+     pub cu_price: u64,
+@@ -193,6 +195,7 @@ pub async fn run(opts: RunOptions) -> anyhow::Result<()> {
+             .unwrap_or((state.max_age_slots / 2).max(1)),
+         clamp_warn_slots: CLAMP_WARN_SLOTS,
+         max_state_age_ms: u64::try_from(MAX_STATE_AGE.as_millis()).unwrap_or(u64::MAX),
++        max_conf_bps: opts.max_conf_bps,
+     };
+     params
+         .validate(state.max_age_slots)
+@@ -204,6 +207,7 @@ pub async fn run(opts: RunOptions) -> anyhow::Result<()> {
+         heartbeat_slots = params.heartbeat_slots,
+         threshold_bps = opts.threshold_bps,
+         skew_max_bps = opts.skew_max_bps,
++        max_conf_bps = opts.max_conf_bps,
+         pyth_max_dev_bps = opts.pyth_max_dev_bps,
+         dry_run = opts.dry_run,
+         "starting"
+@@ -484,6 +488,7 @@ impl Bot {
+             max_move_bps: state.max_move_bps,
+             paused: state.is_paused(),
+             pending: !self.pending.is_empty(),
++            conf_bps: self.fair.map_or(0.0, |f| f.conf_bps),
+         });
+         if eval.clamp_warning {
+             warn!(
+@@ -500,16 +505,20 @@ impl Bot {
+                     self.send(mid, clamped, f.fair, state.mid_price);
+                 }
+             }
+-            Decision::Hold(hold @ (Hold::NotTradable | Hold::StaleState)) => {
++            Decision::Hold(hold @ (Hold::NotTradable | Hold::StaleState | Hold::LowConfidence)) => {
+                 if self.last_hold != Some(hold) {
+                     self.last_hold = Some(hold);
+-                    if hold == Hold::NotTradable {
+-                        warn!(
++                    match hold {
++                        Hold::NotTradable => warn!(
+                             "market has no price or is paused: nothing to update \
+                              (admin `force-price` / `unpause`)"
+-                        );
+-                    } else {
+-                        warn!("market state not confirmed recently: sending no updates");
++                        ),
++                        Hold::LowConfidence => warn!(
++                            conf_bps = self.fair.map_or(0.0, |f| f.conf_bps),
++                            max_conf_bps = self.opts.max_conf_bps,
++                            "fair value sources disagree: sending no updates"
++                        ),
++                        _ => warn!("market state not confirmed recently: sending no updates"),
+                     }
+                 }
+             }
+diff --git a/docs/design-oracle.md b/docs/design-oracle.md
+index 6db3721..7775566 100644
+--- a/docs/design-oracle.md
++++ b/docs/design-oracle.md
+@@ -13,7 +13,7 @@ Feeds, parsers, the fair engine, the publish policy and the evaluation method li
+ - An EMA that is too fast erases the perp lead.
+ 
+ ## Open idea
+-- With 2 candidates outlier rejection is off, so a large perp/spot disagreement shows up in `conf_bps` and does not halt. The bot should widen the quote on `conf_bps`.
++- With 2 candidates outlier rejection is off, so a large perp/spot disagreement shows up only in `conf_bps`. The publish policy now holds (`Hold::LowConfidence`, `--max-conf-bps`, default 5) above a limit, so the price goes stale instead of tracking a disputed fair. Below the limit the bot could still widen the quote on `conf_bps`.
+ 
+ ## Infra notes [secondary]
+ - Binance in AWS Tokyo (~72ms REST from AWS Seoul).

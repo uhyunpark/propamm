@@ -321,6 +321,26 @@ fn error_names_match_the_program_enum() {
     assert_eq!(c::error_name(6017), None);
 }
 
+/// The web app maps codes to names by position (`web/src/lib/errors.ts`, codes from 6000).
+#[test]
+fn web_error_table_matches_the_program() {
+    let ts = std::fs::read_to_string(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../web/src/lib/errors.ts"
+    ))
+    .unwrap();
+    let web: Vec<&str> = ts
+        .split("{ name: \"")
+        .skip(1)
+        .map(|rest| rest.split('"').next().unwrap())
+        .collect();
+    let program: Vec<&str> = (6000..).map_while(c::error_name).collect();
+    assert_eq!(
+        web, program,
+        "update web/src/lib/errors.ts to match PropAmmError"
+    );
+}
+
 #[test]
 fn swap_event_decodes_the_anchor_encoding() {
     use anchor_lang::Discriminator;

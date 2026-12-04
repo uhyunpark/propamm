@@ -20,6 +20,8 @@ missing_panics_doc = "allow"
 dbg_macro = "warn"
 todo = "warn"
 undocumented_unsafe_blocks = "warn"
+# `clippy.toml` lists the division methods the on-chain crates deny; other crates may use them.
+disallowed_methods = "allow"
 
 [profile.release]
 # Required by Anchor 1.x: arithmetic overflow must panic on-chain.

@@ -1,4 +1,4 @@
-//! WASM bindings for the demo web app. Interface: `docs/demo-contract.md`.
+//! WASM bindings for the demo web app. TypeScript interface: `TS_TYPES` below.
 //!
 //! Every export is a thin wrapper over a plain Rust function in this file, so the logic is
 //! tested natively. u64 values cross the boundary as JS `bigint`, errors as `Error` whose

@@ -1,0 +1,724 @@
+file,line,class,source_or_mechanism,bytes
+CLAUDE.md,1,H,,10
+CLAUDE.md,3,J,one-line orientation,68
+CLAUDE.md,5,H,,12
+CLAUDE.md,6,J,gate instruction (Makefile has the recipe; quiet output now enforced),189
+CLAUDE.md,7,R,Makefile fmt,33
+CLAUDE.md,9,H,,9
+CLAUDE.md,10,J,review scope,74
+CLAUDE.md,11,E,"clippy float_arithmetic, integer_division, disallowed_methods, arithmetic_side_effects",101
+CLAUDE.md,12,E,scripts/policy.sh pins + --locked + PreToolUse cargo-update guard,77
+CLAUDE.md,13,E,.githooks/commit-msg + policy.sh --commits in CI,52
+CLAUDE.md,15,J,routing table to docs (value depends on the docs: ablation),22
+CLAUDE.md,16,J,routing table to docs (value depends on the docs: ablation),27
+CLAUDE.md,17,J,routing table to docs (value depends on the docs: ablation),10
+CLAUDE.md,18,J,routing table to docs (value depends on the docs: ablation),73
+CLAUDE.md,19,J,routing table to docs (value depends on the docs: ablation),67
+CLAUDE.md,20,J,routing table to docs (value depends on the docs: ablation),81
+CLAUDE.md,21,J,routing table to docs (value depends on the docs: ablation),71
+CLAUDE.md,23,R,CLAUDE.md files are auto-loaded,70
+docs/conventions.md,1,H,,14
+docs/conventions.md,3,H,,12
+docs/conventions.md,4,R,Makefile check,107
+docs/conventions.md,5,E,make test/build-sbf print only failures; rustfmt/clippy,75
+docs/conventions.md,6,X,hook now also runs policy; enabled by SessionStart hook,114
+docs/conventions.md,7,R,.claude/settings.json,95
+docs/conventions.md,8,R,Makefile check,42
+docs/conventions.md,9,R,Makefile check,26
+docs/conventions.md,10,J,review process,136
+docs/conventions.md,11,J,review process,97
+docs/conventions.md,13,H,,15
+docs/conventions.md,14,R,"Cargo.toml [workspace.lints], crate #![deny], clippy.toml",33
+docs/conventions.md,15,R,"Cargo.toml [workspace.lints], crate #![deny], clippy.toml",127
+docs/conventions.md,16,R,"Cargo.toml [workspace.lints], crate #![deny], clippy.toml",60
+docs/conventions.md,17,R,"Cargo.toml [workspace.lints], crate #![deny], clippy.toml",113
+docs/conventions.md,18,R,"Cargo.toml [workspace.lints], crate #![deny], clippy.toml",110
+docs/conventions.md,19,R,"Cargo.toml [workspace.lints], crate #![deny], clippy.toml",88
+docs/conventions.md,20,R,"Cargo.toml [workspace.lints], crate #![deny], clippy.toml",63
+docs/conventions.md,21,R,"Cargo.toml [workspace.lints], crate #![deny], clippy.toml",62
+docs/conventions.md,22,R,cargo fmt on stable rejects unstable options,32
+docs/conventions.md,24,H,,8
+docs/conventions.md,25,J,unit suffixes in names,53
+docs/conventions.md,26,E,"clippy float_arithmetic, integer_division, disallowed_methods",60
+docs/conventions.md,27,E,"clippy float_arithmetic, integer_division, disallowed_methods",63
+docs/conventions.md,28,J,ExactIn-only scope,16
+docs/conventions.md,29,R,error.rs files,10
+docs/conventions.md,30,R,error.rs files,23
+docs/conventions.md,31,R,error.rs files,30
+docs/conventions.md,32,X,bot lib uses anyhow in 8 modules,55
+docs/conventions.md,33,E,pinocchio no-log test; Anchor has no msg!,66
+docs/conventions.md,35,H,,9
+docs/conventions.md,36,R,existing test layout,24
+docs/conventions.md,37,R,existing test layout,51
+docs/conventions.md,38,R,existing test layout,35
+docs/conventions.md,39,R,scenarios.rs test names,23
+docs/conventions.md,40,R,scenarios.rs test names,19
+docs/conventions.md,41,R,scenarios.rs test names,18
+docs/conventions.md,42,R,scenarios.rs test names,21
+docs/conventions.md,43,R,scenarios.rs test names,18
+docs/conventions.md,44,R,scenarios.rs test names,26
+docs/conventions.md,46,H,,7
+docs/conventions.md,47,E,".githooks/commit-msg, policy.sh --commits",112
+docs/conventions.md,48,J,small commits,17
+docs/conventions.md,49,E,policy.sh keypair/secret check,68
+docs/conventions.md,51,H,,10
+docs/conventions.md,52,H,,19
+docs/conventions.md,53,H,,19
+docs/conventions.md,54,X,"layout table misses client, wasm, pinocchio",36
+docs/conventions.md,55,X,"layout table misses client, wasm, pinocchio",61
+docs/conventions.md,56,X,"layout table misses client, wasm, pinocchio",46
+docs/conventions.md,57,X,"layout table misses client, wasm, pinocchio",40
+docs/conventions.md,58,X,"layout table misses client, wasm, pinocchio",55
+docs/conventions.md,59,X,"layout table misses client, wasm, pinocchio",22
+docs/conventions.md,60,X,"layout table misses client, wasm, pinocchio",27
+docs/conventions.md,62,R,meta rule,83
+docs/conventions.md,64,H,,7
+docs/conventions.md,65,R,"web/package.json, biome.json, tsconfig.json",44
+docs/conventions.md,66,R,"web/package.json, biome.json, tsconfig.json",21
+docs/conventions.md,68,H,,8
+docs/conventions.md,69,J,docs language,32
+docs/toolchain.md,1,H,,12
+docs/toolchain.md,3,H,,8
+docs/toolchain.md,4,R,rust-toolchain.toml; Makefile,50
+docs/toolchain.md,5,R,rust-toolchain.toml; Makefile,59
+docs/toolchain.md,7,H,,8
+docs/toolchain.md,8,H,,28
+docs/toolchain.md,9,H,,28
+docs/toolchain.md,10,E,Cargo.toml pins + policy.sh exact-pin check,93
+docs/toolchain.md,11,E,Cargo.toml pins + policy.sh exact-pin check,21
+docs/toolchain.md,12,E,Cargo.toml pins + policy.sh exact-pin check,49
+docs/toolchain.md,13,E,Cargo.toml pins + policy.sh exact-pin check,30
+docs/toolchain.md,14,E,Cargo.toml pins + policy.sh exact-pin check,66
+docs/toolchain.md,15,E,make wasm CLI==lockfile check,217
+docs/toolchain.md,16,R,Anchor.toml [toolchain],137
+docs/toolchain.md,18,H,,34
+docs/toolchain.md,19,E,scripts/install-toolchain.sh (make toolchain),156
+docs/toolchain.md,20,E,scripts/install-toolchain.sh (make toolchain),177
+docs/toolchain.md,21,E,scripts/install-toolchain.sh (make toolchain),213
+docs/toolchain.md,22,E,scripts/install-toolchain.sh (make toolchain),288
+docs/toolchain.md,23,R,Makefile pins --tools-version v1.57,313
+docs/toolchain.md,24,R,Makefile comment,43
+docs/toolchain.md,25,X,scaffolding history,329
+docs/toolchain.md,26,R,works; nothing to do,357
+docs/toolchain.md,28,H,,52
+docs/toolchain.md,29,R,compiler (types unify),153
+docs/toolchain.md,30,R,compiler (types unify),37
+docs/toolchain.md,32,H,,16
+docs/toolchain.md,33,R,Cargo.toml git rev + deny.toml comment,107
+docs/toolchain.md,34,R,Cargo.toml git rev + deny.toml comment,108
+docs/toolchain.md,35,R,Cargo.toml git rev + deny.toml comment,33
+docs/toolchain.md,36,R,Cargo.toml git rev + deny.toml comment,122
+docs/toolchain.md,37,R,Cargo.toml git rev + deny.toml comment,129
+docs/toolchain.md,38,R,Cargo.toml git rev + deny.toml comment,115
+docs/toolchain.md,39,E,"--locked, policy.sh, PreToolUse guard",92
+docs/toolchain.md,40,J,LiteSVM warp_to_slot gotcha,144
+docs/toolchain.md,41,E,tests/layout.rs size/align asserts,58
+docs/toolchain.md,42,R,Cargo.toml comment; anchor build fails otherwise,89
+docs/toolchain.md,44,H,,44
+docs/toolchain.md,45,R,lib.rs attrs with comments; Cargo.toml features,62
+docs/toolchain.md,46,R,lib.rs attrs with comments; Cargo.toml features,122
+docs/toolchain.md,47,R,lib.rs attrs with comments; Cargo.toml features,62
+docs/toolchain.md,48,R,lib.rs attrs with comments; Cargo.toml features,158
+docs/toolchain.md,49,R,lib.rs attrs with comments; Cargo.toml features,89
+docs/toolchain.md,51,H,,8
+docs/toolchain.md,52,R,Makefile wasm; smoke.ts,256
+docs/toolchain.md,53,R,Makefile wasm; smoke.ts,127
+docs/toolchain.md,54,R,Makefile wasm; smoke.ts,101
+docs/toolchain.md,56,H,,36
+docs/toolchain.md,57,R,Makefile mutants/deny,146
+docs/toolchain.md,58,R,Makefile mutants/deny,47
+docs/toolchain.md,60,H,,20
+docs/toolchain.md,61,H,,40
+docs/toolchain.md,63,H,,21
+docs/toolchain.md,64,H,,21
+docs/toolchain.md,65,X,none of these advisories appear; 16 others do,41
+docs/toolchain.md,66,X,none of these advisories appear; 16 others do,38
+docs/toolchain.md,67,X,none of these advisories appear; 16 others do,41
+docs/toolchain.md,68,X,none of these advisories appear; 16 others do,43
+docs/toolchain.md,69,X,none of these advisories appear; 16 others do,37
+docs/toolchain.md,71,X,none of these advisories appear; 16 others do,58
+docs/toolchain.md,73,H,,29
+docs/toolchain.md,74,R,programs/propamm/src/fast.rs,78
+docs/toolchain.md,75,R,programs/propamm/src/fast.rs,94
+docs/toolchain.md,76,R,programs/propamm/src/fast.rs,56
+docs/toolchain.md,77,R,programs/propamm/src/fast.rs,18
+docs/toolchain.md,79,H,,18
+docs/toolchain.md,80,R,"Makefile, Cargo.toml comments",199
+docs/toolchain.md,81,R,"Makefile, Cargo.toml comments",143
+docs/toolchain.md,82,R,"Makefile, Cargo.toml comments",102
+docs/toolchain.md,83,R,"Makefile, Cargo.toml comments",86
+docs/toolchain.md,84,R,"Makefile, Cargo.toml comments",65
+docs/toolchain.md,85,R,"Makefile, Cargo.toml comments",237
+docs/toolchain.md,87,H,,21
+docs/toolchain.md,88,R,chain.rs backoff; run --help,489
+docs/toolchain.md,89,R,chain.rs backoff; run --help,183
+docs/toolchain.md,90,J,record: devnet 429 run,99
+docs/toolchain.md,91,R,tools.rs setup resume,415
+docs/demo-contract.md,1,H,,26
+docs/demo-contract.md,3,E,contract.generated.ts + tsc (web-check),96
+docs/demo-contract.md,5,H,,30
+docs/demo-contract.md,6,R,Makefile wasm; wasm lib.rs,539
+docs/demo-contract.md,8,R,TS_TYPES in crates/wasm/src/lib.rs,6
+docs/demo-contract.md,9,R,TS_TYPES in crates/wasm/src/lib.rs,76
+docs/demo-contract.md,10,R,TS_TYPES in crates/wasm/src/lib.rs,23
+docs/demo-contract.md,11,R,TS_TYPES in crates/wasm/src/lib.rs,120
+docs/demo-contract.md,12,R,TS_TYPES in crates/wasm/src/lib.rs,68
+docs/demo-contract.md,13,R,TS_TYPES in crates/wasm/src/lib.rs,84
+docs/demo-contract.md,14,R,TS_TYPES in crates/wasm/src/lib.rs,103
+docs/demo-contract.md,15,R,TS_TYPES in crates/wasm/src/lib.rs,2
+docs/demo-contract.md,16,R,TS_TYPES in crates/wasm/src/lib.rs,106
+docs/demo-contract.md,17,R,TS_TYPES in crates/wasm/src/lib.rs,117
+docs/demo-contract.md,18,R,TS_TYPES in crates/wasm/src/lib.rs,124
+docs/demo-contract.md,19,R,TS_TYPES in crates/wasm/src/lib.rs,100
+docs/demo-contract.md,20,R,TS_TYPES in crates/wasm/src/lib.rs,86
+docs/demo-contract.md,21,R,TS_TYPES in crates/wasm/src/lib.rs,115
+docs/demo-contract.md,22,R,TS_TYPES in crates/wasm/src/lib.rs,101
+docs/demo-contract.md,23,R,TS_TYPES in crates/wasm/src/lib.rs,4
+docs/demo-contract.md,25,H,,68
+docs/demo-contract.md,26,R,serve.rs CORS consts + tests,87
+docs/demo-contract.md,28,E,contract.generated.ts + tsc,163
+docs/demo-contract.md,29,E,contract.generated.ts + tsc,33
+docs/demo-contract.md,30,E,contract.generated.ts + tsc,1123
+docs/demo-contract.md,31,E,contract.generated.ts + tsc,183
+docs/demo-contract.md,32,E,contract.generated.ts + tsc,213
+docs/demo-contract.md,33,R,serve.rs control/faucet handlers + tests,584
+docs/demo-contract.md,34,R,serve.rs control/faucet handlers + tests,376
+docs/demo-contract.md,36,R,"serve.rs tests (bind, Origin, Host)",356
+docs/demo-contract.md,38,H,,16
+docs/demo-contract.md,39,R,web/package.json,311
+docs/demo-contract.md,41,R,client builders + parity tests,215
+docs/design-onchain.md,1,H,,18
+docs/design-onchain.md,3,H,,18
+docs/design-onchain.md,4,R,"pricing state.rs, layout.rs, initialize.rs",163
+docs/design-onchain.md,5,R,"pricing state.rs, layout.rs, initialize.rs",149
+docs/design-onchain.md,6,R,"pricing state.rs, layout.rs, initialize.rs",204
+docs/design-onchain.md,7,R,"pricing state.rs, layout.rs, initialize.rs",46
+docs/design-onchain.md,8,R,"pricing state.rs, layout.rs, initialize.rs",23
+docs/design-onchain.md,9,R,"pricing state.rs, layout.rs, initialize.rs",76
+docs/design-onchain.md,10,R,"pricing state.rs, layout.rs, initialize.rs",53
+docs/design-onchain.md,11,R,"pricing state.rs, layout.rs, initialize.rs",57
+docs/design-onchain.md,12,R,"pricing state.rs, layout.rs, initialize.rs",95
+docs/design-onchain.md,13,R,"pricing state.rs, layout.rs, initialize.rs",39
+docs/design-onchain.md,14,R,"pricing state.rs, layout.rs, initialize.rs",102
+docs/design-onchain.md,15,R,"pricing state.rs, layout.rs, initialize.rs",16
+docs/design-onchain.md,16,R,"pricing state.rs, layout.rs, initialize.rs",33
+docs/design-onchain.md,17,R,"pricing state.rs, layout.rs, initialize.rs",33
+docs/design-onchain.md,18,R,"pricing state.rs, layout.rs, initialize.rs",77
+docs/design-onchain.md,19,R,"pricing state.rs, layout.rs, initialize.rs",29
+docs/design-onchain.md,20,R,"pricing state.rs, layout.rs, initialize.rs",95
+docs/design-onchain.md,22,H,,9
+docs/design-onchain.md,23,H,,25
+docs/design-onchain.md,24,H,,25
+docs/design-onchain.md,25,R,account constraints + state.rs comments + role tests,99
+docs/design-onchain.md,26,R,account constraints + state.rs comments + role tests,110
+docs/design-onchain.md,28,R,account constraints + state.rs comments + role tests,90
+docs/design-onchain.md,29,R,account constraints + state.rs comments + role tests,218
+docs/design-onchain.md,30,R,account constraints + state.rs comments + role tests,151
+docs/design-onchain.md,32,H,,16
+docs/design-onchain.md,33,H,,29
+docs/design-onchain.md,34,H,,29
+docs/design-onchain.md,35,R,"instruction handlers, error.rs, tests",155
+docs/design-onchain.md,36,R,"instruction handlers, error.rs, tests",31
+docs/design-onchain.md,37,R,"instruction handlers, error.rs, tests",32
+docs/design-onchain.md,38,R,"instruction handlers, error.rs, tests",70
+docs/design-onchain.md,39,R,"instruction handlers, error.rs, tests",40
+docs/design-onchain.md,40,R,"instruction handlers, error.rs, tests",40
+docs/design-onchain.md,41,R,"instruction handlers, error.rs, tests",35
+docs/design-onchain.md,42,R,"instruction handlers, error.rs, tests",83
+docs/design-onchain.md,43,R,"instruction handlers, error.rs, tests",32
+docs/design-onchain.md,45,R,"instruction handlers, error.rs, tests",363
+docs/design-onchain.md,46,R,"instruction handlers, error.rs, tests",600
+docs/design-onchain.md,47,R,"instruction handlers, error.rs, tests",204
+docs/design-onchain.md,48,R,"instruction handlers, error.rs, tests",313
+docs/design-onchain.md,50,R,"instruction handlers, error.rs, tests",448
+docs/design-onchain.md,51,R,"instruction handlers, error.rs, tests",198
+docs/design-onchain.md,52,R,"instruction handlers, error.rs, tests",426
+docs/design-onchain.md,53,R,"instruction handlers, error.rs, tests",242
+docs/design-onchain.md,54,R,"instruction handlers, error.rs, tests",170
+docs/design-onchain.md,55,R,"instruction handlers, error.rs, tests",112
+docs/design-onchain.md,56,R,"instruction handlers, error.rs, tests",362
+docs/design-onchain.md,58,H,,9
+docs/design-onchain.md,59,R,swap.rs + swap tests,137
+docs/design-onchain.md,60,R,swap.rs + swap tests,346
+docs/design-onchain.md,61,R,swap.rs + swap tests,315
+docs/design-onchain.md,62,R,swap.rs + swap tests,175
+docs/design-onchain.md,63,R,swap.rs + swap tests,208
+docs/design-onchain.md,64,R,swap.rs + swap tests,267
+docs/design-onchain.md,65,R,swap.rs + swap tests,47
+docs/design-onchain.md,67,H,,7
+docs/design-onchain.md,68,R,compute_units tests assert and print,204
+docs/design-onchain.md,70,R,compute_units tests assert and print,73
+docs/design-onchain.md,71,R,compute_units tests assert and print,342
+docs/design-onchain.md,72,R,compute_units tests assert and print,119
+docs/design-onchain.md,74,H,,11
+docs/design-onchain.md,75,R,ladder.rs module docs + properties.rs,162
+docs/design-onchain.md,76,R,ladder.rs module docs + properties.rs,83
+docs/design-onchain.md,77,R,ladder.rs module docs + properties.rs,85
+docs/design-onchain.md,79,R,ladder.rs module docs + properties.rs,7
+docs/design-onchain.md,80,R,ladder.rs module docs + properties.rs,98
+docs/design-onchain.md,81,R,ladder.rs module docs + properties.rs,92
+docs/design-onchain.md,82,R,ladder.rs module docs + properties.rs,87
+docs/design-onchain.md,84,R,ladder.rs module docs + properties.rs,7
+docs/design-onchain.md,85,R,ladder.rs module docs + properties.rs,150
+docs/design-onchain.md,86,R,ladder.rs module docs + properties.rs,75
+docs/design-onchain.md,87,R,ladder.rs module docs + properties.rs,150
+docs/design-onchain.md,88,R,ladder.rs module docs + properties.rs,48
+docs/design-onchain.md,90,R,ladder.rs module docs + properties.rs,25
+docs/design-onchain.md,91,R,ladder.rs module docs + properties.rs,10
+docs/design-onchain.md,92,R,ladder.rs module docs + properties.rs,27
+docs/design-onchain.md,93,R,ladder.rs module docs + properties.rs,28
+docs/design-onchain.md,94,R,ladder.rs module docs + properties.rs,56
+docs/design-onchain.md,95,R,ladder.rs module docs + properties.rs,84
+docs/design-onchain.md,96,R,ladder.rs module docs + properties.rs,41
+docs/design-onchain.md,97,R,ladder.rs module docs + properties.rs,43
+docs/design-onchain.md,99,R,ladder.rs module docs + properties.rs,183
+docs/design-onchain.md,101,H,,24
+docs/design-onchain.md,102,J,anti-splitting rationale,12
+docs/design-onchain.md,103,J,anti-splitting rationale,165
+docs/design-onchain.md,104,J,anti-splitting rationale,58
+docs/design-onchain.md,106,J,anti-splitting rationale,95
+docs/design-onchain.md,108,H,,10
+docs/design-onchain.md,109,R,handlers + tests,120
+docs/design-onchain.md,110,R,handlers + tests,110
+docs/design-onchain.md,111,R,handlers + tests,51
+docs/design-onchain.md,112,R,handlers + tests,93
+docs/design-onchain.md,114,H,,22
+docs/design-onchain.md,115,R,roll_window doc comment (moved),315
+docs/design-onchain.md,116,R,window.rs/state.rs/initialize comments,274
+docs/design-onchain.md,117,R,window.rs/state.rs/initialize comments,239
+docs/design-onchain.md,118,R,update_price doc comment (moved),207
+docs/design-onchain.md,119,R,swap.rs comments + tests,302
+docs/design-onchain.md,120,R,swap.rs comments + tests,114
+docs/design-onchain.md,121,J,no admin rotation in v1,123
+docs/design-onchain.md,122,R,scenarios.rs bound comment + tests,622
+docs/design-onchain.md,123,R,update_price doc comment (moved) + runbook scenario,215
+docs/design-onchain.md,124,R,state.rs consts + tests,210
+docs/design-onchain.md,126,H,,21
+docs/design-onchain.md,127,R,swap.rs + named tests,460
+docs/design-onchain.md,129,R,swap.rs + named tests,102
+docs/design-onchain.md,130,R,swap.rs + named tests,219
+docs/design-onchain.md,131,R,swap.rs + named tests,66
+docs/design-onchain.md,132,R,swap.rs + named tests,39
+docs/design-onchain.md,133,R,swap.rs + named tests,19
+docs/design-onchain.md,134,R,swap.rs + named tests,86
+docs/design-onchain.md,135,R,swap.rs + named tests,76
+docs/design-onchain.md,137,H,,20
+docs/design-onchain.md,138,R,scenarios.rs (--nocapture prints the table),250
+docs/design-onchain.md,140,R,scenarios.rs (--nocapture prints the table),40
+docs/design-onchain.md,141,R,scenarios.rs (--nocapture prints the table),14
+docs/design-onchain.md,142,R,scenarios.rs (--nocapture prints the table),148
+docs/design-onchain.md,143,R,scenarios.rs (--nocapture prints the table),185
+docs/design-onchain.md,144,R,scenarios.rs (--nocapture prints the table),141
+docs/design-onchain.md,145,R,scenarios.rs (--nocapture prints the table),148
+docs/design-onchain.md,146,R,scenarios.rs (--nocapture prints the table),151
+docs/design-onchain.md,147,R,scenarios.rs (--nocapture prints the table),127
+docs/design-onchain.md,148,R,scenarios.rs (--nocapture prints the table),131
+docs/design-onchain.md,150,R,scenarios.rs (--nocapture prints the table),436
+docs/design-onchain.md,151,R,scenarios.rs (--nocapture prints the table),177
+docs/design-onchain.md,153,H,,22
+docs/design-onchain.md,154,J,per-network slot time guidance,32
+docs/design-onchain.md,155,J,per-network slot time guidance,59
+docs/design-onchain.md,156,J,per-network slot time guidance,76
+docs/design-onchain.md,157,J,per-network slot time guidance,60
+docs/design-onchain.md,158,J,per-network slot time guidance,52
+docs/design-onchain.md,160,H,,15
+docs/design-onchain.md,161,J,write-lock tradeoff,32
+docs/design-onchain.md,162,J,write-lock tradeoff,46
+docs/design-onchain.md,163,J,write-lock tradeoff,57
+docs/design-onchain.md,165,H,,19
+docs/design-onchain.md,166,H,,27
+docs/design-onchain.md,167,H,,27
+docs/design-onchain.md,168,J,record: external CU research,95
+docs/design-onchain.md,169,J,record: external CU research,51
+docs/design-onchain.md,170,J,record: external CU research,56
+docs/design-onchain.md,171,J,record: external CU research,49
+docs/design-onchain.md,172,J,record: external CU research,61
+docs/design-onchain.md,173,J,record: external CU research,60
+docs/design-onchain.md,174,J,record: external CU research,52
+docs/design-onchain.md,176,J,record: external CU research,39
+docs/design-onchain.md,177,J,record: external CU research,92
+docs/design-onchain.md,179,H,,13
+docs/design-onchain.md,180,R,"fast.rs, pinocchio lib.rs, tests",173
+docs/design-onchain.md,182,R,"fast.rs, pinocchio lib.rs, tests",50
+docs/design-onchain.md,183,R,"fast.rs, pinocchio lib.rs, tests",391
+docs/design-onchain.md,184,R,"fast.rs, pinocchio lib.rs, tests",208
+docs/design-onchain.md,185,R,"fast.rs, pinocchio lib.rs, tests",210
+docs/design-onchain.md,186,R,"fast.rs, pinocchio lib.rs, tests",454
+docs/design-onchain.md,187,R,"fast.rs, pinocchio lib.rs, tests",148
+docs/design-onchain.md,188,R,"fast.rs, pinocchio lib.rs, tests",181
+docs/design-onchain.md,189,R,"fast.rs, pinocchio lib.rs, tests",201
+docs/design-onchain.md,190,R,"fast.rs, pinocchio lib.rs, tests",149
+docs/design-onchain.md,191,R,"fast.rs, pinocchio lib.rs, tests",268
+docs/design-onchain.md,192,R,"fast.rs, pinocchio lib.rs, tests",206
+docs/design-onchain.md,194,H,,153
+docs/design-onchain.md,196,H,,56
+docs/design-onchain.md,197,H,,18
+docs/design-onchain.md,198,R,cu_ladder prints and asserts,51
+docs/design-onchain.md,199,R,cu_ladder prints and asserts,32
+docs/design-onchain.md,200,R,cu_ladder prints and asserts,33
+docs/design-onchain.md,201,R,cu_ladder prints and asserts,33
+docs/design-onchain.md,202,R,cu_ladder prints and asserts,34
+docs/design-onchain.md,203,R,cu_ladder prints and asserts,33
+docs/design-onchain.md,204,R,cu_ladder prints and asserts,34
+docs/design-onchain.md,205,R,cu_ladder prints and asserts,39
+docs/design-onchain.md,206,R,cu_ladder prints and asserts,50
+docs/design-onchain.md,207,R,cu_ladder prints and asserts,51
+docs/design-onchain.md,208,R,cu_ladder prints and asserts,50
+docs/design-onchain.md,209,R,cu_ladder prints and asserts,51
+docs/design-onchain.md,211,R,cu_ladder prints and asserts,261
+docs/design-onchain.md,212,R,cu_ladder prints and asserts,84
+docs/design-onchain.md,213,R,cu_ladder prints and asserts,174
+docs/design-onchain.md,214,R,cu_ladder prints and asserts,495
+docs/design-onchain.md,215,R,cu_ladder prints and asserts,319
+docs/design-onchain.md,216,R,cu_ladder prints and asserts,146
+docs/design-onchain.md,217,R,cu_ladder prints and asserts,164
+docs/design-onchain.md,218,R,cu_ladder prints and asserts,186
+docs/design-onchain.md,219,R,cu_ladder prints and asserts,162
+docs/design-onchain.md,221,H,,41
+docs/design-onchain.md,222,R,checks.rs,243
+docs/design-onchain.md,224,H,,66
+docs/design-onchain.md,225,H,,14
+docs/design-onchain.md,226,R,"checks.rs, rent.rs docs, differential tests",53
+docs/design-onchain.md,227,R,"checks.rs, rent.rs docs, differential tests",123
+docs/design-onchain.md,228,R,"checks.rs, rent.rs docs, differential tests",70
+docs/design-onchain.md,229,R,"checks.rs, rent.rs docs, differential tests",39
+docs/design-onchain.md,230,R,"checks.rs, rent.rs docs, differential tests",50
+docs/design-onchain.md,231,R,"checks.rs, rent.rs docs, differential tests",88
+docs/design-onchain.md,232,R,"checks.rs, rent.rs docs, differential tests",55
+docs/design-onchain.md,233,R,"checks.rs, rent.rs docs, differential tests",170
+docs/design-onchain.md,234,R,"checks.rs, rent.rs docs, differential tests",90
+docs/design-onchain.md,235,R,"checks.rs, rent.rs docs, differential tests",123
+docs/design-onchain.md,236,R,"checks.rs, rent.rs docs, differential tests",101
+docs/design-onchain.md,237,R,"checks.rs, rent.rs docs, differential tests",112
+docs/design-onchain.md,238,R,"checks.rs, rent.rs docs, differential tests",80
+docs/design-onchain.md,239,R,"checks.rs, rent.rs docs, differential tests",91
+docs/design-onchain.md,240,R,"checks.rs, rent.rs docs, differential tests",121
+docs/design-onchain.md,241,R,"checks.rs, rent.rs docs, differential tests",140
+docs/design-onchain.md,242,R,"checks.rs, rent.rs docs, differential tests",131
+docs/design-onchain.md,243,R,"checks.rs, rent.rs docs, differential tests",125
+docs/design-onchain.md,244,R,"checks.rs, rent.rs docs, differential tests",131
+docs/design-onchain.md,245,R,"checks.rs, rent.rs docs, differential tests",165
+docs/design-onchain.md,246,R,"checks.rs, rent.rs docs, differential tests",83
+docs/design-onchain.md,248,R,"checks.rs, rent.rs docs, differential tests",847
+docs/design-onchain.md,250,R,"checks.rs, rent.rs docs, differential tests",226
+docs/design-onchain.md,252,R,market_size_bounds; no-log test,36
+docs/design-onchain.md,253,R,market_size_bounds; no-log test,149
+docs/design-onchain.md,254,R,market_size_bounds; no-log test,346
+docs/design-onchain.md,255,R,market_size_bounds; no-log test,105
+docs/design-onchain.md,256,R,market_size_bounds; no-log test,116
+docs/design-onchain.md,258,R,pinocchio.rs header,1128
+docs/design-onchain.md,260,H,,28
+docs/design-onchain.md,261,J,record: reference implementation,37
+docs/design-onchain.md,262,J,record: reference implementation,94
+docs/design-onchain.md,264,H,,22
+docs/design-onchain.md,265,R,jupiter-sdk lib.rs + parity tests,272
+docs/design-onchain.md,266,R,jupiter-sdk lib.rs + parity tests,244
+docs/design-onchain.md,267,R,jupiter-sdk lib.rs + parity tests,242
+docs/design-onchain.md,268,R,jupiter-sdk lib.rs + parity tests,204
+docs/design-oracle.md,1,H,,17
+docs/design-oracle.md,3,H,,13
+docs/design-oracle.md,4,J,oracle principle,110
+docs/design-oracle.md,5,J,oracle principle,149
+docs/design-oracle.md,6,R,pyth.rs header,85
+docs/design-oracle.md,8,H,,15
+docs/design-oracle.md,9,H,,26
+docs/design-oracle.md,10,H,,26
+docs/design-oracle.md,11,R,feeds.rs table; fair.rs ignores Coinbase,121
+docs/design-oracle.md,12,R,feeds.rs table; fair.rs ignores Coinbase,152
+docs/design-oracle.md,13,R,feeds.rs table; fair.rs ignores Coinbase,50
+docs/design-oracle.md,14,R,feeds.rs table; fair.rs ignores Coinbase,221
+docs/design-oracle.md,15,R,feeds.rs table; fair.rs ignores Coinbase,160
+docs/design-oracle.md,16,R,feeds.rs table; fair.rs ignores Coinbase,122
+docs/design-oracle.md,18,J,KRW venues unsuitable,79
+docs/design-oracle.md,20,H,,17
+docs/design-oracle.md,21,R,fair.rs,60
+docs/design-oracle.md,22,R,fair.rs,71
+docs/design-oracle.md,24,H,,9
+docs/design-oracle.md,25,R,fair.rs,32
+docs/design-oracle.md,26,R,fair.rs,38
+docs/design-oracle.md,27,R,fair.rs,88
+docs/design-oracle.md,28,R,fair.rs,45
+docs/design-oracle.md,29,J,basis pitfalls,12
+docs/design-oracle.md,30,J,basis pitfalls,33
+docs/design-oracle.md,31,J,basis pitfalls,38
+docs/design-oracle.md,32,J,basis pitfalls,50
+docs/design-oracle.md,34,H,,18
+docs/design-oracle.md,35,R,fair.rs,72
+docs/design-oracle.md,36,R,fair.rs,79
+docs/design-oracle.md,37,R,fair.rs,68
+docs/design-oracle.md,38,R,fair.rs,31
+docs/design-oracle.md,39,R,fair.rs,71
+docs/design-oracle.md,41,R,fair.rs,9
+docs/design-oracle.md,42,R,fair.rs,32
+docs/design-oracle.md,43,R,fair.rs,49
+docs/design-oracle.md,45,H,,18
+docs/design-oracle.md,46,R,publish.rs,83
+docs/design-oracle.md,47,R,publish.rs,27
+docs/design-oracle.md,49,H,,22
+docs/design-oracle.md,50,R,eval.rs,44
+docs/design-oracle.md,51,R,eval.rs,102
+docs/design-oracle.md,52,R,eval.rs,47
+docs/design-oracle.md,53,R,eval.rs,51
+docs/design-oracle.md,54,R,eval.rs,40
+docs/design-oracle.md,55,R,eval.rs,57
+docs/design-oracle.md,56,R,eval.rs,81
+docs/design-oracle.md,57,R,eval.rs,52
+docs/design-oracle.md,58,R,eval.rs,49
+docs/design-oracle.md,59,R,eval.rs,36
+docs/design-oracle.md,61,H,,27
+docs/design-oracle.md,62,J,record: venue locations,52
+docs/design-oracle.md,63,J,record: venue locations,61
+docs/design-oracle.md,64,J,record: venue locations,35
+docs/design-oracle.md,65,J,record: venue locations,105
+docs/design-oracle.md,66,J,record: venue locations,100
+docs/design-oracle.md,68,H,,20
+docs/design-oracle.md,69,R,"recorder.rs, feeds.rs",106
+docs/design-oracle.md,70,R,"recorder.rs, feeds.rs",78
+docs/design-oracle.md,71,R,"recorder.rs, feeds.rs",143
+docs/design-oracle.md,72,R,"recorder.rs, feeds.rs",176
+docs/design-oracle.md,73,R,"recorder.rs, feeds.rs",116
+docs/design-oracle.md,75,H,,41
+docs/design-oracle.md,76,J,record: endpoint probe,64
+docs/design-oracle.md,77,J,record: endpoint probe,188
+docs/design-oracle.md,78,J,record: endpoint probe,111
+docs/design-oracle.md,79,J,record: endpoint probe,89
+docs/design-oracle.md,80,J,record: endpoint probe,179
+docs/design-oracle.md,81,J,record: endpoint probe,84
+docs/design-oracle.md,83,H,,18
+docs/design-oracle.md,84,R,main.rs CLI,190
+docs/design-oracle.md,86,H,,12
+docs/design-oracle.md,87,R,parse.rs,180
+docs/design-oracle.md,88,R,parse.rs,260
+docs/design-oracle.md,89,R,parse.rs,124
+docs/design-oracle.md,90,R,parse.rs,111
+docs/design-oracle.md,91,R,parse.rs,55
+docs/design-oracle.md,93,H,,12
+docs/design-oracle.md,94,H,,22
+docs/design-oracle.md,95,H,,10
+docs/design-oracle.md,96,R,"FairParams defaults, fair.rs",104
+docs/design-oracle.md,97,R,"FairParams defaults, fair.rs",119
+docs/design-oracle.md,98,R,"FairParams defaults, fair.rs",149
+docs/design-oracle.md,99,R,"FairParams defaults, fair.rs",78
+docs/design-oracle.md,100,R,"FairParams defaults, fair.rs",78
+docs/design-oracle.md,101,R,"FairParams defaults, fair.rs",176
+docs/design-oracle.md,102,R,"FairParams defaults, fair.rs",132
+docs/design-oracle.md,103,R,"FairParams defaults, fair.rs",90
+docs/design-oracle.md,105,R,fair.rs comments + tests,34
+docs/design-oracle.md,106,R,fair.rs comments + tests,161
+docs/design-oracle.md,107,R,fair.rs comments + tests,67
+docs/design-oracle.md,108,J,widen the quote on conf_bps (not built),206
+docs/design-oracle.md,109,R,fair.rs comments + tests,143
+docs/design-oracle.md,110,R,fair.rs comments + tests,77
+docs/design-oracle.md,112,H,,22
+docs/design-oracle.md,113,R,eval.rs,218
+docs/design-oracle.md,114,R,eval.rs,214
+docs/design-oracle.md,115,R,eval.rs,150
+docs/design-oracle.md,116,R,eval.rs,228
+docs/design-oracle.md,117,R,eval.rs,88
+docs/design-oracle.md,118,R,eval.rs,482
+docs/design-oracle.md,119,R,eval.rs,140
+docs/design-oracle.md,121,H,,12
+docs/design-oracle.md,122,J,findings and their conclusions,340
+docs/design-oracle.md,123,J,findings and their conclusions,223
+docs/design-oracle.md,124,J,findings and their conclusions,416
+docs/design-oracle.md,125,J,findings and their conclusions,385
+docs/design-oracle.md,126,J,findings and their conclusions,373
+docs/design-oracle.md,127,J,findings and their conclusions,358
+docs/design-oracle.md,129,H,,14
+docs/design-oracle.md,130,R,"run.rs, publish.rs headers",144
+docs/design-oracle.md,132,H,,48
+docs/design-oracle.md,133,R,publish.rs docs + tests,287
+docs/design-oracle.md,134,R,publish.rs docs + tests,151
+docs/design-oracle.md,135,R,publish.rs docs + tests,292
+docs/design-oracle.md,136,R,publish.rs docs + tests,288
+docs/design-oracle.md,137,R,publish.rs docs + tests,92
+docs/design-oracle.md,138,R,Hold::Halted doc comment (moved),334
+docs/design-oracle.md,140,H,,29
+docs/design-oracle.md,141,R,pyth.rs,268
+docs/design-oracle.md,142,R,pyth.rs,285
+docs/design-oracle.md,143,J,record: Hermes 401,147
+docs/design-oracle.md,145,H,,17
+docs/design-oracle.md,146,R,"run.rs, chain.rs",301
+docs/design-oracle.md,147,R,"run.rs, chain.rs",220
+docs/design-oracle.md,149,H,,100
+docs/design-oracle.md,150,J,record: localnet run,137
+docs/design-oracle.md,151,J,record: localnet run,213
+docs/design-oracle.md,152,J,record: localnet run,227
+docs/design-oracle.md,153,J,record: localnet run,136
+docs/design-oracle.md,154,J,record: localnet run,163
+docs/design-oracle.md,156,H,,19
+docs/design-oracle.md,157,J,record: devnet run,334
+docs/design-oracle.md,159,J,record: devnet run,19
+docs/design-oracle.md,160,J,record: devnet run,10
+docs/design-oracle.md,161,J,record: devnet run,82
+docs/design-oracle.md,162,J,record: devnet run,93
+docs/design-oracle.md,163,J,record: devnet run,133
+docs/design-oracle.md,164,J,record: devnet run,141
+docs/design-oracle.md,165,J,record: devnet run,45
+docs/design-oracle.md,166,J,record: devnet run,96
+docs/design-oracle.md,168,J,record: devnet run,310
+docs/design-oracle.md,169,J,record: devnet run,104
+docs/design-oracle.md,170,J,record: devnet run,158
+docs/eval/2026-10-05.md,1,J,record: generated eval report (data not in repo),24
+docs/eval/2026-10-05.md,3,J,record: generated eval report (data not in repo),138
+docs/eval/2026-10-05.md,4,J,record: generated eval report (data not in repo),114
+docs/eval/2026-10-05.md,5,J,record: generated eval report (data not in repo),159
+docs/eval/2026-10-05.md,6,J,record: generated eval report (data not in repo),185
+docs/eval/2026-10-05.md,8,J,record: generated eval report (data not in repo),34
+docs/eval/2026-10-05.md,10,J,record: generated eval report (data not in repo),60
+docs/eval/2026-10-05.md,11,J,record: generated eval report (data not in repo),45
+docs/eval/2026-10-05.md,12,J,record: generated eval report (data not in repo),71
+docs/eval/2026-10-05.md,13,J,record: generated eval report (data not in repo),73
+docs/eval/2026-10-05.md,14,J,record: generated eval report (data not in repo),70
+docs/eval/2026-10-05.md,15,J,record: generated eval report (data not in repo),70
+docs/eval/2026-10-05.md,16,J,record: generated eval report (data not in repo),73
+docs/eval/2026-10-05.md,17,J,record: generated eval report (data not in repo),75
+docs/eval/2026-10-05.md,18,J,record: generated eval report (data not in repo),72
+docs/eval/2026-10-05.md,19,J,record: generated eval report (data not in repo),72
+docs/eval/2026-10-05.md,20,J,record: generated eval report (data not in repo),72
+docs/eval/2026-10-05.md,21,J,record: generated eval report (data not in repo),74
+docs/eval/2026-10-05.md,22,J,record: generated eval report (data not in repo),71
+docs/eval/2026-10-05.md,23,J,record: generated eval report (data not in repo),71
+docs/eval/2026-10-05.md,24,J,record: generated eval report (data not in repo),66
+docs/eval/2026-10-05.md,25,J,record: generated eval report (data not in repo),68
+docs/eval/2026-10-05.md,26,J,record: generated eval report (data not in repo),65
+docs/eval/2026-10-05.md,27,J,record: generated eval report (data not in repo),65
+docs/eval/2026-10-05.md,28,J,record: generated eval report (data not in repo),69
+docs/eval/2026-10-05.md,29,J,record: generated eval report (data not in repo),71
+docs/eval/2026-10-05.md,30,J,record: generated eval report (data not in repo),68
+docs/eval/2026-10-05.md,31,J,record: generated eval report (data not in repo),68
+docs/eval/2026-10-05.md,32,J,record: generated eval report (data not in repo),70
+docs/eval/2026-10-05.md,33,J,record: generated eval report (data not in repo),72
+docs/eval/2026-10-05.md,34,J,record: generated eval report (data not in repo),69
+docs/eval/2026-10-05.md,35,J,record: generated eval report (data not in repo),69
+docs/eval/2026-10-05.md,36,J,record: generated eval report (data not in repo),72
+docs/eval/2026-10-05.md,37,J,record: generated eval report (data not in repo),74
+docs/eval/2026-10-05.md,38,J,record: generated eval report (data not in repo),71
+docs/eval/2026-10-05.md,39,J,record: generated eval report (data not in repo),71
+docs/eval/2026-10-05.md,40,J,record: generated eval report (data not in repo),79
+docs/eval/2026-10-05.md,41,J,record: generated eval report (data not in repo),81
+docs/eval/2026-10-05.md,42,J,record: generated eval report (data not in repo),78
+docs/eval/2026-10-05.md,43,J,record: generated eval report (data not in repo),78
+docs/eval/2026-10-05.md,45,J,record: generated eval report (data not in repo),43
+docs/eval/2026-10-05.md,47,J,record: generated eval report (data not in repo),45
+docs/eval/2026-10-05.md,48,J,record: generated eval report (data not in repo),30
+docs/eval/2026-10-05.md,49,J,record: generated eval report (data not in repo),77
+docs/eval/2026-10-05.md,50,J,record: generated eval report (data not in repo),78
+docs/eval/2026-10-05.md,51,J,record: generated eval report (data not in repo),82
+docs/eval/2026-10-05.md,52,J,record: generated eval report (data not in repo),83
+docs/eval/2026-10-05.md,53,J,record: generated eval report (data not in repo),81
+docs/eval/2026-10-05.md,54,J,record: generated eval report (data not in repo),82
+docs/eval/2026-10-05.md,55,J,record: generated eval report (data not in repo),75
+docs/eval/2026-10-05.md,56,J,record: generated eval report (data not in repo),76
+docs/eval/2026-10-05.md,57,J,record: generated eval report (data not in repo),78
+docs/eval/2026-10-05.md,58,J,record: generated eval report (data not in repo),79
+docs/eval/2026-10-05.md,59,J,record: generated eval report (data not in repo),79
+docs/eval/2026-10-05.md,60,J,record: generated eval report (data not in repo),80
+docs/eval/2026-10-05.md,61,J,record: generated eval report (data not in repo),81
+docs/eval/2026-10-05.md,62,J,record: generated eval report (data not in repo),82
+docs/eval/2026-10-05.md,63,J,record: generated eval report (data not in repo),88
+docs/eval/2026-10-05.md,64,J,record: generated eval report (data not in repo),89
+docs/eval/2026-10-05.md,66,J,record: generated eval report (data not in repo),47
+docs/eval/2026-10-05.md,68,J,record: generated eval report (data not in repo),207
+docs/eval/2026-10-05.md,70,J,record: generated eval report (data not in repo),60
+docs/eval/2026-10-05.md,71,J,record: generated eval report (data not in repo),26
+docs/eval/2026-10-05.md,72,J,record: generated eval report (data not in repo),42
+docs/eval/2026-10-05.md,73,J,record: generated eval report (data not in repo),42
+docs/eval/2026-10-05.md,74,J,record: generated eval report (data not in repo),42
+docs/eval/2026-10-05.md,75,J,record: generated eval report (data not in repo),36
+docs/eval/2026-10-05.md,76,J,record: generated eval report (data not in repo),39
+docs/eval/2026-10-05.md,77,J,record: generated eval report (data not in repo),40
+docs/eval/2026-10-05.md,78,J,record: generated eval report (data not in repo),42
+docs/eval/2026-10-05.md,79,J,record: generated eval report (data not in repo),49
+docs/eval/2026-10-05.md,81,J,record: generated eval report (data not in repo),32
+docs/eval/2026-10-05.md,83,J,record: generated eval report (data not in repo),127
+docs/eval/2026-10-05.md,85,J,record: generated eval report (data not in repo),52
+docs/eval/2026-10-05.md,86,J,record: generated eval report (data not in repo),21
+docs/eval/2026-10-05.md,87,J,record: generated eval report (data not in repo),37
+docs/eval/2026-10-05.md,88,J,record: generated eval report (data not in repo),35
+docs/eval/2026-10-05.md,89,J,record: generated eval report (data not in repo),38
+docs/eval/2026-10-05.md,90,J,record: generated eval report (data not in repo),28
+docs/eval/2026-10-05.md,91,J,record: generated eval report (data not in repo),31
+docs/eval/2026-10-05.md,93,J,record: generated eval report (data not in repo),61
+docs/eval/2026-10-05.md,95,J,record: generated eval report (data not in repo),31
+docs/eval/2026-10-05.md,96,J,record: generated eval report (data not in repo),26
+docs/eval/2026-10-05.md,97,J,record: generated eval report (data not in repo),42
+docs/eval/2026-10-05.md,98,J,record: generated eval report (data not in repo),42
+docs/eval/2026-10-05.md,99,J,record: generated eval report (data not in repo),33
+docs/eval/2026-10-05.md,100,J,record: generated eval report (data not in repo),34
+crates/bot/CLAUDE.md,1,H,,14
+crates/bot/CLAUDE.md,3,R,"module //! headers, main.rs CLI, parse tests",120
+crates/bot/CLAUDE.md,4,R,"module //! headers, main.rs CLI, parse tests",128
+crates/bot/CLAUDE.md,5,R,"module //! headers, main.rs CLI, parse tests",152
+crates/bot/CLAUDE.md,6,R,"module //! headers, main.rs CLI, parse tests",137
+crates/bot/CLAUDE.md,7,R,"module //! headers, main.rs CLI, parse tests",335
+crates/bot/CLAUDE.md,8,R,"module //! headers, main.rs CLI, parse tests",152
+crates/bot/CLAUDE.md,9,R,"module //! headers, main.rs CLI, parse tests",157
+crates/bot/CLAUDE.md,10,R,"module //! headers, main.rs CLI, parse tests",245
+crates/bot/CLAUDE.md,11,X,anyhow is used across the lib,82
+crates/bot/CLAUDE.md,12,R,main.rs,74
+crates/bot/CLAUDE.md,13,R,"module headers, CLI help",589
+crates/bot/CLAUDE.md,14,R,"module headers, CLI help",1081
+crates/bot/CLAUDE.md,15,R,"module headers, CLI help",360
+crates/bot/CLAUDE.md,16,J,SIGTERM for nohup jobs; devnet resume (partly R),658
+crates/bot/CLAUDE.md,17,E,policy.sh dependency check,59
+crates/bot/CLAUDE.md,18,R,"localnet.sh, main.rs, Cargo.toml (compiler)",285
+crates/bot/CLAUDE.md,19,R,"localnet.sh, main.rs, Cargo.toml (compiler)",82
+crates/bot/CLAUDE.md,20,R,"localnet.sh, main.rs, Cargo.toml (compiler)",121
+web/CLAUDE.md,1,H,,6
+web/CLAUDE.md,3,R,"README, engine.ts fallback",109
+web/CLAUDE.md,4,E,make web-check,85
+web/CLAUDE.md,5,E,contract.generated.ts + tsc,129
+web/CLAUDE.md,6,R,engine.ts,209
+web/CLAUDE.md,7,E,web_error_table_matches_the_program,103
+web/CLAUDE.md,8,R,"hooks/, e2e/demo.ts header, Makefile",73
+web/CLAUDE.md,9,R,"hooks/, e2e/demo.ts header, Makefile",213
+web/CLAUDE.md,10,J,UI glossary,197
+programs/propamm/CLAUDE.md,1,H,,20
+programs/propamm/CLAUDE.md,3,R,"Cargo.toml, lib.rs",125
+programs/propamm/CLAUDE.md,5,R,Makefile comment,140
+programs/propamm/CLAUDE.md,6,R,devnet-deploy.sh checks the keypair; anchor warns,242
+programs/propamm/CLAUDE.md,7,R,"code comments, Cargo.toml, lib.rs attrs",99
+programs/propamm/CLAUDE.md,8,R,"code comments, Cargo.toml, lib.rs attrs",140
+programs/propamm/CLAUDE.md,9,R,"code comments, Cargo.toml, lib.rs attrs",89
+programs/propamm/CLAUDE.md,10,J,reuse pricing validation,99
+programs/propamm/CLAUDE.md,11,R,"fast.rs, Makefile, policy.sh",514
+programs/propamm-pinocchio/CLAUDE.md,1,H,,30
+programs/propamm-pinocchio/CLAUDE.md,3,R,lib.rs header,178
+programs/propamm-pinocchio/CLAUDE.md,5,R,"Makefile, deploy script",197
+programs/propamm-pinocchio/CLAUDE.md,6,R,"Makefile, deploy script",214
+programs/propamm-pinocchio/CLAUDE.md,7,E,differential tests in pinocchio.rs,212
+programs/propamm-pinocchio/CLAUDE.md,8,E,"#![no_std], no-log test, undocumented_unsafe_blocks",86
+crates/propamm-tests/CLAUDE.md,1,H,,16
+crates/propamm-tests/CLAUDE.md,3,R,"test files, common/mod.rs, error messages",323
+crates/propamm-tests/CLAUDE.md,5,R,"test files, common/mod.rs, error messages",216
+crates/propamm-tests/CLAUDE.md,6,R,"test files, common/mod.rs, error messages",122
+crates/propamm-tests/CLAUDE.md,7,R,"test files, common/mod.rs, error messages",135
+crates/propamm-tests/CLAUDE.md,8,R,"test files, common/mod.rs, error messages",165
+crates/propamm-tests/CLAUDE.md,9,J,LiteSVM warp_to_slot gotcha,105
+crates/wasm/CLAUDE.md,1,H,,15
+crates/wasm/CLAUDE.md,3,R,"lib.rs header, Makefile",169
+crates/wasm/CLAUDE.md,4,E,"make wasm CLI check, policy.sh pin",92
+crates/wasm/CLAUDE.md,5,R,lib.rs structure and regenerate test,223
+crates/wasm/CLAUDE.md,6,R,lib.rs structure and regenerate test,154
+crates/wasm/CLAUDE.md,7,R,lib.rs structure and regenerate test,161
+crates/wasm/CLAUDE.md,8,J,no quoting logic in the WASM crate,92
+crates/pricing/CLAUDE.md,1,H,,18
+crates/pricing/CLAUDE.md,3,R,lib.rs docs,96
+crates/pricing/CLAUDE.md,5,R,lib.rs docs,99
+crates/pricing/CLAUDE.md,6,E,"disallowed_methods, integer_division",107
+crates/pricing/CLAUDE.md,7,R,tests/layout.rs,107
+crates/pricing/CLAUDE.md,8,R,lib.rs #![deny],94
+crates/pricing/CLAUDE.md,9,J,routing to design doc,46
+crates/client/CLAUDE.md,1,H,,17
+crates/client/CLAUDE.md,3,R,lib.rs header; policy.sh dependency check,200
+crates/client/CLAUDE.md,4,R,lib.rs header; policy.sh dependency check,192
+crates/client/CLAUDE.md,5,R,"parity.rs, lib.rs",236
+crates/client/CLAUDE.md,6,R,"parity.rs, lib.rs",99
+crates/jupiter-sdk/CLAUDE.md,1,H,,18
+crates/jupiter-sdk/CLAUDE.md,3,R,Cargo.toml + deny.toml comment,142
+crates/jupiter-sdk/CLAUDE.md,5,R,"lib.rs header, parity.rs, lib attrs",192
+crates/jupiter-sdk/CLAUDE.md,6,R,"lib.rs header, parity.rs, lib attrs",115
+crates/jupiter-sdk/CLAUDE.md,7,R,"lib.rs header, parity.rs, lib attrs",104
+crates/jupiter-sdk/CLAUDE.md,8,R,"lib.rs header, parity.rs, lib attrs",106
+crates/jupiter-sdk/CLAUDE.md,9,R,"lib.rs header, parity.rs, lib attrs",74

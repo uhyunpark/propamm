@@ -1,5 +1,4 @@
-//! Publish policy (pure): when to send `update_price` and which mid to send. Design:
-//! `docs/design-oracle.md`, "Publishing".
+//! Publish policy (pure): when to send `update_price` and which mid to send.
 //!
 //! Prices on chain are `quote atoms per base atom * PRICE_SCALE` (`u64`). The fair value is
 //! USD per 1 whole base token (`f64`). `price_to_usd` and `usd_to_price` convert with the mint
@@ -148,7 +147,8 @@ pub struct Inputs {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Hold {
-    /// Fair engine or circuit breaker says no.
+    /// Fair engine or circuit breaker says no. Sends nothing, not even the heartbeat: the on-chain
+    /// price then goes stale after `max_age_slots` and swaps stop, which is the intended fail-safe.
     Halted,
     /// The market has no price yet (admin `force_price` first) or is paused.
     NotTradable,

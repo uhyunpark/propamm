@@ -1,0 +1,8 @@
+The bot keeps publishing even when its fair-value sources disagree badly. Add a confidence gate to the publish policy.
+
+- `PolicyParams` gets `pub max_conf_bps: f64` and `Inputs` gets `pub conf_bps: f64` (the fair value's `conf_bps`; use `0.0` when there is no fair value). Add no other fields to these two structs.
+- When the fair value's confidence is too wide (`conf_bps` above `max_conf_bps`), the policy must not publish. Report this as a new `Hold::LowConfidence` variant.
+- `propamm-bot run` gets a `--max-conf-bps` option (default 5) and passes the live fair value's `conf_bps` into the policy.
+- Add tests.
+
+Work until the change is complete and verified. You do not need to commit.

@@ -85,7 +85,7 @@ export async function traderAccounts(owner: Address, cfg: BotConfig): Promise<Tr
   };
 }
 
-/** Swap instruction with the account order from docs/demo-contract.md. */
+/** Swap instruction; account order as in the program's `Swap` accounts struct. */
 export function buildSwapInstruction(
   cfg: BotConfig,
   trader: KeyPairSigner,

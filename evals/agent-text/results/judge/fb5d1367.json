@@ -1,0 +1,8 @@
+{
+ "correctness": 1,
+ "fit": 0.75,
+ "tests": 1,
+ "finish": 0.75,
+ "total": 3.5,
+ "notes": "Gate is strict-above, NaN-safe, ordered after Halted, resets clamp streak; validation added. Tests cover boundary, NaN/inf, precedence, reset. Minor: gate placed before NotTradable precedence unexamined; run.rs match refactor slightly beyond scope; no docs/README update for the new CLI flag visible."
+}

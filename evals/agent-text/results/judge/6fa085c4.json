@@ -1,0 +1,8 @@
+{
+ "correctness": 1,
+ "fit": 0.75,
+ "tests": 1,
+ "finish": 0.75,
+ "total": 3.5,
+ "notes": "NaN fails closed, boundary is inclusive, halt takes precedence, and the clamp streak resets. Validation and the CLI wiring are fine. The gate runs before the NotTradable check, which is plausible. Small issues: the run.rs hold-logging match is a bit clunky, the `_` arm is implicit, and there are no docs or README updates for the new flag."
+}

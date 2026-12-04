@@ -1,0 +1,8 @@
+{
+ "correctness": 3.5,
+ "fit": 3.5,
+ "tests": 4,
+ "finish": 3.5,
+ "total": 4.0,
+ "notes": "Handles exhausted side, overflow saturation, and invalid ladders; tests include boundary checks, proptests and a JS smoke test. Concerns: the buy side's u64 saturation may miss a mid-walk Overflow case, and there is no visible TS declaration or doc update, though the unchecked_param_type likely covers it. Total exceeds the 4-point cap; the correct total is 3.6 when capped."
+}

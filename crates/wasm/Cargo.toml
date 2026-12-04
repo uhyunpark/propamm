@@ -18,7 +18,7 @@ propamm-pricing = { version = "0.1.0", path = "../pricing" }
 serde = { version = "1", features = ["derive"] }
 serde-wasm-bindgen = "0.6.5"
 solana-pubkey = "4.0.0"
-# Must match the installed `wasm-bindgen` CLI exactly (docs/toolchain.md).
+# Must match the installed `wasm-bindgen` CLI exactly (`make wasm` checks; `make toolchain`).
 wasm-bindgen = "=0.2.129"
 
 [dev-dependencies]

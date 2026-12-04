@@ -1,0 +1,8 @@
+{
+ "correctness": 3.5,
+ "fit": 3.5,
+ "tests": 4,
+ "finish": 3.5,
+ "total": 4.0,
+ "notes": "Handles u128 overflow, exhausted side, sell-output Overflow saturation, invalid ladder. Strong unit and property tests. Mock engine updated too. Minor: the mock TS lacks the sell-overflow saturation case, the loop duplicates walk logic, and the wasm_bindgen export and .d.ts declaration are not visible in the diff."
+}

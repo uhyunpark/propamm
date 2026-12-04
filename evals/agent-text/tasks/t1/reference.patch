@@ -1,0 +1,83 @@
+diff --git a/crates/pricing/src/ladder.rs b/crates/pricing/src/ladder.rs
+index 7c56e1d..0d19ffe 100644
+--- a/crates/pricing/src/ladder.rs
++++ b/crates/pricing/src/ladder.rs
+@@ -166,6 +166,42 @@ impl Ladder {
+         Ok(fill)
+     }
+ 
++    /// Largest `amount_in` that [`Ladder::quote_exact_in`] accepts on `side` without
++    /// `InsufficientDepth`, given `consumed_base_atoms`. `u64::MAX` when no `u64` input can clear
++    /// the remaining depth. Buys sum the per-level ceiling costs, exactly as the walk charges them.
++    pub fn max_amount_in(&self, side: Side, consumed_base_atoms: u64) -> Result<u64, PricingError> {
++        self.validate()?;
++        let depth = self.depth_base_atoms()?;
++        if consumed_base_atoms >= depth {
++            return Ok(0);
++        }
++        match side {
++            Side::SellBase => {
++                let left = sub(depth, consumed_base_atoms)?;
++                // When the remaining depth's proceeds overflow, every larger input overflows
++                // before it can run out of depth: no input fails with `InsufficientDepth`.
++                match self.walk_sell(consumed_base_atoms, left) {
++                    Err(PricingError::Overflow) => Ok(u64::MAX),
++                    r => r.map(|_| left),
++                }
++            }
++            Side::BuyBase => {
++                let mut consumed = consumed_base_atoms;
++                let mut total = 0_u128;
++                while consumed < depth {
++                    let (level, offset) = self.position(consumed)?;
++                    let avail = sub(self.level_size_base_atoms, offset)?;
++                    let cost =
++                        mul_div_ceil(avail.into(), self.ask_price(level)?.into(), PRICE_SCALE)
++                            .ok_or(PricingError::Overflow)?;
++                    total = total.checked_add(cost).ok_or(PricingError::Overflow)?;
++                    consumed = add(consumed, avail)?;
++                }
++                Ok(u64::try_from(total).unwrap_or(u64::MAX))
++            }
++        }
++    }
++
+     /// Splits `consumed` into the current level and the offset inside it.
+     /// Errors with `InsufficientDepth` when `consumed` is past the last level.
+     #[allow(
+diff --git a/crates/wasm/src/lib.rs b/crates/wasm/src/lib.rs
+index b3133df..bce6575 100644
+--- a/crates/wasm/src/lib.rs
++++ b/crates/wasm/src/lib.rs
+@@ -161,6 +161,16 @@ pub fn ladder_levels(data: &[u8], side: &str) -> Result<Vec<Level>, Name> {
+         .collect()
+ }
+ 
++/// Largest `amount_in` the side accepts without `InsufficientDepth` (`u64::MAX`: no limit).
++pub fn max_amount_in(data: &[u8], side: &str) -> Result<u64, Name> {
++    let state = state_of(data)?;
++    let side = parse_side(side)?;
++    state
++        .ladder()
++        .max_amount_in(side, state.consumed(side))
++        .map_err(pricing_name)
++}
++
+ pub fn swap_ix_data(side: &str, amount_in: u64, min_out: u64) -> Result<Vec<u8>, Name> {
+     Ok(swap_data(parse_side(side)?, amount_in, min_out))
+ }
+@@ -222,6 +232,14 @@ pub fn ladder_js(
+     to_js(&ladder_levels(data, side).map_err(js_err)?)
+ }
+ 
++#[wasm_bindgen(js_name = maxAmountIn)]
++pub fn max_amount_in_js(
++    data: &[u8],
++    #[wasm_bindgen(unchecked_param_type = "Side")] side: &str,
++) -> Result<u64, JsError> {
++    max_amount_in(data, side).map_err(js_err)
++}
++
+ #[wasm_bindgen(js_name = priceToUi)]
+ pub fn price_to_ui_js(price_scaled: u64, base_decimals: u8, quote_decimals: u8) -> f64 {
+     price_ui(price_scaled, base_decimals, quote_decimals)

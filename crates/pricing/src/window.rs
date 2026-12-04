@@ -32,6 +32,7 @@ pub fn within_move_limit(
 }
 
 #[cfg(test)]
+#[allow(clippy::integer_division, clippy::disallowed_methods)]
 mod tests {
     use super::*;
 

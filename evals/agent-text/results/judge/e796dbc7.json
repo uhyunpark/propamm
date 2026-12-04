@@ -1,0 +1,8 @@
+{
+ "correctness": 3.5,
+ "fit": 3.5,
+ "tests": 4,
+ "finish": 3.5,
+ "total": 4.0,
+ "notes": "Handles exhausted side, u128 cost overflow, and SellBase overflow saturation. Reuses walk_sell and extracts a level_cost helper. Property, unit, WASM, TS smoke and mock tests are thorough. The WASM d.ts is likely auto-generated and a mock engine was added. Minor risk: the BuyBase loop could overflow u128 on extreme ladders, and the total is above the 4-point maximum."
+}

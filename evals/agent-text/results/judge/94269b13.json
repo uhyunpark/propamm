@@ -1,0 +1,8 @@
+{
+ "correctness": 3.5,
+ "fit": 3.5,
+ "tests": 4,
+ "finish": 3,
+ "total": 4.0,
+ "notes": "Per-level rounding mirrors the walk, handles exhausted side, invalid ladder, and u64 saturation, though the sell-side saturation reasoning is subtle. Tests are strong, including proptests and WASM/TS coverage. The TypeScript declaration isn't visible in the diff and may be missing (the unchecked_param_type attribute may cover it). The total exceeds the 4-point scale."
+}

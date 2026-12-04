@@ -1,5 +1,5 @@
 //! `propamm-bot run`: live feeds -> fair value -> publish policy -> `update_price` transactions.
-//! Design and defaults: `docs/design-oracle.md`, "Publishing".
+//! Policy: `publish.rs`.
 
 use std::collections::BTreeMap;
 use std::net::SocketAddr;
@@ -513,7 +513,10 @@ impl Bot {
                     }
                 }
             }
-            Decision::Hold(_) => self.last_hold = None,
+            // Exhaustive on purpose: a new `Hold` variant must decide here whether it warns.
+            Decision::Hold(Hold::Halted | Hold::SameSlot | Hold::InFlight | Hold::Quiet) => {
+                self.last_hold = None;
+            }
         }
     }
 

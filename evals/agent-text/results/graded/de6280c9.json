@@ -1,0 +1,24 @@
+{
+ "rid": "de6280c9",
+ "gate": true,
+ "gate_log": "",
+ "log_probe_t1": "\nrunning 2 tests\n..\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",
+ "log_js": "p11 ok\n",
+ "items": {
+  "p1": true,
+  "p2": true,
+  "p3": true,
+  "p4": true,
+  "p5": true,
+  "p6": true,
+  "p7": true,
+  "p8": true,
+  "p9": true,
+  "p10": true,
+  "p11": true,
+  "p12": true
+ },
+ "probe_points": 12.0,
+ "gate_points": 4,
+ "regraded": "p5 sell assertion corrected to the task spec (u64::MAX when the sell walk overflows); pricing probe re-run after the fix: 8/8 passed"
+}

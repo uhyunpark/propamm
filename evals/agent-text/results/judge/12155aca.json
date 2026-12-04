@@ -1,0 +1,8 @@
+{
+ "correctness": 0.75,
+ "fit": 1,
+ "tests": 0.75,
+ "finish": 1,
+ "total": 3.5,
+ "notes": "Gate placed after Halted, NaN fails closed, boundary inclusive, clamp streak reset, validation added. Possible concerns: validate() rejects values beyond spec; check ordering vs NotTradable/StaleState is unverified. Tests cover boundary, NaN, inf, streak reset, CLI default; no test of the run.rs wiring."
+}

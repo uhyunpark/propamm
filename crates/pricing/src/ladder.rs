@@ -168,6 +168,10 @@ impl Ladder {
 
     /// Splits `consumed` into the current level and the offset inside it.
     /// Errors with `InsufficientDepth` when `consumed` is past the last level.
+    #[allow(
+        clippy::disallowed_methods,
+        reason = "level index of an atom count, not a price or amount"
+    )]
     fn position(&self, consumed: u64) -> Result<(u8, u64), PricingError> {
         let size = self.level_size_base_atoms;
         let level = consumed
@@ -232,6 +236,7 @@ impl Ladder {
 }
 
 #[cfg(test)]
+#[allow(clippy::integer_division, clippy::disallowed_methods)]
 mod tests {
     use super::*;
 

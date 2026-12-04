@@ -348,7 +348,7 @@ fn split_order_never_helps() {
 
 // Scenario 5.
 //
-// Bound (docs/design-onchain.md, residual risk). One update per slot and `max_move_bps = b`: the
+// Bound (residual risk of a stolen updater key). One update per slot and `max_move_bps = b`: the
 // mid moves at most floor(m*b/BPS) per slot, compounding. Each window offers at most D = depth per
 // side, and over K slots there are at most K+1 windows (the one before the first update plus K
 // fresh ones). Valued at a fixed fair price F, per side:

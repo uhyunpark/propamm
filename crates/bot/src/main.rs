@@ -171,8 +171,7 @@ async fn main() -> anyhow::Result<()> {
         )
         .init();
     // One process-wide TLS provider for feeds (wss) and reqwest (Hermes, https RPC).
-    // Err means one is already installed.
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    propamm_bot::install_tls_provider();
     match Cli::parse().command {
         Command::Record {
             out,
