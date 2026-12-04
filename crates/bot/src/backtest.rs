@@ -104,7 +104,7 @@ impl Default for Params {
             flow_share: 0.01,
             hedge_threshold_usd: 2_000.0,
             hedge_latency_ms: 50,
-            hedge_fee_bps: 4.5,
+            hedge_fee_bps: 5.0,
             max_conf_bps: 5.0,
             hard_limit_usd: 10_000.0,
             kill_usd: 500.0,
@@ -160,6 +160,18 @@ pub struct Market {
     pub end_ns: u64,
     pub parse_errors: u64,
     pub skipped_lines: u64,
+    /// Median `recv_ns - exchange time` of the Binance perp bookTicker feed.
+    pub book_lag_ns: Option<i64>,
+    /// Median `recv_ns - trade time` of the Binance perp aggTrade feed (before re-timing).
+    pub trade_lag_ns: Option<i64>,
+}
+
+fn median(v: &mut [i64]) -> Option<i64> {
+    if v.is_empty() {
+        return None;
+    }
+    v.sort_unstable();
+    Some(v[v.len() / 2])
 }
 
 impl Market {
@@ -218,6 +230,7 @@ impl Market {
 }
 
 /// Pass 1: replay the recording into a [`Market`].
+#[allow(clippy::too_many_lines)]
 pub fn load_market(
     data: &std::path::Path,
     from_s: Option<u64>,
@@ -233,6 +246,8 @@ pub fn load_market(
     let mut first_ns = None;
     let mut last_ns = 0;
     let mut events = Vec::new();
+    let mut book_lags: Vec<i64> = Vec::new();
+    let mut trades_raw: Vec<(Print, Option<u64>)> = Vec::new();
 
     let push_grid = |m: &mut Market, engine: &mut FairEngine, t: u64| {
         let fv = engine.fair(t);
@@ -277,12 +292,18 @@ pub fn load_market(
             match ev {
                 Event::Bbo(b) if b.feed == Feed::BinancePerp => {
                     m.perp_book.push((b.recv_ns, b.bid, b.ask));
+                    if let Some(ms) = b.exch_ts_ms {
+                        book_lags.push(b.recv_ns.cast_signed() - (ms * NS_PER_MS).cast_signed());
+                    }
                 }
-                Event::Trade(t) if t.feed == Feed::BinancePerp => m.prints.push(Print {
-                    t: t.recv_ns,
-                    size_sol: t.size,
-                    taker_buy: t.taker_side == TakerSide::Buy,
-                }),
+                Event::Trade(t) if t.feed == Feed::BinancePerp => trades_raw.push((
+                    Print {
+                        t: t.recv_ns,
+                        size_sol: t.size,
+                        taker_buy: t.taker_side == TakerSide::Buy,
+                    },
+                    t.exch_ts_ms,
+                )),
                 Event::Mark(k) => m.marks.push(MarkPt {
                     t: k.recv_ns,
                     mark: k.mark,
@@ -299,6 +320,27 @@ pub fn load_market(
         push_grid(&mut m, &mut engine, g);
     }
     m.skipped_lines = replay.skipped_lines();
+    // aggTrades arrive later than the book (the stream batches them), so a print timed at receipt
+    // would meet a book that already moved. Time each print at its exchange trade time plus the
+    // book feed's own median transport lag, then re-sort.
+    m.book_lag_ns = median(&mut book_lags);
+    let mut trade_lags: Vec<i64> = trades_raw
+        .iter()
+        .filter_map(|(p, ms)| ms.map(|ms| p.t.cast_signed() - (ms * NS_PER_MS).cast_signed()))
+        .collect();
+    m.trade_lag_ns = median(&mut trade_lags);
+    m.prints = trades_raw
+        .into_iter()
+        .map(|(mut p, ms)| {
+            if let (Some(ms), Some(lag)) = (ms, m.book_lag_ns) {
+                p.t = ((ms * NS_PER_MS).cast_signed() + lag)
+                    .max(0)
+                    .cast_unsigned();
+            }
+            p
+        })
+        .collect();
+    m.prints.sort_by_key(|p| p.t);
     let first = first_ns.ok_or_else(|| anyhow::anyhow!("no records in {}", data.display()))?;
     m.start_ns = (first + warmup_s * NS_PER_S).max(from_s.map_or(0, |s| s * NS_PER_S));
     m.end_ns = to_limit.map_or(last_ns, |to| to.min(last_ns));
@@ -379,6 +421,8 @@ pub struct Counters {
     pub hedges: u64,
     pub hedge_skipped_no_book: u64,
     pub funding_events: u64,
+    pub arb_passes_skipped_halted: u64,
+    pub arb_passes_after_update: u64,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -402,7 +446,14 @@ pub struct Summary {
     pub hedge_volume_usd: f64,
     pub identity_error: f64,
     pub max_abs_inventory_dev_sol: f64,
+    /// Net delta after the slot-end hedge.
     pub max_abs_net_delta_usd: f64,
+    /// Net delta after every fill, before any hedge.
+    pub max_abs_pre_hedge_delta_usd: f64,
+    pub largest_hedge_usd: f64,
+    pub initial_hedge_fee: f64,
+    pub book_lag_ms: f64,
+    pub trade_lag_ms: f64,
     pub max_drawdown_usd: f64,
     pub minutes: usize,
     pub sharpe_annualized: f64,
@@ -441,6 +492,11 @@ struct Sim<'a> {
     arb: FlowStats,
     c: Counters,
     killed: bool,
+    /// `(t, base, quote, net delta SOL)` after every fill and hedge, in time order.
+    hist: Vec<(u64, u64, u64, f64)>,
+    max_pre_delta_usd: f64,
+    largest_hedge_usd: f64,
+    initial_hedge_fee: f64,
 }
 
 /// Exact quote atoms `walk_buy` charges for `base` atoms from `consumed`: the sum of each level's
@@ -503,6 +559,14 @@ impl<'a> Sim<'a> {
             arb: FlowStats::default(),
             c: Counters::default(),
             killed: false,
+            hist: Vec::new(),
+            max_pre_delta_usd: 0.0,
+            largest_hedge_usd: 0.0,
+            initial_hedge_fee: 0.0,
+        })
+        .map(|mut s: Self| {
+            s.snapshot(0);
+            s
         })
     }
 
@@ -536,8 +600,23 @@ impl<'a> Sim<'a> {
         (self.perp_cash_usdt + self.perp_pos * f64::midpoint(bid, ask)) / usdc
     }
 
+    /// Pool base plus perp position: the strategy is hedged from the start.
     fn net_delta_sol(&self) -> f64 {
-        self.base_ui() - self.init_base_ui + self.perp_pos
+        self.base_ui() + self.perp_pos
+    }
+
+    fn snapshot(&mut self, t: u64) {
+        let d = self.net_delta_sol();
+        self.hist.push((t, self.base, self.quote, d));
+    }
+
+    /// Vault balances and net delta as known at `t`.
+    fn state_at(&self, t: u64) -> (u64, u64, f64) {
+        let i = self.hist.partition_point(|h| h.0 <= t);
+        match i.checked_sub(1) {
+            Some(j) => (self.hist[j].1, self.hist[j].2, self.hist[j].3),
+            None => (self.base, self.quote, self.net_delta_sol()),
+        }
     }
 
     fn tradable(&self, slot: u64, paused: bool) -> bool {
@@ -565,6 +644,10 @@ impl<'a> Sim<'a> {
             dbase,
             fair: self.cur_fair,
         });
+        self.snapshot(t);
+        self.max_pre_delta_usd = self
+            .max_pre_delta_usd
+            .max((self.net_delta_sol() * self.cur_fair).abs());
     }
 
     /// Trader buys `want` base atoms (pool sells base). Returns the base actually filled.
@@ -667,6 +750,7 @@ impl<'a> Sim<'a> {
 
     fn arbitrage(&mut self, t: u64) {
         let Some(fair) = self.m.fair_at(t) else {
+            self.c.arb_passes_skipped_halted += 1;
             return;
         };
         let to_buy = self.arb_size(Side::BuyBase, fair);
@@ -679,10 +763,12 @@ impl<'a> Sim<'a> {
         }
     }
 
-    fn hedge(&mut self, t: u64) {
+    /// Trades the perp to flatten the net delta when it exceeds the threshold (always when
+    /// `force`). Counted from `t`; filled at the book `hedge_latency` later.
+    fn hedge(&mut self, t: u64, force: bool) -> f64 {
         let delta = self.net_delta_sol();
-        if (delta * self.cur_fair).abs() <= self.p.hedge_threshold_usd {
-            return;
+        if !force && (delta * self.cur_fair).abs() <= self.p.hedge_threshold_usd {
+            return 0.0;
         }
         let exec_t = t + self.p.hedge_latency_ms * NS_PER_MS;
         let book = self
@@ -691,16 +777,20 @@ impl<'a> Sim<'a> {
             .filter(|b| exec_t - b.0 <= HEDGE_BOOK_MAX_AGE_NS);
         let (Some((_, bid, ask)), Some(usdc)) = (book, self.m.usdc_at(exec_t)) else {
             self.c.hedge_skipped_no_book += 1;
-            return;
+            return 0.0;
         };
         let qty = -delta;
         let px = if qty > 0.0 { ask } else { bid };
         let notional = qty.abs() * px;
         self.perp_cash_usdt -= qty * px;
         self.perp_pos += qty;
-        self.hedge_fees += notional * self.p.hedge_fee_bps / BPS / usdc;
+        let fee = notional * self.p.hedge_fee_bps / BPS / usdc;
+        self.hedge_fees += fee;
         self.hedge_volume_usd += notional / usdc;
+        self.largest_hedge_usd = self.largest_hedge_usd.max(notional / usdc);
         self.c.hedges += 1;
+        self.snapshot(t);
+        fee
     }
 
     /// Applies Binance funding for every funding time in `(t0, t1]`.
@@ -754,6 +844,11 @@ pub fn simulate(m: &Market, p: Params) -> anyhow::Result<Outcome> {
         .ok_or_else(|| anyhow::anyhow!("no fair value at the start of the window"))?;
     let mut s = Sim::new(m, p, fair0)?;
     let initial_equity = s.pool_value();
+    // Delta-neutral from the start: short the starting base on the perp, before any quote.
+    s.initial_hedge_fee = s.hedge(m.start_ns, true);
+    if let Some(h) = s.hist.last_mut() {
+        h.0 = 0;
+    }
     let mut publisher = Publisher::new(PolicyParams {
         threshold_bps: p.threshold_bps,
         heartbeat_slots: p.heartbeat_slots,
@@ -771,19 +866,25 @@ pub fn simulate(m: &Market, p: Params) -> anyhow::Result<Outcome> {
         s.c.slots += 1;
         s.revalue(t0);
 
-        // Circuit breaker (c): pause while the net delta is beyond the hard limit.
-        let paused_hard = (s.net_delta_sol() * s.cur_fair).abs() > p.hard_limit_usd;
+        // Price update computed `publish_latency` before the slot, landing at its start. The bot
+        // only knows the vaults and net delta as of that moment.
+        let decided_at = t0.saturating_sub(latency_ns);
+        let (base_k, quote_k, delta_k) = s.state_at(decided_at);
+        let fair = m.fair_at(decided_at);
+
+        // Circuit breaker (c): pause while the known net delta (fills since the last hedge
+        // included) is beyond the hard limit; it clears once a hedge brings it back.
+        let paused_hard = fair
+            .or(m.value_fair(decided_at))
+            .is_some_and(|f| (delta_k * f).abs() > p.hard_limit_usd);
         if paused_hard {
             s.c.hard_limit_slots += 1;
         }
         let paused = paused_hard || s.killed;
 
-        // Price update computed `publish_latency` before the slot, landing at its start.
-        let decided_at = t0.saturating_sub(latency_ns);
-        let fair = m.fair_at(decided_at);
         let conf_ok = m.conf_at(decided_at).is_some_and(|c| c <= p.max_conf_bps);
         let target = fair.filter(|_| conf_ok).and_then(|f| {
-            let share = base_value_share(s.base_ui(), s.quote_ui(), f);
+            let share = base_value_share(base_k as f64 / BASE_UNIT, quote_k as f64 / QUOTE_UNIT, f);
             usd_to_price(skewed_fair(f, skew_bps(share, p.skew_max_bps)), DEC)
         });
         if s.ladder.mid_price == 0 {
@@ -829,6 +930,11 @@ pub fn simulate(m: &Market, p: Params) -> anyhow::Result<Outcome> {
         if !tradable && s.ladder.mid_price > 0 && !paused {
             s.c.stale_slots += 1;
         }
+        // A fresh price can be picked off the moment it lands.
+        if tradable && s.last_update_slot == slot {
+            s.c.arb_passes_after_update += 1;
+            s.arbitrage(t0);
+        }
 
         // Organic flow during the slot.
         while prints < m.prints.len() && m.prints[prints].t < t1 {
@@ -859,7 +965,7 @@ pub fn simulate(m: &Market, p: Params) -> anyhow::Result<Outcome> {
             s.arbitrage(t1);
         }
         s.revalue(t1);
-        s.hedge(t1);
+        s.hedge(t1, false);
         s.funding(t0, t1);
 
         let equity = s.equity(t1);
@@ -999,6 +1105,11 @@ fn summarize(
         identity_error,
         max_abs_inventory_dev_sol: max_inv,
         max_abs_net_delta_usd: max_delta,
+        max_abs_pre_hedge_delta_usd: s.max_pre_delta_usd,
+        largest_hedge_usd: s.largest_hedge_usd,
+        initial_hedge_fee: s.initial_hedge_fee,
+        book_lag_ms: m.book_lag_ns.map_or(f64::NAN, |l| l as f64 / 1e6),
+        trade_lag_ms: m.trade_lag_ns.map_or(f64::NAN, |l| l as f64 / 1e6),
         max_drawdown_usd: max_dd,
         minutes: rets.len(),
         sharpe_annualized: sharpe,
@@ -1081,12 +1192,24 @@ pub fn render(sm: &Summary, data: &str) -> String {
     );
     let _ = writeln!(
         o,
-        "- Flows: organic = {:.2}% of every Binance SOLUSDT perp aggTrade; arbitrage at each slot end against the zero-latency fair, cost {} bps. Hedge: Binance perp at the book {} ms later, {} bps taker, when |net delta| > ${}.",
+        "- Flows: organic = {:.2}% of every Binance SOLUSDT perp aggTrade, timed at the trade time plus the perp book feed's median lag ({} ms; aggTrade receipt lags by {} ms). Arbitrage right after each update lands and at each slot end, against the zero-latency fair, cost {} bps.",
         p.flow_share * 100.0,
+        f2(sm.book_lag_ms),
+        f2(sm.trade_lag_ms),
         p.arb_cost_bps,
+    );
+    let _ = writeln!(
+        o,
+        "- Hedge: delta-neutral from the start (perp short of the starting base, fee ${}), then Binance perp at the book {} ms after the slot end, {} bps taker, when |pool base + perp| > ${}.",
+        f2(sm.initial_hedge_fee),
         p.hedge_latency_ms,
         p.hedge_fee_bps,
         p.hedge_threshold_usd
+    );
+    let _ = writeln!(
+        o,
+        "- Model limits: organic flow is price-insensitive (a fixed share of Binance taker flow whatever our price), so wider spreads lose no flow here. Hedges fill in full at the top of the book with no depth cap. Updates always land exactly `publish_latency` after the decision. The arbitrageur is skipped while the fair engine is halted ({} passes). The identity check constrains the pool side only; the perp leg is marked at its own mid.",
+        c.arb_passes_skipped_halted
     );
     let _ = writeln!(
         o,
@@ -1116,12 +1239,14 @@ pub fn render(sm: &Summary, data: &str) -> String {
     let _ = writeln!(o, "| **total** | **{}** |", f2(sm.pnl));
     let _ = writeln!(
         o,
-        "\nCapital ${} (pool at start). Identity error {:.2e} USD. Max drawdown ${}. Max |inventory − start| {} SOL, max |net delta| ${}. Sharpe {} (annualized from {} one-minute returns; a short window, read as indicative only).\n",
+        "\nCapital ${} (pool at start). Identity error {:.2e} USD. Max drawdown ${}. Max |inventory − start| {} SOL. Max |net delta| ${} before hedging (after any fill), ${} after the slot-end hedge; largest hedge ${}. Sharpe {} (annualized from {} one-minute returns; a short window, read as indicative only).\n",
         f2(sm.initial_equity),
         sm.identity_error,
         f2(sm.max_drawdown_usd),
         f2(sm.max_abs_inventory_dev_sol),
+        f2(sm.max_abs_pre_hedge_delta_usd),
         f2(sm.max_abs_net_delta_usd),
+        f2(sm.largest_hedge_usd),
         f2(sm.sharpe_annualized),
         sm.minutes
     );
@@ -1179,6 +1304,14 @@ pub fn render(sm: &Summary, data: &str) -> String {
         (
             "hedges skipped: no fresh perp book",
             c.hedge_skipped_no_book,
+        ),
+        (
+            "arbitrage passes right after an update",
+            c.arb_passes_after_update,
+        ),
+        (
+            "arbitrage passes skipped: fair engine halted",
+            c.arb_passes_skipped_halted,
         ),
     ] {
         let _ = writeln!(o, "| {k} | {v} |");
@@ -1253,6 +1386,8 @@ mod tests {
             end_ns: secs * S,
             parse_errors: 0,
             skipped_lines: 0,
+            book_lag_ns: None,
+            trade_lag_ns: None,
         }
     }
 
@@ -1496,6 +1631,57 @@ mod tests {
             // Fixture snippets may not overlap enough for a fair value at the start.
             Err(e) => assert!(e.to_string().contains("no fair value"), "{e}"),
         }
+    }
+
+    #[test]
+    fn starts_delta_neutral() {
+        let m = flat_market(200.0, 10);
+        let out = simulate(&m, params()).unwrap();
+        let sm = &out.summary;
+        let last = out.rows.last().unwrap();
+        assert!((last.perp_pos_sol + 100.0).abs() < 1e-9);
+        assert!(last.net_delta_usd.abs() < 1e-6);
+        // 100 SOL sold at the bid 199.99, 5 bps taker.
+        assert!((sm.initial_hedge_fee - 100.0 * 199.99 * 5e-4).abs() < 1e-9);
+        assert!((sm.hedge_fees - sm.initial_hedge_fee).abs() < 1e-12);
+    }
+
+    #[test]
+    fn hard_limit_trips_on_pre_hedge_delta() {
+        let mut m = flat_market(200.0, 20);
+        for k in 0..200_u64 {
+            m.prints.push(Print {
+                t: k * 100 * NS_PER_MS,
+                size_sol: 100.0,
+                taker_buy: false,
+            });
+            m.perp_book.push((k * 100 * NS_PER_MS, 199.99, 200.01));
+        }
+        let p = Params {
+            flow_share: 0.1,
+            hedge_threshold_usd: 2_000.0,
+            hard_limit_usd: 3_000.0,
+            ..params()
+        };
+        let out = simulate(&m, p).unwrap();
+        let sm = &out.summary;
+        // Fills inside a slot push the delta past the limit before the slot-end hedge.
+        assert!(sm.max_abs_pre_hedge_delta_usd > 3_000.0);
+        assert!(sm.max_abs_net_delta_usd < 2_000.0);
+        assert!(sm.counters.hard_limit_slots > 0);
+        assert!(sm.largest_hedge_usd > 3_000.0);
+    }
+
+    #[test]
+    fn decisions_only_see_past_fills() {
+        let m = flat_market(200.0, 1);
+        let mut s = sim(&m, params());
+        let before = (s.base, s.quote);
+        s.trader_buy(500 * NS_PER_MS, Flow::Organic, 1_000_000_000);
+        let (b, q, _) = s.state_at(500 * NS_PER_MS - 1);
+        assert_eq!((b, q), before);
+        let (b, _, _) = s.state_at(500 * NS_PER_MS);
+        assert_eq!(b, s.base);
     }
 
     #[test]
