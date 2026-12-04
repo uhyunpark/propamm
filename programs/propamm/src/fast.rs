@@ -8,7 +8,7 @@
 //! `update_price`; the state transition is shared (`apply_update_price`).
 //!
 //! Test-only build: it is compiled to `target/deploy/fast/propamm.so` for the CU ladder and is
-//! never the deployed program (see `programs/propamm/CLAUDE.md`).
+//! never the deployed program; the default build leaves the feature off.
 
 use anchor_lang::Discriminator;
 use anchor_lang::error::ErrorCode;

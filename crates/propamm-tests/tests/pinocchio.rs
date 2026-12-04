@@ -80,7 +80,7 @@ fn so_path(rel: &str) -> String {
     let path = format!("{}/../../target/deploy/{rel}", env!("CARGO_MANIFEST_DIR"));
     assert!(
         std::path::Path::new(&path).exists(),
-        "missing {path}: build it first (see programs/propamm-pinocchio/CLAUDE.md)"
+        "missing {path}: build it first with `make build-sbf`"
     );
     path
 }
