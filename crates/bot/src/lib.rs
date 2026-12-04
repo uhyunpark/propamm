@@ -2,6 +2,7 @@
 //! `update_price` publisher and local setup/admin/trader tools.
 #![deny(clippy::unwrap_used, clippy::expect_used)]
 
+pub mod backtest;
 pub mod chain;
 pub mod config;
 pub mod connector;

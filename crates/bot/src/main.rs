@@ -2,6 +2,7 @@ use std::path::PathBuf;
 use std::time::Duration;
 
 use clap::{Parser, Subcommand};
+use propamm_bot::backtest::{self, BacktestOptions, Params};
 use propamm_bot::eval::{self, EvalOptions};
 use propamm_bot::run::{self, RunOptions};
 use propamm_bot::serve;
@@ -14,6 +15,114 @@ use tracing_subscriber::EnvFilter;
 struct Cli {
     #[command(subcommand)]
     command: Command,
+}
+
+#[derive(clap::Args)]
+struct BacktestArgs {
+    /// Recording directory (`data/raw` layout).
+    #[arg(long, default_value = "data/raw")]
+    data: PathBuf,
+    /// Simulate from this unix time (seconds, UTC). Earlier events only warm up the engine.
+    #[arg(long)]
+    from: Option<u64>,
+    /// Simulate up to this unix time (seconds, UTC).
+    #[arg(long)]
+    to: Option<u64>,
+    /// Skip this long after the first record (EMA warm-up).
+    #[arg(long, default_value_t = 90)]
+    warmup_s: u64,
+    /// Per-slot rows for charts.
+    #[arg(long)]
+    csv: Option<PathBuf>,
+    /// Summary numbers as JSON.
+    #[arg(long)]
+    json: Option<PathBuf>,
+    #[arg(long, default_value_t = Params::default().slot_ms)]
+    slot_ms: u64,
+    /// The update for a slot uses the fair value this long before the slot starts.
+    #[arg(long, default_value_t = Params::default().publish_latency_ms)]
+    publish_latency_ms: u64,
+    #[arg(long, default_value_t = Params::default().max_age_slots)]
+    max_age_slots: u64,
+    #[arg(long, default_value_t = Params::default().max_move_bps)]
+    max_move_bps: u16,
+    #[arg(long, default_value_t = Params::default().half_spread_bps)]
+    half_spread_bps: u16,
+    #[arg(long, default_value_t = Params::default().level_step_bps)]
+    level_step_bps: u16,
+    #[arg(long, default_value_t = Params::default().num_levels)]
+    num_levels: u8,
+    #[arg(long, default_value_t = Params::default().level_size_sol)]
+    level_size_sol: f64,
+    #[arg(long, default_value_t = Params::default().threshold_bps)]
+    threshold_bps: f64,
+    #[arg(long, default_value_t = Params::default().heartbeat_slots)]
+    heartbeat_slots: u64,
+    /// Cost of one `update_price` transaction.
+    #[arg(long, default_value_t = Params::default().update_cost_lamports)]
+    update_cost_lamports: u64,
+    /// Starting base inventory; the quote side starts at the same value.
+    #[arg(long, default_value_t = Params::default().inventory_sol)]
+    inventory_sol: f64,
+    #[arg(long, default_value_t = Params::default().skew_max_bps)]
+    skew_max_bps: f64,
+    /// Arbitrageur's all-in cost: it takes a level only when it beats fair by more than this.
+    #[arg(long, default_value_t = Params::default().arb_cost_bps)]
+    arb_cost_bps: f64,
+    /// Share of every Binance perp aggTrade sent to the pool.
+    #[arg(long, default_value_t = Params::default().flow_share)]
+    flow_share: f64,
+    #[arg(long, default_value_t = Params::default().hedge_threshold_usd)]
+    hedge_threshold_usd: f64,
+    #[arg(long, default_value_t = Params::default().hedge_latency_ms)]
+    hedge_latency_ms: u64,
+    #[arg(long, default_value_t = Params::default().hedge_fee_bps)]
+    hedge_fee_bps: f64,
+    /// Halt updates when the fair sources disagree by more than this.
+    #[arg(long, default_value_t = Params::default().max_conf_bps)]
+    max_conf_bps: f64,
+    /// Pause quoting while |net delta| exceeds this.
+    #[arg(long, default_value_t = Params::default().hard_limit_usd)]
+    hard_limit_usd: f64,
+    /// Stop quoting for the rest of the run once the session loss exceeds this.
+    #[arg(long, default_value_t = Params::default().kill_usd)]
+    kill_usd: f64,
+}
+
+impl BacktestArgs {
+    fn options(self) -> BacktestOptions {
+        BacktestOptions {
+            data: self.data,
+            from_s: self.from,
+            to_s: self.to,
+            warmup_s: self.warmup_s,
+            csv: self.csv,
+            json: self.json,
+            params: Params {
+                slot_ms: self.slot_ms,
+                publish_latency_ms: self.publish_latency_ms,
+                max_age_slots: self.max_age_slots,
+                max_move_bps: self.max_move_bps,
+                half_spread_bps: self.half_spread_bps,
+                level_step_bps: self.level_step_bps,
+                num_levels: self.num_levels,
+                level_size_sol: self.level_size_sol,
+                threshold_bps: self.threshold_bps,
+                heartbeat_slots: self.heartbeat_slots,
+                update_cost_lamports: self.update_cost_lamports,
+                inventory_sol: self.inventory_sol,
+                skew_max_bps: self.skew_max_bps,
+                arb_cost_bps: self.arb_cost_bps,
+                flow_share: self.flow_share,
+                hedge_threshold_usd: self.hedge_threshold_usd,
+                hedge_latency_ms: self.hedge_latency_ms,
+                hedge_fee_bps: self.hedge_fee_bps,
+                max_conf_bps: self.max_conf_bps,
+                hard_limit_usd: self.hard_limit_usd,
+                kill_usd: self.kill_usd,
+            },
+        }
+    }
 }
 
 #[derive(Subcommand)]
@@ -51,6 +160,8 @@ enum Command {
         #[arg(long, default_value_t = 2.0)]
         half_spread_bps: f64,
     },
+    /// Replay recordings through the market-making backtest and print the report as Markdown.
+    Backtest(Box<BacktestArgs>),
     /// Publish `update_price` transactions from the live fair value until Ctrl-C.
     Run {
         /// Default: `rpc_url` from the config.
@@ -202,6 +313,11 @@ async fn main() -> anyhow::Result<()> {
                 warmup_s,
                 half_spread_bps,
             })?;
+            println!("{report}");
+            Ok(())
+        }
+        Command::Backtest(args) => {
+            let report = backtest::run(&args.options())?;
             println!("{report}");
             Ok(())
         }
