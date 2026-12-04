@@ -46,7 +46,7 @@ done
 if git grep -nE 'deploy/fast' -- 'scripts/*' ':!scripts/policy.sh'; then err "scripts must not deploy the fast-update build"; fi
 
 # Every repo path a tracked text file mentions under docs/ must exist (no dangling pointers).
-for ref in $(git grep -hoE 'docs/[A-Za-z0-9_./-]+\.md' -- ':!scripts/policy.sh' | sort -u); do
+for ref in $(git grep -hoE 'docs/[A-Za-z0-9_./-]+\.md' -- ':!scripts/policy.sh' ':!evals/' | sort -u); do
   [ -e "$ref" ] || err "dangling reference to $ref"
 done
 

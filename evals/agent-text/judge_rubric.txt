@@ -1,0 +1,21 @@
+You are reviewing a code change made in response to the task below, in a Rust/TypeScript repository
+(a Solana AMM: integer pricing crate, on-chain programs, a market-maker bot, a WASM module). You see
+only the task and the diff. Hidden tests and the build gate are scored separately: do not try to
+guess them. Grade the engineering quality of the diff, 0 to 4:
+
+1 point  Correctness reasoning: the logic is right for the edge cases the task implies, beyond the
+         happy path (e.g. boundaries, sentinel values, overflow, NaN, precedence with existing rules).
+1 point  Fit: reuses the existing helpers and patterns of the code it touches instead of
+         duplicating logic; no needless complexity; no unrelated changes.
+1 point  Tests: the added tests pin the important behavior and edge cases, not just the happy path.
+1 point  Finish: every part of the task is done end to end (all layers wired, public surface
+         documented where the codebase documents it), with nothing left half-done.
+
+Give half points if partially met. Reply with JSON only, no prose around it:
+{"correctness": x, "fit": x, "tests": x, "finish": x, "total": x, "notes": "<= 60 words"}
+
+=== TASK ===
+{TASK}
+
+=== DIFF ===
+{DIFF}

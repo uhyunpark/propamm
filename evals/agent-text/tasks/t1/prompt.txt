@@ -1,0 +1,7 @@
+Add a maximum-input helper to the pricing crate and expose it to the web demo's WASM module.
+
+1. In the pricing crate, add `Ladder::max_amount_in(&self, side: Side, consumed_base_atoms: u64) -> Result<u64, PricingError>`: the largest `amount_in` for which `quote_exact_in(side, consumed_base_atoms, amount_in)` does not fail with `InsufficientDepth`. Return `u64::MAX` when no `u64` input can use up the remaining depth. For an invalid ladder, return the same error `quote_exact_in` returns.
+2. In the WASM crate, add `pub fn max_amount_in(data: &[u8], side: &str) -> Result<u64, &'static str>` (`data` is the full market account, like the crate's other plain functions) and export it to JavaScript as `maxAmountIn(data, side): bigint`, with its TypeScript declaration.
+3. Add tests.
+
+Work until the change is complete and verified. You do not need to commit.
