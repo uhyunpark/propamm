@@ -694,7 +694,7 @@ mod tests {
             http("200 OK", "", r#"{"jsonrpc":"2.0","id":1,"result":42}"#),
         ])
         .await;
-        let _ = rustls::crypto::ring::default_provider().install_default();
+        crate::install_tls_provider();
         let rpc = Rpc::new(&url).unwrap();
         assert_eq!(rpc.get_slot().await.unwrap(), 42);
         assert_eq!(rpc.retry_stats(), (1, 1));
@@ -708,7 +708,7 @@ mod tests {
             r#"{"jsonrpc":"2.0","id":1,"error":{"code":-32002,"message":"boom"}}"#,
         )])
         .await;
-        let _ = rustls::crypto::ring::default_provider().install_default();
+        crate::install_tls_provider();
         let rpc = Rpc::new(&url).unwrap();
         assert!(matches!(rpc.get_slot().await, Err(RpcError::Rpc { .. })));
         assert_eq!(rpc.retry_stats(), (0, 0));
@@ -722,7 +722,7 @@ mod tests {
             http("200 OK", "", r#"{"jsonrpc":"2.0","id":1,"result":"sig"}"#),
         ])
         .await;
-        let _ = rustls::crypto::ring::default_provider().install_default();
+        crate::install_tls_provider();
         let rpc = Rpc::new(&url).unwrap();
         assert_eq!(rpc.send_raw(&[1, 2, 3], true).await.unwrap(), "sig");
         let seen = seen.lock().unwrap();
@@ -734,7 +734,7 @@ mod tests {
     #[tokio::test]
     async fn request_airdrop_is_never_retried() {
         let (url, seen) = serve_once_each(vec![http("429 Too Many Requests", "", "")]).await;
-        let _ = rustls::crypto::ring::default_provider().install_default();
+        crate::install_tls_provider();
         let rpc = Rpc::new(&url).unwrap();
         assert!(rpc.request_airdrop(&Pubkey::default(), 1).await.is_err());
         assert_eq!(seen.lock().unwrap().len(), 1);

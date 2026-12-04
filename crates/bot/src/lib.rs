@@ -49,10 +49,19 @@ pub struct RecordOptions {
     pub duration: Option<Duration>,
 }
 
+/// Installs the process-wide rustls crypto provider (*ring*); a second call is a no-op.
+#[allow(
+    deprecated,
+    reason = "rustls 0.23.48 deprecates ring for lacking post-quantum key exchange; moving to \
+              aws-lc-rs adds a C build and is a separate decision"
+)]
+pub fn install_tls_provider() {
+    let _ = rustls::crypto::ring::default_provider().install_default();
+}
+
 /// Record the selected feeds until Ctrl-C, SIGTERM or the duration elapses.
 pub async fn record(opts: RecordOptions) -> anyhow::Result<()> {
-    // rustls needs one process-wide crypto provider; Err means one is already installed.
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    install_tls_provider();
     let specs = feeds::select(&opts.feeds).map_err(anyhow::Error::msg)?;
     std::fs::create_dir_all(&opts.out)
         .with_context(|| format!("creating {}", opts.out.display()))?;
