@@ -8,6 +8,7 @@
       "*.json",
       "*.ts",
       "!src/wasm",
+      "!src/lib/contract.generated.ts",
       "!dist",
       "!node_modules"
     ]

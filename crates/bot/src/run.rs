@@ -1,5 +1,5 @@
 //! `propamm-bot run`: live feeds -> fair value -> publish policy -> `update_price` transactions.
-//! Design and defaults: `docs/design-oracle.md`, "Publishing".
+//! Policy: `publish.rs`.
 
 use std::collections::BTreeMap;
 use std::net::SocketAddr;

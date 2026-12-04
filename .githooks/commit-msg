@@ -1,0 +1,6 @@
+#!/bin/sh
+# Conventional Commits in English (ASCII subject). Enable: `make hooks`.
+subject=$(head -n1 "$1")
+echo "$subject" | grep -qE '^(feat|fix|test|refactor|docs|chore|perf|build|ci|revert)(\([a-z0-9-]+\))?!?: [ -~]+$' && exit 0
+echo "commit-msg: subject must be a Conventional Commit in ASCII, e.g. 'fix(pricing): ...'" >&2
+exit 1

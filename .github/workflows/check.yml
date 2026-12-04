@@ -1,0 +1,32 @@
+name: check
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/bin
+            ~/.cargo/registry
+            ~/.cache/solana
+            ~/.local/share/solana
+            target
+          key: ${{ runner.os }}-${{ hashFiles('Cargo.lock', 'Anchor.toml', 'rust-toolchain.toml') }}
+      - name: Toolchain
+        run: |
+          scripts/install-toolchain.sh
+          echo "$HOME/.local/share/solana/install/active_release/bin" >> "$GITHUB_PATH"
+      - name: Commit subjects
+        if: github.event_name == 'pull_request'
+        run: scripts/policy.sh --commits "${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"
+      - name: make check
+        run: make check

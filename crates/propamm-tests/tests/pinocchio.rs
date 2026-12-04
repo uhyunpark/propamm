@@ -293,6 +293,7 @@ impl Dual {
             logs(&p)
         );
         self.assert_twins_match();
+        assert_no_program_logs(&logs(&p));
         (a, p)
     }
 
@@ -1948,5 +1949,27 @@ fn fast_path_error_parity() {
         assert_eq!(outcome(&n), outcome(&f), "{name}");
         assert_eq!(outcome(&f), expected.map_or(Ok(()), custom), "{name}");
         env.svm.set_account(market, snapshot).unwrap();
+    }
+}
+
+/// The port is `no_std` with no logging: no `Program log:` / `Program data:` line may come from
+/// the port itself (CPIs into the token program may log).
+fn assert_no_program_logs(logs: &[String]) {
+    let pino = PINO_ID.to_string();
+    let mut stack: Vec<&str> = Vec::new();
+    for line in logs {
+        let mut words = line.split(' ');
+        match (words.next(), words.next(), words.next()) {
+            (Some("Program"), Some(id), Some("invoke")) => stack.push(id),
+            (Some("Program"), Some(_), Some("success" | "failed:")) => {
+                stack.pop();
+            }
+            _ => {}
+        }
+        let own = stack.last() == Some(&pino.as_str());
+        assert!(
+            !(own && (line.starts_with("Program log:") || line.starts_with("Program data:"))),
+            "the Pinocchio port must not log: {line}\n{logs:#?}"
+        );
     }
 }

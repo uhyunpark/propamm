@@ -100,6 +100,11 @@ impl MarketState {
     /// reset and `window_start_mid` becomes the current `mid_price`. Errors with
     /// `SlotRegression` if `slot < last_update_slot` and `AlreadyUpdatedThisSlot` if
     /// `slot == last_update_slot` (this includes the slot of a `force_price`).
+    ///
+    /// Why one per slot: with several updates per slot, a stolen updater key could loop
+    /// [update, full-depth swap] inside one transaction. With one, a stolen key moves the mid by at
+    /// most `max_move_bps` per slot and takes at most one depth per side per window (pinned by the
+    /// `compromised_updater` scenario tests).
     pub fn roll_window(&mut self, slot: u64) -> Result<(), PricingError> {
         if slot < self.last_update_slot {
             return Err(PricingError::SlotRegression);
@@ -129,6 +134,7 @@ impl MarketState {
 }
 
 #[cfg(test)]
+#[allow(clippy::integer_division, clippy::disallowed_methods)]
 mod tests {
     use super::*;
 

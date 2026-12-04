@@ -58,7 +58,6 @@ pub struct Swap<'info> {
 }
 
 /// Exact-in swap against the ladder. Never touches the window: only `consumed` for `side`.
-/// See `docs/design-onchain.md` (Swap requirements).
 pub fn swap(ctx: Context<Swap>, side: SwapSide, amount_in: u64, min_out: u64) -> Result<()> {
     let a = &ctx.accounts;
     let slot = Clock::get()?.slot;

@@ -1,4 +1,4 @@
-// Mirrors the WASM module API in docs/demo-contract.md. Change the contract first.
+// Mirrors the WASM module API (`TS_TYPES` in crates/wasm/src/lib.rs).
 
 export type Side = "buy" | "sell"; // trader's view: buy = pay quote, receive base
 

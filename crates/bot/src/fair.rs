@@ -1,4 +1,4 @@
-//! Fair-value engine v1. Design: `docs/design-oracle.md`.
+//! Fair-value engine v1.
 //!
 //! Every price source is turned into one unit, SOLUSDC spot: size-weighted mid, basis-adjusted for
 //! perps, divided by an EMA of USDCUSDT. Stale quotes are dropped, outliers rejected (with 3+

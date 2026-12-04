@@ -1,5 +1,5 @@
 //! Pyth circuit breaker. Pyth is not the price source: it only vetoes the bot's own fair value
-//! when the two disagree by more than `max_dev_bps`. Design: `docs/design-oracle.md`.
+//! when the two disagree by more than `max_dev_bps`.
 //!
 //! Choice: when Hermes is unreachable, rejects the request, or its price is older than
 //! `max_stale_s`, the breaker reports `Unavailable` and the bot keeps running with a warning.

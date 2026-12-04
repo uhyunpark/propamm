@@ -2,3 +2,17 @@ allow-unwrap-in-tests = true
 allow-expect-in-tests = true
 allow-panic-in-tests = true
 allow-indexing-slicing-in-tests = true
+
+# Denied only in the on-chain crates (pricing, both programs; see their `#![deny]`): every rounding
+# division goes through `propamm_pricing::{mul_div_floor, mul_div_ceil}`, which pick the rounding
+# direction explicitly. `[workspace.lints]` sets the lint to allow everywhere else.
+disallowed-methods = [
+    { path = "u64::checked_div", reason = "use mul_div_floor / mul_div_ceil (rounding must favor the maker)" },
+    { path = "u128::checked_div", reason = "use mul_div_floor / mul_div_ceil (rounding must favor the maker)" },
+    { path = "u64::div_ceil", reason = "use mul_div_ceil" },
+    { path = "u128::div_ceil", reason = "use mul_div_ceil" },
+    { path = "u64::saturating_div", reason = "use mul_div_floor / mul_div_ceil" },
+    { path = "u128::saturating_div", reason = "use mul_div_floor / mul_div_ceil" },
+    { path = "u64::wrapping_div", reason = "use mul_div_floor / mul_div_ceil" },
+    { path = "u128::wrapping_div", reason = "use mul_div_floor / mul_div_ceil" },
+]

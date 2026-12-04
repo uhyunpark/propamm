@@ -18,8 +18,8 @@ SETUP_RESERVE_LAMPORTS=650000000
 FEE_MARGIN_LAMPORTS=20000000
 
 die() { echo "error: $*" >&2; exit 1; }
-command -v solana >/dev/null || die "solana not on PATH (see docs/toolchain.md)"
-command -v solana-keygen >/dev/null || die "solana-keygen not on PATH (see docs/toolchain.md)"
+command -v solana >/dev/null || die "solana not on PATH (make toolchain)"
+command -v solana-keygen >/dev/null || die "solana-keygen not on PATH (make toolchain)"
 [ -f "$SO" ] || die "missing $SO: run 'make build-sbf' first"
 [ -f "$ADMIN" ] || die "missing admin keypair $ADMIN"
 [ -f "$PROGRAM_KEYPAIR" ] || die "missing program keypair $PROGRAM_KEYPAIR"

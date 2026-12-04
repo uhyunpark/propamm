@@ -15,7 +15,12 @@ pub struct UpdatePrice<'info> {
     pub market: AccountLoader<'info, Market>,
 }
 
-/// Hot-key price update. Pause blocks it. See `docs/design-onchain.md` (Guards).
+/// Hot-key price update. Pause blocks it (a paused market must not move).
+///
+/// Takes only the mid: spread, step and depth are admin-only (`set_params`), so a stolen hot key
+/// cannot zero the spread or break bid prices. Incident runbook for a stolen key: pause ->
+/// `set_updater(new)` -> `force_price(fair)` -> unpause (`force_price` after the rotation, or the
+/// old key gets a fresh window on an unpaused market).
 pub fn update_price(ctx: Context<UpdatePrice>, mid: u64) -> Result<()> {
     let slot = Clock::get()?.slot;
     let mut market = ctx.accounts.market.load_mut()?;

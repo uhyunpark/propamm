@@ -7,11 +7,13 @@ pub const PRICE_SCALE: u128 = 1_000_000_000_000;
 pub const BPS_DENOM: u128 = 10_000;
 
 /// Computes `floor(a * b / d)`. Returns `None` if `d == 0` or `a * b` overflows `u128`.
+#[allow(clippy::disallowed_methods, reason = "the one floor division")]
 pub fn mul_div_floor(a: u128, b: u128, d: u128) -> Option<u128> {
     a.checked_mul(b)?.checked_div(d)
 }
 
 /// Computes `ceil(a * b / d)`. Returns `None` if `d == 0` or the result overflows `u128`.
+#[allow(clippy::disallowed_methods, reason = "the one ceil division")]
 pub fn mul_div_ceil(a: u128, b: u128, d: u128) -> Option<u128> {
     let product = a.checked_mul(b)?;
     let quotient = product.checked_div(d)?;
@@ -23,6 +25,7 @@ pub fn mul_div_ceil(a: u128, b: u128, d: u128) -> Option<u128> {
 }
 
 #[cfg(test)]
+#[allow(clippy::integer_division, clippy::disallowed_methods)]
 mod tests {
     use super::*;
 

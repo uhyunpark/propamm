@@ -12,7 +12,7 @@ PIDFILE=data/validator.pid
 LOG=data/validator.log
 
 [ -f "$SO" ] || { echo "missing $SO: run 'make build-sbf' first" >&2; exit 1; }
-command -v solana-test-validator >/dev/null || { echo "solana-test-validator not on PATH (see docs/toolchain.md)" >&2; exit 1; }
+command -v solana-test-validator >/dev/null || { echo "solana-test-validator not on PATH (make toolchain)" >&2; exit 1; }
 command -v curl >/dev/null || { echo "curl not found" >&2; exit 1; }
 if [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null; then
     echo "validator already running (pid $(cat "$PIDFILE")); run scripts/localnet-stop.sh first" >&2

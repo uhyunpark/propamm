@@ -135,7 +135,7 @@ impl LiveFair {
         }
     }
 
-    /// Fresh venue quotes as `(key, bbo)`, keys per `docs/demo-contract.md`.
+    /// Fresh venue quotes as `(key, bbo)`, keys as in `feeds.rs`.
     pub fn venues(&self, now_ns: u64) -> Vec<(&'static str, Bbo)> {
         self.last_bbo
             .values()

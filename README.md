@@ -2,8 +2,6 @@
 
 A Solana PropAMM (proprietary AMM). A market-maker bot publishes a fair-value mid price every slot, and the program quotes swaps from a price ladder around that mid.
 
-- Demo interface (WASM, bot server, web): [`docs/demo-contract.md`](docs/demo-contract.md)
-
 ## Layout
 
 | Path | What |
@@ -19,7 +17,7 @@ A Solana PropAMM (proprietary AMM). A market-maker bot publishes a fair-value mi
 
 ## Demo on localnet
 
-Needs the Solana toolchain on `PATH` (`docs/toolchain.md`), bun, and `wasm-bindgen` matching the pinned version.
+Needs the pinned Solana, Anchor and `wasm-bindgen` toolchain (`make toolchain`) and bun.
 
 ```sh
 make build-sbf                     # program binaries
@@ -38,7 +36,9 @@ The bot needs outbound access to the exchange feeds (Binance, OKX, Bybit, Hyperl
 
 | Target | What |
 |---|---|
-| `make check` | fmt check, clippy `-D warnings`, SBF build, tests |
+| `make check` | fmt check, clippy `-D warnings`, repo policy, SBF build, tests, web check (prints only failures) |
+| `make toolchain` | install the pinned Solana, Anchor and WASM toolchain |
+| `make hooks` | enable the git hooks (pre-commit, Conventional Commits) |
 | `make fmt` | format everything |
 | `make deny` | supply-chain audit (`cargo deny`) |
 | `make wasm` | build the WASM module into `web/src/wasm/` |
