@@ -513,7 +513,10 @@ impl Bot {
                     }
                 }
             }
-            Decision::Hold(_) => self.last_hold = None,
+            // Exhaustive on purpose: a new `Hold` variant must decide here whether it warns.
+            Decision::Hold(Hold::Halted | Hold::SameSlot | Hold::InFlight | Hold::Quiet) => {
+                self.last_hold = None;
+            }
         }
     }
 
