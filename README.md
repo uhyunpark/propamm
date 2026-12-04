@@ -3,6 +3,7 @@
 A Solana PropAMM (proprietary AMM). A market-maker bot publishes a fair-value mid price every slot, and the program quotes swaps from a price ladder around that mid.
 
 - Demo interface (WASM, bot server, web): [`docs/demo-contract.md`](docs/demo-contract.md)
+- Research on real market data (market-making backtest, funding carry, devnet run): [`research/`](research/README.md)
 
 ## Layout
 
@@ -16,6 +17,7 @@ A Solana PropAMM (proprietary AMM). A market-maker bot publishes a fair-value mi
 | `crates/wasm` | WASM bindings for the web app |
 | `crates/jupiter-sdk` | Jupiter `Amm` adapter |
 | `web/` | Demo page (Vite, React, TypeScript) |
+| `research/` | Market-making backtest, funding carry backtest, devnet run, and their data |
 
 ## Demo on localnet
 

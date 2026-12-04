@@ -1,0 +1,2050 @@
+{
+ "split": {
+  "data_start": "2026-07-18 (OKX 2026-07-13)",
+  "in_sample_decision_days": [
+   "2026-07-22",
+   "2026-08-31",
+   41
+  ],
+  "oos_decision_days": [
+   "2026-09-01",
+   "2026-10-16",
+   46
+  ],
+  "note": "Each decision day d earns funding settled in (d, d+1 day]. OOS starts flat on 2026-09-01; its first signal uses prints from 2026-08-29..08-31 (known data, not used for any fitting)."
+ },
+ "carry": {
+  "chosen": {
+   "entry": 10,
+   "exit": 0,
+   "K": 3,
+   "sleeves": [
+    [
+     "hl",
+     "LINK"
+    ],
+    [
+     "hl",
+     "ETH"
+    ],
+    [
+     "hl",
+     "DOGE"
+    ]
+   ],
+   "is_ann_pct": 6.454277610569107,
+   "is_sharpe": 8.119046556002042
+  },
+  "in_sample": {
+   "on_notional": {
+    "days": 41,
+    "total_net_return_pct": 0.7250010466666665,
+    "annualized_pct": 6.454277610569107,
+    "sharpe_daily_sqrt365": 8.119046556002042,
+    "max_drawdown_pct": -0.13738820333333335,
+    "worst_day_pct": -0.13738820333333335,
+    "pct_sleeve_days_in_position": 83.73983739837398,
+    "fees_paid_pct": 0.32999999999999996,
+    "round_trips": 3
+   },
+   "on_capital_3x": {
+    "days": 41,
+    "total_net_return_pct": 0.5437507850000001,
+    "annualized_pct": 4.840708207926829,
+    "sharpe_daily_sqrt365": 8.11904655600204,
+    "max_drawdown_pct": -0.10304115250000002,
+    "worst_day_pct": -0.1030411525,
+    "pct_sleeve_days_in_position": 83.73983739837398,
+    "fees_paid_pct": 0.24749999999999997,
+    "round_trips": 3
+   }
+  },
+  "oos_by_basis_bp": {
+   "0": {
+    "on_notional": {
+     "days": 46,
+     "total_net_return_pct": 0.9582034033333334,
+     "annualized_pct": 7.603135700362319,
+     "sharpe_daily_sqrt365": 11.900227938339064,
+     "max_drawdown_pct": -0.14085387,
+     "worst_day_pct": -0.14085387,
+     "worst_day_date": "2026-10-16",
+     "max_drawdown_trough_date": "2026-10-16",
+     "sharpe_fee_amortized_sqrt365": 30.728683533621663,
+     "pct_sleeve_days_in_position": 97.82608695652173,
+     "fees_paid_pct": 0.32999999999999996,
+     "round_trips": 3
+    },
+    "on_capital_3x": {
+     "days": 46,
+     "total_net_return_pct": 0.7186525525000002,
+     "annualized_pct": 5.702351775271739,
+     "sharpe_daily_sqrt365": 11.90022793833906,
+     "max_drawdown_pct": -0.10564040249999998,
+     "worst_day_pct": -0.10564040249999998,
+     "worst_day_date": "2026-10-16",
+     "max_drawdown_trough_date": "2026-10-16",
+     "sharpe_fee_amortized_sqrt365": 30.72868353362167,
+     "pct_sleeve_days_in_position": 97.82608695652173,
+     "fees_paid_pct": 0.24749999999999997,
+     "round_trips": 3
+    },
+    "bootstrap90_ann_pct_on_notional": [
+     5.926433499673913,
+     9.58582956375
+    ],
+    "bootstrap90_ann_pct_on_capital_3x": [
+     4.444825124755435,
+     7.1893721728125
+    ],
+    "per_sleeve": {
+     "hl|LINK": {
+      "net_pct": 0.8280439799999999,
+      "round_trips": 1,
+      "days_in_pos": 43
+     },
+     "hl|ETH": {
+      "net_pct": 0.8348028900000001,
+      "round_trips": 1,
+      "days_in_pos": 46
+     },
+     "hl|DOGE": {
+      "net_pct": 1.2117633399999999,
+      "round_trips": 1,
+      "days_in_pos": 46
+     }
+    }
+   },
+   "5": {
+    "on_notional": {
+     "days": 46,
+     "total_net_return_pct": 0.9082034033333334,
+     "annualized_pct": 7.206396569927537,
+     "sharpe_daily_sqrt365": 10.018972192303629,
+     "max_drawdown_pct": -0.16585387000000001,
+     "worst_day_pct": -0.16585387000000001,
+     "worst_day_date": "2026-10-16",
+     "max_drawdown_trough_date": "2026-10-16",
+     "sharpe_fee_amortized_sqrt365": 29.12523047622672,
+     "pct_sleeve_days_in_position": 97.82608695652173,
+     "fees_paid_pct": 0.38,
+     "round_trips": 3
+    },
+    "on_capital_3x": {
+     "days": 46,
+     "total_net_return_pct": 0.6811525525000002,
+     "annualized_pct": 5.404797427445654,
+     "sharpe_daily_sqrt365": 10.01897219230363,
+     "max_drawdown_pct": -0.1243904025,
+     "worst_day_pct": -0.1243904025,
+     "worst_day_date": "2026-10-16",
+     "max_drawdown_trough_date": "2026-10-16",
+     "sharpe_fee_amortized_sqrt365": 29.125230476226722,
+     "pct_sleeve_days_in_position": 97.82608695652173,
+     "fees_paid_pct": 0.28500000000000003,
+     "round_trips": 3
+    }
+   },
+   "10": {
+    "on_notional": {
+     "days": 46,
+     "total_net_return_pct": 0.8582034033333333,
+     "annualized_pct": 6.809657439492754,
+     "sharpe_daily_sqrt365": 8.502768314730488,
+     "max_drawdown_pct": -0.19085387000000004,
+     "worst_day_pct": -0.19085387,
+     "worst_day_date": "2026-10-16",
+     "max_drawdown_trough_date": "2026-10-16",
+     "sharpe_fee_amortized_sqrt365": 27.521777418831764,
+     "pct_sleeve_days_in_position": 97.82608695652173,
+     "fees_paid_pct": 0.43,
+     "round_trips": 3
+    },
+    "on_capital_3x": {
+     "days": 46,
+     "total_net_return_pct": 0.6436525525000003,
+     "annualized_pct": 5.107243079619566,
+     "sharpe_daily_sqrt365": 8.502768314730487,
+     "max_drawdown_pct": -0.1431404025,
+     "worst_day_pct": -0.1431404025,
+     "worst_day_date": "2026-10-16",
+     "max_drawdown_trough_date": "2026-10-16",
+     "sharpe_fee_amortized_sqrt365": 27.521777418831764,
+     "pct_sleeve_days_in_position": 97.82608695652173,
+     "fees_paid_pct": 0.3225,
+     "round_trips": 3
+    }
+   },
+   "20": {
+    "on_notional": {
+     "days": 46,
+     "total_net_return_pct": 0.758203403333333,
+     "annualized_pct": 6.016179178623189,
+     "sharpe_daily_sqrt365": 6.224578909943367,
+     "max_drawdown_pct": -0.24085387000000008,
+     "worst_day_pct": -0.24085387000000003,
+     "worst_day_date": "2026-10-16",
+     "max_drawdown_trough_date": "2026-10-16",
+     "sharpe_fee_amortized_sqrt365": 24.314871304041855,
+     "pct_sleeve_days_in_position": 97.82608695652173,
+     "fees_paid_pct": 0.53,
+     "round_trips": 3
+    },
+    "on_capital_3x": {
+     "days": 46,
+     "total_net_return_pct": 0.5686525525000002,
+     "annualized_pct": 4.512134383967393,
+     "sharpe_daily_sqrt365": 6.224578909943367,
+     "max_drawdown_pct": -0.18064040250000005,
+     "worst_day_pct": -0.18064040250000002,
+     "worst_day_date": "2026-10-16",
+     "max_drawdown_trough_date": "2026-10-16",
+     "sharpe_fee_amortized_sqrt365": 24.314871304041855,
+     "pct_sleeve_days_in_position": 97.82608695652173,
+     "fees_paid_pct": 0.3975,
+     "round_trips": 3
+    }
+   }
+  },
+  "grid_oos_not_used_for_selection": [
+   {
+    "entry": 10,
+    "exit": 0,
+    "K": 3,
+    "is_ann_pct": 6.454277610569107,
+    "is_sharpe": 8.119046556002042,
+    "oos_ann_pct": 7.603135700362319
+   },
+   {
+    "entry": 10,
+    "exit": 0,
+    "K": 5,
+    "is_ann_pct": 5.2423449226829275,
+    "is_sharpe": 6.468180068689202,
+    "oos_ann_pct": 8.022433835652176
+   },
+   {
+    "entry": 10,
+    "exit": 0,
+    "K": 8,
+    "is_ann_pct": 4.04050009070122,
+    "is_sharpe": 5.358306891734128,
+    "oos_ann_pct": 6.955084581249997
+   },
+   {
+    "entry": 10,
+    "exit": 5,
+    "K": 3,
+    "is_ann_pct": 3.4852552321138224,
+    "is_sharpe": 3.535940121747617,
+    "oos_ann_pct": 8.813231520652174
+   },
+   {
+    "entry": 10,
+    "exit": 5,
+    "K": 5,
+    "is_ann_pct": 2.304481975814902,
+    "is_sharpe": 2.8321867592624663,
+    "oos_ann_pct": 5.159405225942509
+   },
+   {
+    "entry": 10,
+    "exit": 5,
+    "K": 8,
+    "is_ann_pct": 1.2852736720794362,
+    "is_sharpe": 1.9110257144550342,
+    "oos_ann_pct": 5.238553396920589
+   },
+   {
+    "entry": 10,
+    "exit": 8,
+    "K": 3,
+    "is_ann_pct": 2.322794656097562,
+    "is_sharpe": 2.849856636558825,
+    "oos_ann_pct": 4.231874403985507
+   },
+   {
+    "entry": 10,
+    "exit": 8,
+    "K": 5,
+    "is_ann_pct": 1.0362929370731715,
+    "is_sharpe": 1.3887283025766624,
+    "oos_ann_pct": 2.1873961852173918
+   },
+   {
+    "entry": 10,
+    "exit": 8,
+    "K": 8,
+    "is_ann_pct": 0.1449977967987811,
+    "is_sharpe": 0.31809255945099385,
+    "oos_ann_pct": 0.9537428476902181
+   },
+   {
+    "entry": 15,
+    "exit": 0,
+    "K": 3,
+    "is_ann_pct": 2.1261592447154474,
+    "is_sharpe": 3.5112696042626315,
+    "oos_ann_pct": 4.29329864057971
+   },
+   {
+    "entry": 15,
+    "exit": 0,
+    "K": 5,
+    "is_ann_pct": 1.7407362246341465,
+    "is_sharpe": 3.072970246589835,
+    "oos_ann_pct": 4.2832736034782615
+   },
+   {
+    "entry": 15,
+    "exit": 0,
+    "K": 8,
+    "is_ann_pct": 1.113585822256098,
+    "is_sharpe": 2.813222507769295,
+    "oos_ann_pct": 3.2883338485054354
+   },
+   {
+    "entry": 15,
+    "exit": 5,
+    "K": 3,
+    "is_ann_pct": 2.1261592447154474,
+    "is_sharpe": 3.5112696042626315,
+    "oos_ann_pct": 1.9403276481884064
+   },
+   {
+    "entry": 15,
+    "exit": 5,
+    "K": 5,
+    "is_ann_pct": 1.7407362246341465,
+    "is_sharpe": 3.072970246589835,
+    "oos_ann_pct": 2.871491008043479
+   },
+   {
+    "entry": 15,
+    "exit": 5,
+    "K": 8,
+    "is_ann_pct": 1.113585822256098,
+    "is_sharpe": 2.813222507769295,
+    "oos_ann_pct": 1.6649605824728262
+   },
+   {
+    "entry": 15,
+    "exit": 8,
+    "K": 3,
+    "is_ann_pct": 2.056487599593496,
+    "is_sharpe": 3.3016944091915503,
+    "oos_ann_pct": 0.9816379561594205
+   },
+   {
+    "entry": 15,
+    "exit": 8,
+    "K": 5,
+    "is_ann_pct": 1.6989332375609758,
+    "is_sharpe": 2.9426591446578585,
+    "oos_ann_pct": 1.9172082519565221
+   },
+   {
+    "entry": 15,
+    "exit": 8,
+    "K": 8,
+    "is_ann_pct": 1.087458955335366,
+    "is_sharpe": 2.697888724431561,
+    "oos_ann_pct": 1.0836107601902174
+   },
+   {
+    "entry": 20,
+    "exit": 0,
+    "K": 3,
+    "is_ann_pct": 1.690156061788618,
+    "is_sharpe": 3.0129262514539237,
+    "oos_ann_pct": 2.46141542826087
+   },
+   {
+    "entry": 20,
+    "exit": 0,
+    "K": 5,
+    "is_ann_pct": 1.0865260353658535,
+    "is_sharpe": 2.218752320804675,
+    "oos_ann_pct": 2.595914024347827
+   },
+   {
+    "entry": 20,
+    "exit": 0,
+    "K": 8,
+    "is_ann_pct": 0.6790787721036585,
+    "is_sharpe": 2.218752320804675,
+    "oos_ann_pct": 1.622446265217391
+   },
+   {
+    "entry": 20,
+    "exit": 5,
+    "K": 3,
+    "is_ann_pct": 1.690156061788618,
+    "is_sharpe": 3.0129262514539237,
+    "oos_ann_pct": 2.3833019105072464
+   },
+   {
+    "entry": 20,
+    "exit": 5,
+    "K": 5,
+    "is_ann_pct": 1.0865260353658535,
+    "is_sharpe": 2.218752320804675,
+    "oos_ann_pct": 2.401533940869565
+   },
+   {
+    "entry": 20,
+    "exit": 5,
+    "K": 8,
+    "is_ann_pct": 0.6790787721036585,
+    "is_sharpe": 2.218752320804675,
+    "oos_ann_pct": 1.5009587130434787
+   },
+   {
+    "entry": 20,
+    "exit": 8,
+    "K": 3,
+    "is_ann_pct": 1.690156061788618,
+    "is_sharpe": 3.0129262514539237,
+    "oos_ann_pct": 1.8001511967391308
+   },
+   {
+    "entry": 20,
+    "exit": 8,
+    "K": 5,
+    "is_ann_pct": 1.0865260353658535,
+    "is_sharpe": 2.218752320804675,
+    "oos_ann_pct": 2.0155133052173917
+   },
+   {
+    "entry": 20,
+    "exit": 8,
+    "K": 8,
+    "is_ann_pct": 0.6790787721036585,
+    "is_sharpe": 2.218752320804675,
+    "oos_ann_pct": 1.2596958157608695
+   },
+   {
+    "entry": 30,
+    "exit": 0,
+    "K": 3,
+    "is_ann_pct": 0.9691680008130081,
+    "is_sharpe": 1.9851302760160674,
+    "oos_ann_pct": 0.0
+   },
+   {
+    "entry": 30,
+    "exit": 0,
+    "K": 5,
+    "is_ann_pct": 0.6120200529268294,
+    "is_sharpe": 1.5866503962231473,
+    "oos_ann_pct": 0.6957024258695652
+   },
+   {
+    "entry": 30,
+    "exit": 0,
+    "K": 8,
+    "is_ann_pct": 0.3825125330792684,
+    "is_sharpe": 1.5866503962231475,
+    "oos_ann_pct": 0.4348140161684782
+   },
+   {
+    "entry": 30,
+    "exit": 5,
+    "K": 3,
+    "is_ann_pct": 0.9691680008130081,
+    "is_sharpe": 1.9851302760160674,
+    "oos_ann_pct": 0.0
+   },
+   {
+    "entry": 30,
+    "exit": 5,
+    "K": 5,
+    "is_ann_pct": 0.6120200529268294,
+    "is_sharpe": 1.5866503962231473,
+    "oos_ann_pct": 0.6488343152173913
+   },
+   {
+    "entry": 30,
+    "exit": 5,
+    "K": 8,
+    "is_ann_pct": 0.3825125330792684,
+    "is_sharpe": 1.5866503962231475,
+    "oos_ann_pct": 0.40552144701086945
+   },
+   {
+    "entry": 30,
+    "exit": 8,
+    "K": 3,
+    "is_ann_pct": 0.9691680008130081,
+    "is_sharpe": 1.9851302760160674,
+    "oos_ann_pct": 0.0
+   },
+   {
+    "entry": 30,
+    "exit": 8,
+    "K": 5,
+    "is_ann_pct": 0.6120200529268294,
+    "is_sharpe": 1.5866503962231473,
+    "oos_ann_pct": 0.6157184523913044
+   },
+   {
+    "entry": 30,
+    "exit": 8,
+    "K": 8,
+    "is_ann_pct": 0.3825125330792684,
+    "is_sharpe": 1.5866503962231475,
+    "oos_ann_pct": 0.38482403274456517
+   }
+  ]
+ },
+ "spread": {
+  "chosen": {
+   "entry": 10,
+   "exit": 0,
+   "K": 3,
+   "sleeves": [
+    "AAVE",
+    "LINK",
+    "ETH"
+   ],
+   "is_ann_pct": 1.584038698619897,
+   "is_sharpe": 2.887588537791077
+  },
+  "in_sample": {
+   "on_notional": {
+    "days": 41,
+    "total_net_return_pct": 0.1779331140915501,
+    "annualized_pct": 1.584038698619897,
+    "sharpe_daily_sqrt365": 2.887588537791077,
+    "max_drawdown_pct": -0.07171142443690329,
+    "worst_day_pct": -0.06756911042502334,
+    "pct_sleeve_days_in_position": 56.09756097560975,
+    "fees_paid_pct": 0.3066666666666667,
+    "round_trips": 4
+   },
+   "on_capital_3x": {
+    "days": 41,
+    "total_net_return_pct": 0.2668996711373251,
+    "annualized_pct": 2.376058047929845,
+    "sharpe_daily_sqrt365": 2.887588537791077,
+    "max_drawdown_pct": -0.107567136655355,
+    "worst_day_pct": -0.101353665637535,
+    "pct_sleeve_days_in_position": 56.09756097560975,
+    "fees_paid_pct": 0.4600000000000001,
+    "round_trips": 4
+   }
+  },
+  "oos_by_basis_bp": {
+   "0": {
+    "on_notional": {
+     "days": 46,
+     "total_net_return_pct": 0.11957596666666667,
+     "annualized_pct": 0.9488093007246379,
+     "sharpe_daily_sqrt365": 3.815010845608201,
+     "max_drawdown_pct": -0.045703749999999994,
+     "worst_day_pct": -0.03546157,
+     "worst_day_date": "2026-10-05",
+     "max_drawdown_trough_date": "2026-10-16",
+     "sharpe_fee_amortized_sqrt365": 6.433370915871295,
+     "pct_sleeve_days_in_position": 45.65217391304348,
+     "fees_paid_pct": 0.15999999999999998,
+     "round_trips": 2
+    },
+    "on_capital_3x": {
+     "days": 46,
+     "total_net_return_pct": 0.1793639500000001,
+     "annualized_pct": 1.4232139510869573,
+     "sharpe_daily_sqrt365": 3.815010845608202,
+     "max_drawdown_pct": -0.06855562499999994,
+     "worst_day_pct": -0.053192355,
+     "worst_day_date": "2026-10-05",
+     "max_drawdown_trough_date": "2026-10-16",
+     "sharpe_fee_amortized_sqrt365": 6.433370915871295,
+     "pct_sleeve_days_in_position": 45.65217391304348,
+     "fees_paid_pct": 0.24,
+     "round_trips": 2
+    },
+    "bootstrap90_ann_pct_on_notional": [
+     -0.008450035652173669,
+     2.0650469950000008
+    ],
+    "bootstrap90_ann_pct_on_capital_3x": [
+     -0.012675053478260504,
+     3.0975704925000014
+    ],
+    "per_sleeve": {
+     "AAVE": {
+      "net_pct": 0.09534448000000006,
+      "round_trips": 1,
+      "days_in_pos": 23
+     },
+     "LINK": {
+      "net_pct": 0.26338342000000015,
+      "round_trips": 1,
+      "days_in_pos": 40
+     },
+     "ETH": {
+      "net_pct": 0.0,
+      "round_trips": 0,
+      "days_in_pos": 0
+     }
+    }
+   },
+   "5": {
+    "on_notional": {
+     "days": 46,
+     "total_net_return_pct": 0.08624263333333337,
+     "annualized_pct": 0.6843165471014497,
+     "sharpe_daily_sqrt365": 2.3876984069975613,
+     "max_drawdown_pct": -0.06237041666666664,
+     "worst_day_pct": -0.04379490333333333,
+     "worst_day_date": "2026-10-05",
+     "max_drawdown_trough_date": "2026-10-16",
+     "sharpe_fee_amortized_sqrt365": 4.639986315489977,
+     "pct_sleeve_days_in_position": 45.65217391304348,
+     "fees_paid_pct": 0.1933333333333333,
+     "round_trips": 2
+    },
+    "on_capital_3x": {
+     "days": 46,
+     "total_net_return_pct": 0.12936395000000006,
+     "annualized_pct": 1.0264748206521748,
+     "sharpe_daily_sqrt365": 2.3876984069975618,
+     "max_drawdown_pct": -0.09355562499999996,
+     "worst_day_pct": -0.065692355,
+     "worst_day_date": "2026-10-05",
+     "max_drawdown_trough_date": "2026-10-16",
+     "sharpe_fee_amortized_sqrt365": 4.639986315489977,
+     "pct_sleeve_days_in_position": 45.65217391304348,
+     "fees_paid_pct": 0.29,
+     "round_trips": 2
+    }
+   },
+   "10": {
+    "on_notional": {
+     "days": 46,
+     "total_net_return_pct": 0.052909300000000034,
+     "annualized_pct": 0.41982379347826126,
+     "sharpe_daily_sqrt365": 1.2862022176127599,
+     "max_drawdown_pct": -0.07903708333333331,
+     "worst_day_pct": -0.05212823666666666,
+     "worst_day_date": "2026-10-05",
+     "max_drawdown_trough_date": "2026-10-16",
+     "sharpe_fee_amortized_sqrt365": 2.8466017151086596,
+     "pct_sleeve_days_in_position": 45.65217391304348,
+     "fees_paid_pct": 0.22666666666666663,
+     "round_trips": 2
+    },
+    "on_capital_3x": {
+     "days": 46,
+     "total_net_return_pct": 0.07936395000000013,
+     "annualized_pct": 0.6297356902173921,
+     "sharpe_daily_sqrt365": 1.2862022176127599,
+     "max_drawdown_pct": -0.11855562499999994,
+     "worst_day_pct": -0.078192355,
+     "worst_day_date": "2026-10-05",
+     "max_drawdown_trough_date": "2026-10-16",
+     "sharpe_fee_amortized_sqrt365": 2.8466017151086596,
+     "pct_sleeve_days_in_position": 45.65217391304348,
+     "fees_paid_pct": 0.33999999999999997,
+     "round_trips": 2
+    }
+   },
+   "20": {
+    "on_notional": {
+     "days": 46,
+     "total_net_return_pct": -0.013757366666666685,
+     "annualized_pct": -0.1091617137681159,
+     "sharpe_daily_sqrt365": -0.2665773775981935,
+     "max_drawdown_pct": -0.11237041666666667,
+     "worst_day_pct": -0.06879490333333334,
+     "worst_day_date": "2026-10-05",
+     "max_drawdown_trough_date": "2026-10-16",
+     "sharpe_fee_amortized_sqrt365": -0.7401674856539768,
+     "pct_sleeve_days_in_position": 45.65217391304348,
+     "fees_paid_pct": 0.29333333333333333,
+     "round_trips": 2
+    },
+    "on_capital_3x": {
+     "days": 46,
+     "total_net_return_pct": -0.02063605,
+     "annualized_pct": -0.16374257065217374,
+     "sharpe_daily_sqrt365": -0.2665773775981932,
+     "max_drawdown_pct": -0.16855562500000001,
+     "worst_day_pct": -0.10319235500000001,
+     "worst_day_date": "2026-10-05",
+     "max_drawdown_trough_date": "2026-10-16",
+     "sharpe_fee_amortized_sqrt365": -0.7401674856539757,
+     "pct_sleeve_days_in_position": 45.65217391304348,
+     "fees_paid_pct": 0.44,
+     "round_trips": 2
+    }
+   }
+  },
+  "grid_oos_not_used_for_selection": [
+   {
+    "entry": 10,
+    "exit": 0,
+    "K": 3,
+    "is_ann_pct": 1.584038698619897,
+    "is_sharpe": 2.887588537791077,
+    "oos_ann_pct": 0.9488093007246379
+   },
+   {
+    "entry": 10,
+    "exit": 0,
+    "K": 5,
+    "is_ann_pct": 1.0515916223426698,
+    "is_sharpe": 2.6306622804733952,
+    "oos_ann_pct": 1.8147078410869568
+   },
+   {
+    "entry": 10,
+    "exit": 0,
+    "K": 8,
+    "is_ann_pct": 0.2963943243300224,
+    "is_sharpe": 1.068175297674243,
+    "oos_ann_pct": 1.7758004399456524
+   },
+   {
+    "entry": 10,
+    "exit": 5,
+    "K": 3,
+    "is_ann_pct": -0.04786144081075805,
+    "is_sharpe": -0.14318690570184114,
+    "oos_ann_pct": -1.666104214444444
+   },
+   {
+    "entry": 10,
+    "exit": 5,
+    "K": 5,
+    "is_ann_pct": -0.4147297720474304,
+    "is_sharpe": -1.8865745770002067,
+    "oos_ann_pct": -0.9379444406231878
+   },
+   {
+    "entry": 10,
+    "exit": 5,
+    "K": 8,
+    "is_ann_pct": -0.9122042941551889,
+    "is_sharpe": -3.8143144376566585,
+    "oos_ann_pct": -2.125298499452356
+   },
+   {
+    "entry": 10,
+    "exit": 8,
+    "K": 3,
+    "is_ann_pct": -0.07163811276925959,
+    "is_sharpe": -0.21657541627586893,
+    "oos_ann_pct": -3.4223075188876786
+   },
+   {
+    "entry": 10,
+    "exit": 8,
+    "K": 5,
+    "is_ann_pct": -0.6363997970037164,
+    "is_sharpe": -2.5844016101949343,
+    "oos_ann_pct": -3.757687803071737
+   },
+   {
+    "entry": 10,
+    "exit": 8,
+    "K": 8,
+    "is_ann_pct": -1.1158222517858594,
+    "is_sharpe": -5.47654441467644,
+    "oos_ann_pct": -3.6109458308600524
+   },
+   {
+    "entry": 15,
+    "exit": 0,
+    "K": 3,
+    "is_ann_pct": 0.986222505661507,
+    "is_sharpe": 2.4531472599844957,
+    "oos_ann_pct": 0.258016013768116
+   },
+   {
+    "entry": 15,
+    "exit": 0,
+    "K": 5,
+    "is_ann_pct": 0.5917335033969043,
+    "is_sharpe": 2.453147259984497,
+    "oos_ann_pct": 0.176873064782609
+   },
+   {
+    "entry": 15,
+    "exit": 0,
+    "K": 8,
+    "is_ann_pct": 0.3299894720925774,
+    "is_sharpe": 2.012176101815034,
+    "oos_ann_pct": 0.34056931019021736
+   },
+   {
+    "entry": 15,
+    "exit": 5,
+    "K": 3,
+    "is_ann_pct": 0.5899475038974071,
+    "is_sharpe": 1.600754646472491,
+    "oos_ann_pct": -0.8372975159420287
+   },
+   {
+    "entry": 15,
+    "exit": 5,
+    "K": 5,
+    "is_ann_pct": 0.3539685023384443,
+    "is_sharpe": 1.6007546464724907,
+    "oos_ann_pct": -0.5023785095652173
+   },
+   {
+    "entry": 15,
+    "exit": 5,
+    "K": 8,
+    "is_ann_pct": 0.11067605374811317,
+    "is_sharpe": 0.6102119813348583,
+    "oos_ann_pct": -0.3158286282608695
+   },
+   {
+    "entry": 15,
+    "exit": 8,
+    "K": 3,
+    "is_ann_pct": 0.5899475038974071,
+    "is_sharpe": 1.600754646472491,
+    "oos_ann_pct": -0.8636385079710143
+   },
+   {
+    "entry": 15,
+    "exit": 8,
+    "K": 5,
+    "is_ann_pct": 0.3539685023384443,
+    "is_sharpe": 1.6007546464724907,
+    "oos_ann_pct": -0.5181831047826087
+   },
+   {
+    "entry": 15,
+    "exit": 8,
+    "K": 8,
+    "is_ann_pct": 0.09876240923591792,
+    "is_sharpe": 0.5080037545066886,
+    "oos_ann_pct": -0.46720783559782597
+   },
+   {
+    "entry": 20,
+    "exit": 0,
+    "K": 3,
+    "is_ann_pct": 0.33881003333333354,
+    "is_sharpe": 1.7103563349428335,
+    "oos_ann_pct": -0.10343174275362298
+   },
+   {
+    "entry": 20,
+    "exit": 0,
+    "K": 5,
+    "is_ann_pct": 0.20328602000000007,
+    "is_sharpe": 1.7103563349428332,
+    "oos_ann_pct": -0.06205904565217382
+   },
+   {
+    "entry": 20,
+    "exit": 0,
+    "K": 8,
+    "is_ann_pct": 0.036583794207317145,
+    "is_sharpe": 0.38001153245110764,
+    "oos_ann_pct": 0.11012796861413054
+   },
+   {
+    "entry": 20,
+    "exit": 5,
+    "K": 3,
+    "is_ann_pct": 0.33500453739837416,
+    "is_sharpe": 1.6910264819906633,
+    "oos_ann_pct": -0.41175687028985497
+   },
+   {
+    "entry": 20,
+    "exit": 5,
+    "K": 5,
+    "is_ann_pct": 0.20100272243902445,
+    "is_sharpe": 1.6910264819906626,
+    "oos_ann_pct": -0.24705412217391298
+   },
+   {
+    "entry": 20,
+    "exit": 5,
+    "K": 8,
+    "is_ann_pct": -0.03680688932926817,
+    "is_sharpe": -0.32038090199333163,
+    "oos_ann_pct": -0.1544088263586956
+   },
+   {
+    "entry": 20,
+    "exit": 8,
+    "K": 3,
+    "is_ann_pct": 0.33500453739837416,
+    "is_sharpe": 1.6910264819906633,
+    "oos_ann_pct": -0.4380978623188405
+   },
+   {
+    "entry": 20,
+    "exit": 8,
+    "K": 5,
+    "is_ann_pct": 0.20100272243902445,
+    "is_sharpe": 1.6910264819906626,
+    "oos_ann_pct": -0.2628587173913043
+   },
+   {
+    "entry": 20,
+    "exit": 8,
+    "K": 8,
+    "is_ann_pct": -0.05603288597560961,
+    "is_sharpe": -0.3548168617774747,
+    "oos_ann_pct": -0.16428669836956517
+   },
+   {
+    "entry": 30,
+    "exit": 0,
+    "K": 3,
+    "is_ann_pct": 0.0,
+    "is_sharpe": -Infinity,
+    "oos_ann_pct": 0.0
+   },
+   {
+    "entry": 30,
+    "exit": 0,
+    "K": 5,
+    "is_ann_pct": 0.0,
+    "is_sharpe": -Infinity,
+    "oos_ann_pct": 0.0
+   },
+   {
+    "entry": 30,
+    "exit": 0,
+    "K": 8,
+    "is_ann_pct": -0.0006774310975609137,
+    "is_sharpe": -0.01643183782539672,
+    "oos_ann_pct": 0.0
+   },
+   {
+    "entry": 30,
+    "exit": 5,
+    "K": 3,
+    "is_ann_pct": 0.0,
+    "is_sharpe": -Infinity,
+    "oos_ann_pct": 0.0
+   },
+   {
+    "entry": 30,
+    "exit": 5,
+    "K": 5,
+    "is_ann_pct": 0.0,
+    "is_sharpe": -Infinity,
+    "oos_ann_pct": 0.0
+   },
+   {
+    "entry": 30,
+    "exit": 5,
+    "K": 8,
+    "is_ann_pct": -0.09700203277439018,
+    "is_sharpe": -2.083414297325507,
+    "oos_ann_pct": 0.0
+   },
+   {
+    "entry": 30,
+    "exit": 8,
+    "K": 3,
+    "is_ann_pct": 0.0,
+    "is_sharpe": -Infinity,
+    "oos_ann_pct": 0.0
+   },
+   {
+    "entry": 30,
+    "exit": 8,
+    "K": 5,
+    "is_ann_pct": 0.0,
+    "is_sharpe": -Infinity,
+    "oos_ann_pct": 0.0
+   },
+   {
+    "entry": 30,
+    "exit": 8,
+    "K": 8,
+    "is_ann_pct": -0.09700203277439018,
+    "is_sharpe": -2.083414297325507,
+    "oos_ann_pct": 0.0
+   }
+  ]
+ },
+ "baselines": {
+  "all_on_all_carry_sleeves": {
+   "sleeves": 52,
+   "oos_by_basis_bp": {
+    "0": {
+     "on_notional": {
+      "days": 46,
+      "total_net_return_pct": 0.4051097107827176,
+      "annualized_pct": 3.2144574877324312,
+      "sharpe_daily_sqrt365": 4.705052828576095,
+      "max_drawdown_pct": -0.154793247504816,
+      "worst_day_pct": -0.154793247504816,
+      "worst_day_date": "2026-10-16",
+      "max_drawdown_trough_date": "2026-10-16",
+      "sharpe_fee_amortized_sqrt365": 21.47913397424329,
+      "pct_sleeve_days_in_position": 100.0,
+      "fees_paid_pct": 0.34,
+      "round_trips": 52
+     },
+     "on_capital_3x": {
+      "days": 46,
+      "total_net_return_pct": 0.30383228308703814,
+      "annualized_pct": 2.4108431157993246,
+      "sharpe_daily_sqrt365": 4.705052828576098,
+      "max_drawdown_pct": -0.116094935628612,
+      "worst_day_pct": -0.116094935628612,
+      "worst_day_date": "2026-10-16",
+      "max_drawdown_trough_date": "2026-10-16",
+      "sharpe_fee_amortized_sqrt365": 21.4791339742433,
+      "pct_sleeve_days_in_position": 100.0,
+      "fees_paid_pct": 0.255,
+      "round_trips": 52
+     },
+     "bootstrap90_ann_pct_on_notional": [
+      2.0488991221817594,
+      4.406244263203633
+     ]
+    },
+    "5": {
+     "on_notional": {
+      "days": 46,
+      "total_net_return_pct": 0.3551097107827175,
+      "annualized_pct": 2.817718357297649,
+      "sharpe_daily_sqrt365": 3.614409951099134,
+      "max_drawdown_pct": -0.17979324750481596,
+      "worst_day_pct": -0.17979324750481596,
+      "worst_day_date": "2026-10-16",
+      "max_drawdown_trough_date": "2026-10-16",
+      "sharpe_fee_amortized_sqrt365": 18.82810717797825,
+      "pct_sleeve_days_in_position": 100.0,
+      "fees_paid_pct": 0.39000000000000007,
+      "round_trips": 52
+     },
+     "on_capital_3x": {
+      "days": 46,
+      "total_net_return_pct": 0.2663322830870381,
+      "annualized_pct": 2.113288767973237,
+      "sharpe_daily_sqrt365": 3.614409951099134,
+      "max_drawdown_pct": -0.13484493562861197,
+      "worst_day_pct": -0.13484493562861197,
+      "worst_day_date": "2026-10-16",
+      "max_drawdown_trough_date": "2026-10-16",
+      "sharpe_fee_amortized_sqrt365": 18.828107177978254,
+      "pct_sleeve_days_in_position": 100.0,
+      "fees_paid_pct": 0.29250000000000004,
+      "round_trips": 52
+     }
+    },
+    "10": {
+     "on_notional": {
+      "days": 46,
+      "total_net_return_pct": 0.3051097107827175,
+      "annualized_pct": 2.4209792268628667,
+      "sharpe_daily_sqrt365": 2.7623163576434537,
+      "max_drawdown_pct": -0.20479324750481598,
+      "worst_day_pct": -0.20479324750481598,
+      "worst_day_date": "2026-10-16",
+      "max_drawdown_trough_date": "2026-10-16",
+      "sharpe_fee_amortized_sqrt365": 16.177080381713214,
+      "pct_sleeve_days_in_position": 100.0,
+      "fees_paid_pct": 0.44,
+      "round_trips": 52
+     },
+     "on_capital_3x": {
+      "days": 46,
+      "total_net_return_pct": 0.22883228308703804,
+      "annualized_pct": 1.81573442014715,
+      "sharpe_daily_sqrt365": 2.7623163576434533,
+      "max_drawdown_pct": -0.15359493562861198,
+      "worst_day_pct": -0.15359493562861198,
+      "worst_day_date": "2026-10-16",
+      "max_drawdown_trough_date": "2026-10-16",
+      "sharpe_fee_amortized_sqrt365": 16.177080381713218,
+      "pct_sleeve_days_in_position": 100.0,
+      "fees_paid_pct": 0.33,
+      "round_trips": 52
+     }
+    },
+    "20": {
+     "on_notional": {
+      "days": 46,
+      "total_net_return_pct": 0.20510971078271747,
+      "annualized_pct": 1.627500965993301,
+      "sharpe_daily_sqrt365": 1.5195733995636378,
+      "max_drawdown_pct": -0.2547932475048159,
+      "worst_day_pct": -0.2547932475048159,
+      "worst_day_date": "2026-10-16",
+      "max_drawdown_trough_date": "2026-10-16",
+      "sharpe_fee_amortized_sqrt365": 10.875026789183119,
+      "pct_sleeve_days_in_position": 100.0,
+      "fees_paid_pct": 0.5400000000000003,
+      "round_trips": 52
+     },
+     "on_capital_3x": {
+      "days": 46,
+      "total_net_return_pct": 0.15383228308703814,
+      "annualized_pct": 1.2206257244949765,
+      "sharpe_daily_sqrt365": 1.5195733995636387,
+      "max_drawdown_pct": -0.19109493562861196,
+      "worst_day_pct": -0.19109493562861196,
+      "worst_day_date": "2026-10-16",
+      "max_drawdown_trough_date": "2026-10-16",
+      "sharpe_fee_amortized_sqrt365": 10.87502678918312,
+      "pct_sleeve_days_in_position": 100.0,
+      "fees_paid_pct": 0.40500000000000025,
+      "round_trips": 52
+     }
+    }
+   }
+  },
+  "all_on_hl_short_binance_spot": {
+   "sleeves": 13,
+   "oos_by_basis_bp": {
+    "0": {
+     "on_notional": {
+      "days": 46,
+      "total_net_return_pct": 0.8128484015384614,
+      "annualized_pct": 6.449775360033443,
+      "sharpe_daily_sqrt365": 9.25974190701649,
+      "max_drawdown_pct": -0.14503107692307693,
+      "worst_day_pct": -0.14503107692307693,
+      "worst_day_date": "2026-10-16",
+      "max_drawdown_trough_date": "2026-10-16",
+      "sharpe_fee_amortized_sqrt365": 28.532579279711914,
+      "pct_sleeve_days_in_position": 100.0,
+      "fees_paid_pct": 0.32999999999999996,
+      "round_trips": 13
+     },
+     "on_capital_3x": {
+      "days": 46,
+      "total_net_return_pct": 0.6096363011538461,
+      "annualized_pct": 4.837331520025083,
+      "sharpe_daily_sqrt365": 9.259741907016492,
+      "max_drawdown_pct": -0.10877330769230768,
+      "worst_day_pct": -0.10877330769230768,
+      "worst_day_date": "2026-10-16",
+      "max_drawdown_trough_date": "2026-10-16",
+      "sharpe_fee_amortized_sqrt365": 28.532579279711918,
+      "pct_sleeve_days_in_position": 100.0,
+      "fees_paid_pct": 0.24749999999999997,
+      "round_trips": 13
+     },
+     "bootstrap90_ann_pct_on_notional": [
+      4.801253732249166,
+      8.312593885911372
+     ]
+    },
+    "5": {
+     "on_notional": {
+      "days": 46,
+      "total_net_return_pct": 0.7628484015384613,
+      "annualized_pct": 6.053036229598661,
+      "sharpe_daily_sqrt365": 7.658755514061976,
+      "max_drawdown_pct": -0.17003107692307695,
+      "worst_day_pct": -0.17003107692307692,
+      "worst_day_date": "2026-10-16",
+      "max_drawdown_trough_date": "2026-10-16",
+      "sharpe_fee_amortized_sqrt365": 26.777480836649907,
+      "pct_sleeve_days_in_position": 100.0,
+      "fees_paid_pct": 0.37999999999999995,
+      "round_trips": 13
+     },
+     "on_capital_3x": {
+      "days": 46,
+      "total_net_return_pct": 0.5721363011538462,
+      "annualized_pct": 4.539777172198996,
+      "sharpe_daily_sqrt365": 7.658755514061978,
+      "max_drawdown_pct": -0.1275233076923077,
+      "worst_day_pct": -0.1275233076923077,
+      "worst_day_date": "2026-10-16",
+      "max_drawdown_trough_date": "2026-10-16",
+      "sharpe_fee_amortized_sqrt365": 26.777480836649914,
+      "pct_sleeve_days_in_position": 100.0,
+      "fees_paid_pct": 0.285,
+      "round_trips": 13
+     }
+    },
+    "10": {
+     "on_notional": {
+      "days": 46,
+      "total_net_return_pct": 0.7128484015384613,
+      "annualized_pct": 5.656297099163877,
+      "sharpe_daily_sqrt365": 6.39013387509618,
+      "max_drawdown_pct": -0.19503107692307697,
+      "worst_day_pct": -0.19503107692307695,
+      "worst_day_date": "2026-10-16",
+      "max_drawdown_trough_date": "2026-10-16",
+      "sharpe_fee_amortized_sqrt365": 25.022382393587904,
+      "pct_sleeve_days_in_position": 100.0,
+      "fees_paid_pct": 0.42999999999999994,
+      "round_trips": 13
+     },
+     "on_capital_3x": {
+      "days": 46,
+      "total_net_return_pct": 0.5346363011538462,
+      "annualized_pct": 4.242222824372909,
+      "sharpe_daily_sqrt365": 6.3901338750961845,
+      "max_drawdown_pct": -0.14627330769230773,
+      "worst_day_pct": -0.14627330769230773,
+      "worst_day_date": "2026-10-16",
+      "max_drawdown_trough_date": "2026-10-16",
+      "sharpe_fee_amortized_sqrt365": 25.022382393587908,
+      "pct_sleeve_days_in_position": 100.0,
+      "fees_paid_pct": 0.32249999999999995,
+      "round_trips": 13
+     }
+    },
+    "20": {
+     "on_notional": {
+      "days": 46,
+      "total_net_return_pct": 0.6128484015384612,
+      "annualized_pct": 4.862818838294313,
+      "sharpe_daily_sqrt365": 4.516109529606162,
+      "max_drawdown_pct": -0.24503107692307682,
+      "worst_day_pct": -0.24503107692307688,
+      "worst_day_date": "2026-10-16",
+      "max_drawdown_trough_date": "2026-10-16",
+      "sharpe_fee_amortized_sqrt365": 21.512185507463883,
+      "pct_sleeve_days_in_position": 100.0,
+      "fees_paid_pct": 0.53,
+      "round_trips": 13
+     },
+     "on_capital_3x": {
+      "days": 46,
+      "total_net_return_pct": 0.4596363011538461,
+      "annualized_pct": 3.647114128720736,
+      "sharpe_daily_sqrt365": 4.516109529606163,
+      "max_drawdown_pct": -0.18377330769230765,
+      "worst_day_pct": -0.18377330769230765,
+      "worst_day_date": "2026-10-16",
+      "max_drawdown_trough_date": "2026-10-16",
+      "sharpe_fee_amortized_sqrt365": 21.512185507463897,
+      "pct_sleeve_days_in_position": 100.0,
+      "fees_paid_pct": 0.3975,
+      "round_trips": 13
+     }
+    }
+   }
+  }
+ },
+ "paired_carry_minus_hl_baseline": {
+  "ann_diff_pp_on_notional": 1.153360340328875,
+  "bootstrap90_pp": [
+   0.7043215836817174,
+   1.5806675622784285
+  ],
+  "fees_carry_pct": 0.32999999999999996,
+  "fees_hl_baseline_pct": 0.32999999999999996
+ },
+ "unit_checks": {
+  "hand_checked": {
+   "hl_BTC": {
+    "prints": 2161,
+    "mean_rate_per_settlement": 9.50986543267006e-06,
+    "settlements_per_year": 8760,
+    "apr_pct": 8.330642119018973,
+    "wrong_if_hl_treated_as_8h_pct": 1.0413302648773717
+   },
+   "hl_ETH": {
+    "prints": 2161,
+    "mean_rate_per_settlement": 1.0116389032855163e-05,
+    "settlements_per_year": 8760,
+    "apr_pct": 8.861956792781122,
+    "wrong_if_hl_treated_as_8h_pct": 1.1077445990976402
+   },
+   "binance_BTC": {
+    "prints": 271,
+    "mean_rate_per_settlement": 5.177129151291513e-05,
+    "settlements_per_year": 1095,
+    "apr_pct": 5.668956420664206,
+    "wrong_if_hl_treated_as_8h_pct": null
+   },
+   "okx_BTC": {
+    "prints": 271,
+    "mean_rate_per_settlement": 4.7846436086519186e-05,
+    "settlements_per_year": 1095,
+    "apr_pct": 5.239184751473851,
+    "wrong_if_hl_treated_as_8h_pct": null
+   },
+   "bybit_BTC": {
+    "prints": 271,
+    "mean_rate_per_settlement": 3.973988929889299e-05,
+    "settlements_per_year": 1095,
+    "apr_pct": 4.3515178782287816,
+    "wrong_if_hl_treated_as_8h_pct": null
+   }
+  },
+  "first_raw_rows": {
+   "binance_BTC": [
+    {
+     "ts": 1784361600000,
+     "rate": 6.955e-05
+    },
+    {
+     "ts": 1784390400001,
+     "rate": 3.326e-05
+    }
+   ],
+   "bybit_BTC": [
+    {
+     "ts": 1784361600000,
+     "rate": 2.942e-05
+    },
+    {
+     "ts": 1784390400000,
+     "rate": -6.26e-06
+    }
+   ],
+   "okx_BTC": [
+    {
+     "ts": 1783958400000,
+     "rate": 8.85517560254e-05
+    },
+    {
+     "ts": 1783987200000,
+     "rate": 6.66043492605e-05
+    }
+   ],
+   "hl_BTC": [
+    {
+     "ts": 1784350800016,
+     "rate": 1.25e-05
+    },
+    {
+     "ts": 1784354400028,
+     "rate": 1.25e-05
+    }
+   ]
+  }
+ },
+ "data_diagnostics": {
+  "per_venue": {
+   "binance": {
+    "rows": 3549,
+    "first": "2026-07-18 08:00:00+00:00",
+    "last": "2026-10-17 00:00:00+00:00",
+    "share_at_abs_1e-4": 0.26458157227387996,
+    "max_rate": 0.00032423,
+    "min_rate": -0.00034727
+   },
+   "bybit": {
+    "rows": 3549,
+    "first": "2026-07-18 08:00:00+00:00",
+    "last": "2026-10-17 00:00:00+00:00",
+    "share_at_abs_1e-4": 0.29895745280360664,
+    "max_rate": 0.0001,
+    "min_rate": -0.00032587
+   },
+   "okx": {
+    "rows": 3731,
+    "first": "2026-07-13 16:00:00+00:00",
+    "last": "2026-10-17 00:00:00+00:00",
+    "share_at_abs_1e-4": 0.3417314392924149,
+    "max_rate": 0.0001,
+    "min_rate": -0.0003585873376654
+   },
+   "hl": {
+    "rows": 28392,
+    "first": "2026-07-18 05:00:00.016000+00:00",
+    "last": "2026-10-17 04:00:00.067000+00:00",
+    "share_at_abs_1e-4": 0.0,
+    "max_rate": 0.0004425926,
+    "min_rate": -8.31768e-05
+   }
+  },
+  "full_period_mean_apr_pct": {
+   "binance_AAVE": 4.571833571428572,
+   "binance_ADA": 4.874478736263736,
+   "binance_AVAX": 4.584500274725275,
+   "binance_BNB": 4.2403453846153845,
+   "binance_BTC": 5.668662582417582,
+   "binance_DOGE": 6.31490912087912,
+   "binance_DOT": 4.123818131868132,
+   "binance_ETH": 4.423483131868132,
+   "binance_LINK": 6.0116141758241755,
+   "binance_LTC": 5.633899340659341,
+   "binance_SOL": 3.465538626373626,
+   "binance_SUI": 4.699760054945055,
+   "binance_XRP": 3.6135240659340653,
+   "bybit_AAVE": 3.3630337912087915,
+   "bybit_ADA": 4.526012032967032,
+   "bybit_AVAX": 4.1838786813186815,
+   "bybit_BNB": 3.7045374175824173,
+   "bybit_BTC": 4.328928076923077,
+   "bybit_DOGE": 4.420807802197802,
+   "bybit_DOT": 5.946684285714286,
+   "bybit_ETH": 4.155910054945055,
+   "bybit_LINK": 4.394900824175825,
+   "bybit_LTC": 4.312619395604395,
+   "bybit_SOL": 2.4528721978021975,
+   "bybit_SUI": 5.48821620879121,
+   "bybit_XRP": 3.575251208791209,
+   "okx_AAVE": 3.3124074984658547,
+   "okx_ADA": 5.528089857225281,
+   "okx_AVAX": 4.28131803118592,
+   "okx_BNB": 6.334841969288998,
+   "okx_BTC": 5.300957283383328,
+   "okx_DOGE": 7.040146694743966,
+   "okx_DOT": 3.462131512417478,
+   "okx_ETH": 4.159568925287901,
+   "okx_LINK": 6.030058854045969,
+   "okx_LTC": 6.711114193904752,
+   "okx_SOL": 3.2118815552567646,
+   "okx_SUI": 6.1731110623794185,
+   "okx_XRP": 4.82009656201826,
+   "hl_AAVE": 10.819667203846153,
+   "hl_ADA": 1.7211850153846155,
+   "hl_AVAX": 6.191597641208792,
+   "hl_BNB": 9.432870480769232,
+   "hl_BTC": 8.358226931868133,
+   "hl_DOGE": 11.38819802252747,
+   "hl_DOT": 3.797623046703297,
+   "hl_ETH": 8.861259102197803,
+   "hl_LINK": 10.945418367582418,
+   "hl_LTC": 9.981079262637364,
+   "hl_SOL": 6.835556512087913,
+   "hl_SUI": 11.318327075274725,
+   "hl_XRP": 8.933661424725274
+  },
+  "sha256": "1e431b4fcaa945f3bb986d2be3d83c16039e5cf34923bb0fa6df068c8a56bf91"
+ },
+ "per_sleeve_is_vs_oos": {
+  "rows": [
+   {
+    "venue": "binance",
+    "coin": "AAVE",
+    "is_ann_pct": -1.2898654878048774,
+    "oos_ann_pct": -1.1004273913043479,
+    "chosen": false
+   },
+   {
+    "venue": "binance",
+    "coin": "ADA",
+    "is_ann_pct": -3.0796652439024386,
+    "oos_ann_pct": 0.052655217391304784,
+    "chosen": false
+   },
+   {
+    "venue": "binance",
+    "coin": "AVAX",
+    "is_ann_pct": -1.8041148780487803,
+    "oos_ann_pct": -0.372157173913043,
+    "chosen": false
+   },
+   {
+    "venue": "binance",
+    "coin": "BNB",
+    "is_ann_pct": -2.5145028048780484,
+    "oos_ann_pct": 0.0,
+    "chosen": false
+   },
+   {
+    "venue": "binance",
+    "coin": "BTC",
+    "is_ann_pct": -1.4665610975609753,
+    "oos_ann_pct": 1.2787378260869566,
+    "chosen": false
+   },
+   {
+    "venue": "binance",
+    "coin": "DOGE",
+    "is_ann_pct": -1.220221707317073,
+    "oos_ann_pct": 0.04852119565217412,
+    "chosen": false
+   },
+   {
+    "venue": "binance",
+    "coin": "DOT",
+    "is_ann_pct": -5.0120998780487795,
+    "oos_ann_pct": -5.2728931521739115,
+    "chosen": false
+   },
+   {
+    "venue": "binance",
+    "coin": "ETH",
+    "is_ann_pct": -1.6133712195121952,
+    "oos_ann_pct": 0.0,
+    "chosen": false
+   },
+   {
+    "venue": "binance",
+    "coin": "LINK",
+    "is_ann_pct": 0.20548609756097605,
+    "oos_ann_pct": 0.020463804347826374,
+    "chosen": false
+   },
+   {
+    "venue": "binance",
+    "coin": "LTC",
+    "is_ann_pct": -1.6368113414634142,
+    "oos_ann_pct": 0.24370097826086978,
+    "chosen": false
+   },
+   {
+    "venue": "binance",
+    "coin": "SOL",
+    "is_ann_pct": -5.039483780487805,
+    "oos_ann_pct": -1.9920271739130437,
+    "chosen": false
+   },
+   {
+    "venue": "binance",
+    "coin": "SUI",
+    "is_ann_pct": -1.647921585365853,
+    "oos_ann_pct": -1.781810978260869,
+    "chosen": false
+   },
+   {
+    "venue": "binance",
+    "coin": "XRP",
+    "is_ann_pct": -1.778760731707317,
+    "oos_ann_pct": -1.5043871739130437,
+    "chosen": false
+   },
+   {
+    "venue": "bybit",
+    "coin": "AAVE",
+    "is_ann_pct": -2.0751585365853655,
+    "oos_ann_pct": 0.0,
+    "chosen": false
+   },
+   {
+    "venue": "bybit",
+    "coin": "ADA",
+    "is_ann_pct": -5.184095000000001,
+    "oos_ann_pct": -0.530265652173913,
+    "chosen": false
+   },
+   {
+    "venue": "bybit",
+    "coin": "AVAX",
+    "is_ann_pct": -1.6523995121951216,
+    "oos_ann_pct": -0.659396304347826,
+    "chosen": false
+   },
+   {
+    "venue": "bybit",
+    "coin": "BNB",
+    "is_ann_pct": -3.6090932926829264,
+    "oos_ann_pct": -2.4629803260869565,
+    "chosen": false
+   },
+   {
+    "venue": "bybit",
+    "coin": "BTC",
+    "is_ann_pct": -2.177483170731707,
+    "oos_ann_pct": 0.0,
+    "chosen": false
+   },
+   {
+    "venue": "bybit",
+    "coin": "DOGE",
+    "is_ann_pct": -2.0001198780487806,
+    "oos_ann_pct": 0.0,
+    "chosen": false
+   },
+   {
+    "venue": "bybit",
+    "coin": "DOT",
+    "is_ann_pct": -3.7074474390243903,
+    "oos_ann_pct": 0.6735519565217389,
+    "chosen": false
+   },
+   {
+    "venue": "bybit",
+    "coin": "ETH",
+    "is_ann_pct": -1.9651421951219512,
+    "oos_ann_pct": 0.0,
+    "chosen": false
+   },
+   {
+    "venue": "bybit",
+    "coin": "LINK",
+    "is_ann_pct": -2.155903658536585,
+    "oos_ann_pct": 0.0,
+    "chosen": false
+   },
+   {
+    "venue": "bybit",
+    "coin": "LTC",
+    "is_ann_pct": -1.8689958536585367,
+    "oos_ann_pct": 0.0,
+    "chosen": false
+   },
+   {
+    "venue": "bybit",
+    "coin": "SOL",
+    "is_ann_pct": -2.3327328048780487,
+    "oos_ann_pct": -2.7501083695652175,
+    "chosen": false
+   },
+   {
+    "venue": "bybit",
+    "coin": "SUI",
+    "is_ann_pct": -1.7570298780487805,
+    "oos_ann_pct": -1.956098478260869,
+    "chosen": false
+   },
+   {
+    "venue": "bybit",
+    "coin": "XRP",
+    "is_ann_pct": -1.8624080487804877,
+    "oos_ann_pct": -1.0887077173913042,
+    "chosen": false
+   },
+   {
+    "venue": "okx",
+    "coin": "AAVE",
+    "is_ann_pct": -1.658726227932329,
+    "oos_ann_pct": 0.0,
+    "chosen": false
+   },
+   {
+    "venue": "okx",
+    "coin": "ADA",
+    "is_ann_pct": -2.415725029535406,
+    "oos_ann_pct": -1.19033235069417,
+    "chosen": false
+   },
+   {
+    "venue": "okx",
+    "coin": "AVAX",
+    "is_ann_pct": -1.6580941385598704,
+    "oos_ann_pct": -1.2164480932046877,
+    "chosen": false
+   },
+   {
+    "venue": "okx",
+    "coin": "BNB",
+    "is_ann_pct": -2.0128806691699603,
+    "oos_ann_pct": 1.731530168224912,
+    "chosen": false
+   },
+   {
+    "venue": "okx",
+    "coin": "BTC",
+    "is_ann_pct": -1.8975272854010607,
+    "oos_ann_pct": 0.0,
+    "chosen": false
+   },
+   {
+    "venue": "okx",
+    "coin": "DOGE",
+    "is_ann_pct": 0.8260322734382051,
+    "oos_ann_pct": -0.04226929090472577,
+    "chosen": false
+   },
+   {
+    "venue": "okx",
+    "coin": "DOT",
+    "is_ann_pct": -4.976473488313124,
+    "oos_ann_pct": -6.685413949532661,
+    "chosen": false
+   },
+   {
+    "venue": "okx",
+    "coin": "ETH",
+    "is_ann_pct": -1.3187301758083643,
+    "oos_ann_pct": 0.0,
+    "chosen": false
+   },
+   {
+    "venue": "okx",
+    "coin": "LINK",
+    "is_ann_pct": 1.141911790056383,
+    "oos_ann_pct": -0.058819436757634555,
+    "chosen": false
+   },
+   {
+    "venue": "okx",
+    "coin": "LTC",
+    "is_ann_pct": 0.8516076650281158,
+    "oos_ann_pct": 0.625496704386424,
+    "chosen": false
+   },
+   {
+    "venue": "okx",
+    "coin": "SOL",
+    "is_ann_pct": -4.975780531787708,
+    "oos_ann_pct": -2.1229192266535453,
+    "chosen": false
+   },
+   {
+    "venue": "okx",
+    "coin": "SUI",
+    "is_ann_pct": 0.6070865898769615,
+    "oos_ann_pct": 2.7296155010352408,
+    "chosen": false
+   },
+   {
+    "venue": "okx",
+    "coin": "XRP",
+    "is_ann_pct": -1.3758207563371385,
+    "oos_ann_pct": 1.4997963173025157,
+    "chosen": false
+   },
+   {
+    "venue": "hl",
+    "coin": "AAVE",
+    "is_ann_pct": 2.915158764634146,
+    "oos_ann_pct": 7.415022450000001,
+    "chosen": false
+   },
+   {
+    "venue": "hl",
+    "coin": "ADA",
+    "is_ann_pct": -2.010152570731707,
+    "oos_ann_pct": -6.865599296739131,
+    "chosen": false
+   },
+   {
+    "venue": "hl",
+    "coin": "AVAX",
+    "is_ann_pct": -0.41139977926829263,
+    "oos_ann_pct": 1.050252190217392,
+    "chosen": false
+   },
+   {
+    "venue": "hl",
+    "coin": "BNB",
+    "is_ann_pct": 1.3906315719512201,
+    "oos_ann_pct": 6.151474019565217,
+    "chosen": false
+   },
+   {
+    "venue": "hl",
+    "coin": "BTC",
+    "is_ann_pct": 0.8840992609756096,
+    "oos_ann_pct": 5.878610810869565,
+    "chosen": false
+   },
+   {
+    "venue": "hl",
+    "coin": "DOGE",
+    "is_ann_pct": 4.908612051219512,
+    "oos_ann_pct": 9.615078676086956,
+    "chosen": true
+   },
+   {
+    "venue": "hl",
+    "coin": "DOT",
+    "is_ann_pct": -3.7851589658536584,
+    "oos_ann_pct": -4.422007056521738,
+    "chosen": false
+   },
+   {
+    "venue": "hl",
+    "coin": "ETH",
+    "is_ann_pct": 5.342342797560975,
+    "oos_ann_pct": 6.62397945326087,
+    "chosen": true
+   },
+   {
+    "venue": "hl",
+    "coin": "LINK",
+    "is_ann_pct": 9.11187798292683,
+    "oos_ann_pct": 6.570348971739129,
+    "chosen": true
+   },
+   {
+    "venue": "hl",
+    "coin": "LTC",
+    "is_ann_pct": -0.6577612475609752,
+    "oos_ann_pct": 9.386653582608695,
+    "chosen": false
+   },
+   {
+    "venue": "hl",
+    "coin": "SOL",
+    "is_ann_pct": 1.8064857756097559,
+    "oos_ann_pct": 1.9620110021739123,
+    "chosen": false
+   },
+   {
+    "venue": "hl",
+    "coin": "SUI",
+    "is_ann_pct": 3.7362865341463403,
+    "oos_ann_pct": 9.643933989130437,
+    "chosen": false
+   },
+   {
+    "venue": "hl",
+    "coin": "XRP",
+    "is_ann_pct": 3.1126052475609756,
+    "oos_ann_pct": 7.658828088043477,
+    "chosen": false
+   }
+  ],
+  "spearman_rank_corr_all52": 0.7027012496508632,
+  "spearman_within_venue_n13": {
+   "binance": 0.49793719733206016,
+   "bybit": -0.1300360811886538,
+   "okx": 0.43094580368566726,
+   "hl": 0.6153846153846153
+  },
+  "sleeves_with_oos_exactly_0": 11
+ },
+ "cost_model_bp": {
+  "spot_taker": 10.0,
+  "perp_taker": {
+   "binance": 5.0,
+   "bybit": 5.5,
+   "okx": 5.0,
+   "hl": 4.5
+  },
+  "slippage_per_fill": 1.0,
+  "carry_round_trip": {
+   "binance": 34.0,
+   "bybit": 35.0,
+   "okx": 34.0,
+   "hl": 33.0
+  }
+ },
+ "oos_daily_portfolio_pnl_pct": {
+  "dates": [
+   "2026-09-01",
+   "2026-09-02",
+   "2026-09-03",
+   "2026-09-04",
+   "2026-09-05",
+   "2026-09-06",
+   "2026-09-07",
+   "2026-09-08",
+   "2026-09-09",
+   "2026-09-10",
+   "2026-09-11",
+   "2026-09-12",
+   "2026-09-13",
+   "2026-09-14",
+   "2026-09-15",
+   "2026-09-16",
+   "2026-09-17",
+   "2026-09-18",
+   "2026-09-19",
+   "2026-09-20",
+   "2026-09-21",
+   "2026-09-22",
+   "2026-09-23",
+   "2026-09-24",
+   "2026-09-25",
+   "2026-09-26",
+   "2026-09-27",
+   "2026-09-28",
+   "2026-09-29",
+   "2026-09-30",
+   "2026-10-01",
+   "2026-10-02",
+   "2026-10-03",
+   "2026-10-04",
+   "2026-10-05",
+   "2026-10-06",
+   "2026-10-07",
+   "2026-10-08",
+   "2026-10-09",
+   "2026-10-10",
+   "2026-10-11",
+   "2026-10-12",
+   "2026-10-13",
+   "2026-10-14",
+   "2026-10-15",
+   "2026-10-16"
+  ],
+  "carry": [
+   -0.09,
+   0.02,
+   0.02,
+   -0.0248291,
+   0.03196929,
+   0.04501114,
+   0.03015528,
+   0.02987822,
+   0.02680828,
+   0.02185743,
+   0.02111061,
+   0.02379716,
+   0.01593213,
+   0.02642084,
+   0.01370254,
+   0.01393516,
+   0.02722997,
+   0.02988899,
+   0.03135685,
+   0.03135613,
+   0.09275116,
+   0.05270033,
+   0.04393452,
+   0.03024111,
+   0.039874,
+   0.03195662,
+   0.04167568,
+   0.03025188,
+   0.02694738,
+   0.02429082,
+   0.02481231,
+   0.02998004,
+   0.02112326,
+   0.02609145,
+   0.02979676,
+   0.03,
+   0.02712321,
+   0.01418686,
+   0.01058852,
+   0.02087834,
+   0.01721728,
+   0.02237612,
+   0.02521956,
+   0.02147042,
+   0.01798872,
+   -0.14085387
+  ],
+  "spread": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   -0.03179293,
+   0.00837367,
+   0.00783333,
+   0.00632325,
+   0.003068,
+   -0.02209895,
+   -0.00244734,
+   0.01187259,
+   0.0122409,
+   0.00536131,
+   0.00912634,
+   0.0,
+   0.00222787,
+   0.01342016,
+   0.03505212,
+   0.01984148,
+   0.02955954,
+   0.006118,
+   0.00691525,
+   0.0059066,
+   0.00680442,
+   0.00691392,
+   0.00307119,
+   0.00725142,
+   0.01268935,
+   0.00164821,
+   -0.0012022,
+   -0.00583512,
+   -0.03546157,
+   0.00398967,
+   -0.00055666,
+   0.00751617,
+   0.00014163,
+   0.00506376,
+   0.003088,
+   0.00727081,
+   0.00578521,
+   0.00175467,
+   -0.00216387,
+   -0.03509424
+  ],
+  "all_on": [
+   -0.15133012,
+   0.01941545,
+   0.02589425,
+   0.01782125,
+   0.02123455,
+   0.02222594,
+   0.01776407,
+   0.01687927,
+   0.00888728,
+   0.00757696,
+   0.00872762,
+   0.01006657,
+   0.00788093,
+   0.01553574,
+   0.00619357,
+   0.00265013,
+   0.01703529,
+   0.03005338,
+   0.03111315,
+   0.02520139,
+   0.03594048,
+   0.03016319,
+   0.01523339,
+   0.01675721,
+   0.02373258,
+   0.02135775,
+   0.02240669,
+   0.0160256,
+   0.02155494,
+   0.01704554,
+   0.01184089,
+   0.01387162,
+   0.01616087,
+   0.02006763,
+   0.01987039,
+   0.01988364,
+   0.00723565,
+   -0.00151463,
+   0.0055121,
+   0.01297993,
+   0.01365636,
+   0.01157916,
+   0.00820762,
+   0.00703975,
+   0.01246791,
+   -0.15479325
+  ],
+  "hl_on": [
+   -0.13962145,
+   0.0235398,
+   0.03010939,
+   0.0277331,
+   0.03152647,
+   0.03384634,
+   0.02746661,
+   0.02298784,
+   0.01856863,
+   0.01615176,
+   0.01858828,
+   0.01642201,
+   0.01249976,
+   0.02322257,
+   0.00931416,
+   0.00433087,
+   0.02151417,
+   0.03328432,
+   0.03850268,
+   0.03304931,
+   0.077652,
+   0.04770627,
+   0.03635893,
+   0.02609009,
+   0.03317311,
+   0.03289556,
+   0.03487931,
+   0.02426375,
+   0.02348008,
+   0.02387291,
+   0.02277905,
+   0.02455503,
+   0.01955534,
+   0.02342577,
+   0.029466,
+   0.02983498,
+   0.02463349,
+   0.00971224,
+   0.01280428,
+   0.02340264,
+   0.02072189,
+   0.01877681,
+   0.0122673,
+   0.01248569,
+   0.01005035,
+   -0.14503108
+  ]
+ }
+}

@@ -1,0 +1,4 @@
+out/*
+!out/sweep.json
+!out/full_*.md
+!out/full_*.json
