@@ -262,7 +262,7 @@ def grade_one(r):
         compiled = "test result:" in t.stdout
         for n in dict.fromkeys(names):
             items[n] = compiled and n not in failed
-        res[f"log_{p.stem}"] = (t.stdout + t.stderr)[-3000:]
+        res[f"log_{rel.parts[1]}_{p.stem}"] = (t.stdout + t.stderr)[-3000:]
     if task == "t1":
         w = sh(["make", "wasm"], cwd=d, env=env, timeout=1800, check=False)
         js = sh(["bun", str(probes / "js_probe.ts"), str(d)], cwd=d, env=env, timeout=300,

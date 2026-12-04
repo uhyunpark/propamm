@@ -71,10 +71,13 @@ fn p5_buy_saturates_when_depth_costs_more_than_u64() {
     assert_eq!(huge.validate(), Ok(()));
     assert_eq!(huge.max_amount_in(Side::BuyBase, 0), Ok(u64::MAX));
     assert!(huge.quote_exact_in(Side::BuyBase, 0, u64::MAX).is_ok());
+    // Selling the whole depth overflows the quote output, and so does every larger input:
+    // no input fails with `InsufficientDepth`, so the sentinel applies on this side too.
     assert_eq!(
-        huge.max_amount_in(Side::SellBase, 0),
-        Ok(u64::MAX / 32 * 32)
+        huge.quote_exact_in(Side::SellBase, 0, u64::MAX),
+        Err(PricingError::Overflow)
     );
+    assert_eq!(huge.max_amount_in(Side::SellBase, 0), Ok(u64::MAX));
 }
 
 #[test]

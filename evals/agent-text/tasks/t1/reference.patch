@@ -1,8 +1,8 @@
 diff --git a/crates/pricing/src/ladder.rs b/crates/pricing/src/ladder.rs
-index 7c56e1d..f8e930a 100644
+index 7c56e1d..0d19ffe 100644
 --- a/crates/pricing/src/ladder.rs
 +++ b/crates/pricing/src/ladder.rs
-@@ -166,6 +166,34 @@ impl Ladder {
+@@ -166,6 +166,42 @@ impl Ladder {
          Ok(fill)
      }
  
@@ -16,7 +16,15 @@ index 7c56e1d..f8e930a 100644
 +            return Ok(0);
 +        }
 +        match side {
-+            Side::SellBase => sub(depth, consumed_base_atoms),
++            Side::SellBase => {
++                let left = sub(depth, consumed_base_atoms)?;
++                // When the remaining depth's proceeds overflow, every larger input overflows
++                // before it can run out of depth: no input fails with `InsufficientDepth`.
++                match self.walk_sell(consumed_base_atoms, left) {
++                    Err(PricingError::Overflow) => Ok(u64::MAX),
++                    r => r.map(|_| left),
++                }
++            }
 +            Side::BuyBase => {
 +                let mut consumed = consumed_base_atoms;
 +                let mut total = 0_u128;
